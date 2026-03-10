@@ -92,11 +92,13 @@ This commit:
 
 **Never:** Run git commands that modify history.
 
-## Specs
+## Feature Inventory
 
-`.claude/specs.toml` tracks acceptance criteria with pass/fail status.
+`.claude/features.json` tracks acceptance criteria using the Feature Inventory Pattern.
+Each feature has `category`, `description`, `steps`, and `passes` (boolean).
 When verifying, run checks inside `devenv shell` (prefix: `devenv shell --`).
-Update status and date after checking. Add new specs when adding features.
+You may only set `passes` to `true` — never remove or edit feature definitions.
+Add new features when adding functionality.
 
 ## Conventions
 
