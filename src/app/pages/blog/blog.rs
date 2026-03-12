@@ -15,15 +15,25 @@ pub fn Blog() -> impl IntoView {
                     .into_iter()
                     .map(|post| {
                         let href = format!("/blog/{}", post.slug);
+                        let tags = post.tags.iter().map(|tag| {
+                            view! {
+                                <span class="text-xs text-gray-400">{*tag}</span>
+                            }
+                        }).collect_view();
                         view! {
                             <li class="flex flex-row items-baseline gap-4 mt-4">
                                 <span class="text-sm text-gray-500">{post.date}</span>
-                                <a
-                                    class="text-xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
-                                    href=href
-                                >
-                                    {post.title}
-                                </a>
+                                <div class="flex flex-row items-baseline gap-2 flex-wrap">
+                                    <a
+                                        class="text-xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                                        href=href
+                                    >
+                                        {post.title}
+                                    </a>
+                                    <div class="flex flex-row gap-1.5">
+                                        {tags}
+                                    </div>
+                                </div>
                             </li>
                         }
                     })

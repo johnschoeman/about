@@ -1,3 +1,9 @@
+---
+title: Hello, World
+date: 2026-03-10
+tags: rust, leptos, wasm
+---
+
 # Hello, World
 
 This is the first post on my new blog. I've built this site with

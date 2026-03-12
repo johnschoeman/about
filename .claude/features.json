@@ -111,5 +111,28 @@
       "Check that headings, code blocks, links, and lists are styled distinctly"
     ],
     "passes": true
+  },
+  {
+    "category": "feature",
+    "description": "Blog index displays each post with date, linked title, and tags",
+    "steps": [
+      "Read src/app/pages/blog/blog.rs",
+      "Verify each post entry renders the date in a span",
+      "Verify each post entry renders the title as a link to /blog/{slug}",
+      "Verify each post entry renders tags from the post's tags field",
+      "Read src/app/pages/blog/blog_posts.rs and verify all_posts() returns posts sorted newest-first (descending date)"
+    ],
+    "passes": true
+  },
+  {
+    "category": "feature",
+    "description": "Hello World blog post renders with front-matter-derived title, date, tags, and markdown body",
+    "steps": [
+      "Read content/blog/hello-world.md and verify it has front matter with title, date, and tags fields",
+      "Read src/app/pages/blog/blog_posts.rs and verify BlogPost::parse extracts title, date, tags from front matter and strips it from the markdown body",
+      "Verify find_post('hello-world') would return a BlogPost with slug 'hello-world'",
+      "Read src/app/pages/blog/blog_post.rs and verify it renders the title in an h1, date in a paragraph, tags as spans, and markdown body via render_html() in a prose-styled div"
+    ],
+    "passes": true
   }
 ]

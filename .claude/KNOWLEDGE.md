@@ -15,6 +15,12 @@ The `wasm_js` feature is set in `Cargo.toml` on the `getrandom` dependency. The 
 ### rand 0.10 trait import
 In rand 0.10, `random_range()` moved from the `Rng` trait to `RngExt`. Import `use rand::RngExt;` (not `use rand::Rng;`). The `rand::rng()` function and `.random_range()` method signatures are unchanged.
 
+### Blog post front matter: hand-rolled parser, no YAML crate
+Blog markdown files use `---` delimited front matter with `title`, `date`, and `tags` fields. Parsed by hand in `BlogPost::parse()` (split on `---`, parse `key: value` lines). No YAML crate — the shape is simple and avoids WASM-compatibility risk. Slug is derived from the filename passed to `parse()`, not from front matter.
+
+### Blog post registration
+To add a new blog post: create `content/blog/<slug>.md` with front matter, then add one `BlogPost::parse("<slug>", include_str!("..."))` call to `all_posts()` in `blog_posts.rs`. Title, date, and tags come from the markdown file's front matter.
+
 ## Learnings
 
 ### devenv `languages.rust.channel` requires rust-overlay input
