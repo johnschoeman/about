@@ -71,10 +71,9 @@ public/             # Static assets (favicon)
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
 **After significant work:**
-1. Run `/update-session-log` to capture session context
-2. Run `git status` to see what's actually uncommitted
-3. Write commit message to `commit-msg.txt`
-4. Remind: "You may want to commit these changes"
+1. Run `git status` to see what's actually uncommitted
+2. Write commit message to `commit-msg.txt`
+3. Remind: "You may want to commit these changes"
 
 **Commit message format:**
 ```
