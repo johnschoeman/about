@@ -30,4 +30,6 @@ Edit `resume/master.toml`. Entries with `generic = true` appear in the base resu
 devenv shell -- typst compile --input data=variants/<role>.toml resume/resume.typ resume/variants/<role>.pdf
 ```
 
-`resume/variants/` is gitignored.
+The repo is public. Keep secrets and private details out of variants.
+
+`resume/variants/` is committed. Trunk copies only files named in `index.html`, so variants stay out of `dist/`.
