@@ -225,6 +225,13 @@ bullets = [
 # ------------------------------------------------------------ Education
 
 [[education]]
+id = "mit"
+school = "MIT Advanced Study Program"
+detail = "Real Analysis (18.100B), for credit"
+year = "Fall 2026"
+generic = true
+
+[[education]]
 id = "app-academy"
 school = "App Academy"
 detail = "Immersive full-stack software development program"
@@ -237,10 +244,3 @@ school = "California Polytechnic State University, San Luis Obispo"
 detail = "BS Architectural Engineering, Minor Mathematics, cum laude"
 year = "2013"
 generic = true
-
-[[education]]
-id = "mit"
-school = "MIT Advanced Study Program"
-detail = "Real Analysis (18.100B), for credit"
-year = ""
-generic = false
