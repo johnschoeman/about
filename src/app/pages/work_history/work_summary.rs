@@ -26,6 +26,20 @@ pub fn WorkSummary() -> impl IntoView {
             <div class="flex mt-8 flex-col sm:flex-row">
                 <div class="flex border-gray-300 sm:w-44">
                     <div class="w-full text-sm text-gray-700 sm:text-right leading-10">
+                        "Fall 2026"
+                    </div>
+                </div>
+                <div class="sm:pl-8 w-full">
+                    <h3 class="text-2xl font-semibold text-gray-900">"Mathematics Student, MIT Advanced Study Program"</h3>
+                    <p class="mt-2">
+                        "I took Real Analysis (18.100B) for credit at MIT through the Advanced Study Program."
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex mt-8 flex-col sm:flex-row">
+                <div class="flex border-gray-300 sm:w-44">
+                    <div class="w-full text-sm text-gray-700 sm:text-right leading-10">
                         "2017 - 2025"
                     </div>
                 </div>
