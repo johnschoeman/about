@@ -9,10 +9,10 @@ pub fn DetailedExperience() -> impl IntoView {
 
             <div class="mt-12">
                 <h3 class="text-2xl font-semibold text-gray-900">"Evolv Technologies"</h3>
-                <div>"3 years, 10 months"</div>
+                <div>"Sept 2021 - Present"</div>
 
                 <p class="mt-8 text-gray-900">
-                    "I worked as a Principal Engineer and Technical Team Lead at "
+                    "I work as a Gen AI Tools Specialist at "
                     <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
                       href="https://www.evolvtechnology.com/">"Evolv"</a>.
                 </p>
@@ -32,8 +32,48 @@ pub fn DetailedExperience() -> impl IntoView {
             </div>
 
             <div class="mt-8 pl-4 border-gray-100 border-l-2 sm:pl-8">
+                <h4 class="leading-tight text-base font-semibold text-gray-900">"Gen AI Tools Specialist"</h4>
+                <div class="text-sm text-gray-700">"Feb 2026 - Present · Boston, MA"</div>
+                <p class="mt-2">
+                    "Helping engineering teams adopt AI coding tools safely and effectively, "
+                    "through training, shared tooling, and governance."
+                </p>
+                <ul class="mt-4 text-base pl-8 list-disc">
+                    <li>
+                        "Ran a 10-developer Claude Code pilot: 97% reported higher productivity and "
+                        "4-10 hours saved per week. Wrote the playbook for scaling to 50+ developers"
+                    </li>
+                    <li class="mt-1">
+                        "Built the Context Library and an Evolv Claude Code plugin that delivers skills, "
+                        "context, and training with zero setup, including shared repo-setup tooling"
+                    </li>
+                    <li class="mt-1">
+                        "Defined AI security and governance: usage policy, hooks that block destructive "
+                        "commands, and MCP write-access trials taken to the AI committee"
+                    </li>
+                    <li class="mt-1">
+                        "Designed an AI-native SDLC: PRD, TRD, and SDD skills plus a practicum "
+                        "for product and QA teams"
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-8 pl-4 border-gray-100 border-l-2 sm:pl-8">
+                <h4 class="leading-tight text-base font-semibold text-gray-900">"Engineering Manager, eXpedite"</h4>
+                <div class="text-sm text-gray-700">"June 2024 - June 2025 (1 yr) · Boston, MA"</div>
+                <ul class="mt-4 text-base pl-8 list-disc">
+                    <li>
+                        "Took over the eXpedite program mid-flight and delivered its production milestones"
+                    </li>
+                    <li class="mt-1">
+                        "Managed the team and the stakeholder delivery plan"
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-8 pl-4 border-gray-100 border-l-2 sm:pl-8">
                 <h4 class="leading-tight text-base font-semibold text-gray-900">"Principal Engineer, Team Lead"</h4>
-                <div class="text-sm text-gray-700">"Dec 2021 - June 2025 (3 yrs 7 mos) · Boston, MA"</div>
+                <div class="text-sm text-gray-700">"Dec 2021 - June 2024 (2 yrs 7 mos) · Boston, MA"</div>
                 <p class="mt-2">
                     "Principal Engineer and Technical Team Lead for frontend development, "
                     "responsible for Evolv's digital product suite including flagship scanner "

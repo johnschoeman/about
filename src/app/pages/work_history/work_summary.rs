@@ -10,6 +10,22 @@ pub fn WorkSummary() -> impl IntoView {
             <div class="flex mt-8 flex-col sm:flex-row">
                 <div class="flex border-gray-300 sm:w-44">
                     <div class="w-full text-sm text-gray-700 sm:text-right leading-10">
+                        "2026 - Present"
+                    </div>
+                </div>
+                <div class="sm:pl-8 w-full">
+                    <h3 class="text-2xl font-semibold text-gray-900">"Gen AI Tools Specialist"</h3>
+                    <p class="mt-2">
+                        "I help engineering teams adopt AI coding tools safely and effectively. "
+                        "I run pilots, build shared tooling and plugins, and define the governance "
+                        "that lets teams use Claude Code with confidence."
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex mt-8 flex-col sm:flex-row">
+                <div class="flex border-gray-300 sm:w-44">
+                    <div class="w-full text-sm text-gray-700 sm:text-right leading-10">
                         "2017 - 2025"
                     </div>
                 </div>

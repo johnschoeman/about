@@ -18,8 +18,8 @@ pub fn Home() -> impl IntoView {
             </p>
 
             <p class="mt-6 text-gray-900">
-                "I'm currently taking a sabbatical to dive deeper into creative projects and emerging technologies, "
-                "particularly Rust, Nix, and higher-level mathematics."
+                "I'm currently a Gen AI Tools Specialist at Evolv, helping engineering teams adopt AI coding tools safely and effectively. "
+                "Outside work I explore Rust, Nix, and higher-level mathematics."
             </p>
 
             <p class="mt-6 text-gray-900">
