@@ -18,7 +18,8 @@ pub fn WorkSummary() -> impl IntoView {
                     <p class="mt-2">
                         "I turn AI coding tools from individual experiments into safe, shared team practice. "
                         "I build review agents, plugins, and training, and set defaults and governance "
-                        "so that teams use Claude Code well without having to think about it."
+                        "so that teams use Claude Code well without having to think about it. "
+                        "I also built the engineering operations dashboard on ClickHouse and Windmill."
                     </p>
                 </div>
             </div>
@@ -47,8 +48,8 @@ pub fn WorkSummary() -> impl IntoView {
                     <h3 class="text-2xl font-semibold text-gray-900">"Principal Engineer & Technical Leader"</h3>
                     <p class="mt-2">
                         "I work as a principal engineer and technical leader specializing in "
-                        "frontend architecture, team leadership, and engineering culture transformation. "
-                        "I focus on TypeScript, React, functional programming, and modern deployment practices."
+                        "full stack web development, frontend architecture, team leadership, and engineering culture transformation. "
+                        "I focus on TypeScript, React, Python, Ruby on Rails, functional programming, and modern deployment practices."
                     </p>
 
                     <p class="mt-2">

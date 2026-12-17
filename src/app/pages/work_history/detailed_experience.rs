@@ -53,6 +53,9 @@ pub fn DetailedExperience() -> impl IntoView {
                         "that tell developers how to fix each issue"
                     </li>
                     <li class="mt-1">
+                        "Built the engineering operations dashboard on ClickHouse and Windmill"
+                    </li>
+                    <li class="mt-1">
                         "Made good practice the default: Sonnet and low-effort model defaults (Opus costs "
                         "~5x), plugins that auto-install, and preconfigured settings. Documentation and "
                         "announcements did not change behavior; automated defaults and in-person training did"
