@@ -68,7 +68,7 @@ public/             # Static assets (favicon)
 
 ## Git Workflow
 
-User manages all commits. You remind and suggest, never commit.
+Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
 **After significant work:**
 1. Run `/update-session-log` to capture session context

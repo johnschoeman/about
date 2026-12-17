@@ -12,3 +12,11 @@ commit-msg.txt
 # devenv
 .devenv*
 devenv.lock
+
+# secrets
+.env
+.env.*
+*.local.*
+secrets/
+
+.local/

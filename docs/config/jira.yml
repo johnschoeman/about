@@ -1,0 +1,33 @@
+# Jira settings for this repo. Read by the Jira ticket skills.
+# A value of PLACEHOLDER is not set yet. Set it when the Jira board exists.
+
+# Atlassian cloud ID of the Evolv site.
+cloud-id: 2c0277a5-5bc0-4fd8-95b8-347d60512f4a
+
+# Jira project key. The prefix of every ticket key, such as ABC-123.
+project-key: PLACEHOLDER
+
+# Link to the board.
+board-url: PLACEHOLDER
+
+# Ticket types the skills may create. The skills never create an Epic.
+ticket-types:
+  - Task
+  - Bug
+
+# Labels a ticket may carry. One label per ticket. Jira labels are free-form, so the board needs no setup for them.
+labels: []
+
+# Sections of the ticket description, in order. Each prompt tells the drafter what to write.
+ticket-sections:
+  - name: Why
+    prompt: The reason this work is needed, in one to three sentences.
+  - name: This Ticket
+    prompt: What this ticket covers, in one to three bullets. Add what it leaves out when that helps.
+
+# Why tickets exist in this repo. The Jira skills read it. Only qa-handoff changes their behavior today.
+# Purposes: work-tracking, status-reporting, qa-handoff, devops-handoff,
+#           product-intake, release-notes, capex-opex, security-audit.
+# List only the purposes that apply to this repo.
+purposes:
+  - work-tracking

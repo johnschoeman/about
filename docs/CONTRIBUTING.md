@@ -1,0 +1,23 @@
+# Contributing
+
+## Setup
+
+1. Enter the dev environment: `devenv shell`
+2. Start the dev server: `trunk serve`
+
+## Verify
+
+Run before opening a PR:
+
+- Check: `cargo check`
+- Lint: `cargo clippy`
+- Format: `cargo fmt`
+- Build: `trunk build`
+
+## Commits
+
+Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workflow.
+
+## Pull requests
+
+[Branch naming, review expectations, required CI checks.]
