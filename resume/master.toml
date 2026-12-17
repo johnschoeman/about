@@ -1,0 +1,246 @@
+# Master resume data. Single source for /resume (web) and resume.pdf (Typst).
+# `generic = true` marks entries included in the base resume.
+# Variants (resume/variants/*.toml, gitignored) select entries by `id`.
+
+name = "John Schoeman"
+headline = "Principal Engineer · Engineering Manager · Gen AI Tools"
+location = "Boston, MA"
+summary = "Product-oriented software engineer and engineering leader. Frontend and web application development, functional programming, continuous delivery, people management, and AI-assisted development at company scale."
+
+[links]
+email = "johnschoeman1729@gmail.com"
+site = "https://johnschoeman.com"
+github = "https://github.com/johnschoeman"
+linkedin = "https://www.linkedin.com/in/john-schoeman-36894658/"
+
+[[skills]]
+group = "Practices"
+items = ["Continuous Delivery", "TDD", "Pair Programming", "Spec-Driven Development", "Engineering Management", "Hiring"]
+
+[[skills]]
+group = "Languages"
+items = ["TypeScript", "Rust", "Ruby", "Python", "SQL", "HTML", "CSS"]
+
+[[skills]]
+group = "Frameworks and Tools"
+items = ["React", "React Native", "Effect", "Electron", "Node", "Tailwind CSS", "GraphQL", "PostgreSQL", "Playwright", "Jest", "AWS", "Git"]
+
+[[skills]]
+group = "AI Tooling"
+items = ["Claude Code", "MCP", "Claude API", "CI code review agents", "AI governance"]
+
+# ---------------------------------------------------------------- Evolv
+
+[[companies]]
+id = "evolv"
+name = "Evolv Technology"
+note = "Weapon detection systems: sensors, machine learning, integrated analytics"
+generic = true
+
+[[companies.roles]]
+id = "evolv-gen-ai"
+title = "Gen AI Tools Specialist"
+start = "Feb 2026"
+end = "Present"
+location = "Boston, MA"
+generic = true
+bullets = [
+  "Grew Claude adoption from zero to ~230 users company-wide, ~50 using Claude Code for development. Ran a 10-developer pilot first (97% reported higher productivity, 4-10 hours saved per week), then led the rollout.",
+  "Built a CI code review agent applying coding standards across ~20 production web and hardware repositories. Thousands of PRs reviewed, often catching critical bugs. Blocking or advisory per repo.",
+  "Made good practice the default: model and effort defaults, auto-installing plugins, preconfigured settings. Cut cost while keeping developers productive.",
+  "Built and distributed 7 Claude Code plugins with a versioned publishing pipeline, an Agent Knowledge Base of standards and workflows, and MCP connectors for Atlassian, Loom, and TestRail.",
+  "Defined AI security and governance: usage policy, hooks that block destructive commands, and MCP write-access trials approved by the AI committee. Administered the Anthropic org.",
+  "Introduced spec-driven development (OpenSpec, SpecKit) and built PRD, TRD, and SDD skills for an AI-native SDLC.",
+  "Ran 4 practicums across software and QA teams, training about 30 people, and wrote the Claude Code training material.",
+]
+
+[[companies.roles]]
+id = "evolv-em-expedite"
+title = "Engineering Manager, eXpedite"
+start = "Jun 2024"
+end = "Jun 2025"
+location = "Boston, MA"
+generic = true
+bullets = [
+  "Took over the eXpedite program mid-flight and delivered its production milestones.",
+  "Managed the team and the stakeholder delivery plan.",
+]
+
+[[companies.roles]]
+id = "evolv-principal"
+title = "Principal Engineer, Team Lead"
+start = "Dec 2021"
+end = "Jun 2024"
+location = "Boston, MA"
+generic = true
+bullets = [
+  "Reduced release cycles from 6+ months to weekly production deployments with a <1% change failure rate.",
+  "Led a complete UI rewrite of the flagship scanner product and fleet management client using TypeScript, React, Effect, React Native, and Electron.",
+  "Managed 5 engineers (mid to principal level) plus 2 contractors: weekly 1-on-1s and promotion reviews.",
+  "Introduced functional programming, continuous delivery, and test-driven development.",
+  "Established technical strategy, hiring practices, and delivery processes for the frontend organization.",
+]
+
+[[companies.roles]]
+id = "evolv-senior-frontend"
+title = "Senior Frontend Developer"
+start = "Sep 2021"
+end = "Dec 2021"
+location = "Boston, MA"
+generic = false
+bullets = [
+  "Cut build and deploy from a manual 30-minute process to an automated 2.5-minute pipeline, enabling continuous delivery.",
+  "Introduced unit and integration testing and test-driven development to the codebase.",
+  "Modernized developer tooling and application libraries, reducing technical overhead and improving security.",
+  "Added error monitoring and testing practices that reduced runtime bugs to near zero.",
+]
+
+# ----------------------------------------------------------- thoughtbot
+
+[[companies]]
+id = "thoughtbot"
+name = "thoughtbot"
+note = "100+ person design and development consultancy"
+generic = true
+
+[[companies.roles]]
+id = "tb-ignite-lead"
+title = "Ignite Development Team Lead"
+start = "Jan 2021"
+end = "Sep 2021"
+location = "Remote"
+generic = true
+bullets = [
+  "Led the team building early-stage proofs of concept and first product iterations (70% individual contributor, 30% management).",
+  "Scoped new projects and wrote proposals with the managing director. Set technical strategy for the business unit.",
+  "Managed developers: 1-on-1s, promotion reviews. Established hiring strategy and the technical interview process.",
+]
+
+[[companies.roles]]
+id = "tb-team-lead"
+title = "Development Team Lead"
+start = "Mar 2020"
+end = "Jan 2021"
+location = "Boston, MA"
+generic = false
+bullets = [
+  "Led the Boston studio dev team (90% individual contributor, 10% management) while delivering client projects.",
+  "Worked with the managing director to staff projects and set studio direction.",
+  "Managed developers and interviewed new hires.",
+]
+
+[[companies.roles]]
+id = "tb-senior"
+title = "Senior Developer"
+start = "Sep 2019"
+end = "Mar 2020"
+location = "Boston, MA"
+generic = false
+bullets = [
+  "Led and worked solo on client projects. Built product roadmaps with product owners.",
+  "Broke down business goals into shippable product iterations.",
+  "Mentored junior engineers on design patterns and test-driven development.",
+]
+
+[[companies.roles]]
+id = "tb-developer"
+title = "Developer"
+start = "Jun 2018"
+end = "Sep 2019"
+location = "Boston, MA"
+generic = true
+bullets = [
+  "Shipped full-stack product features for clients from start-ups to growth-stage companies, working closely with designers and product managers.",
+  "Implemented CI/CD and improved application performance by fixing slow code and database queries.",
+  "Gave technical presentations, wrote blog posts, and organized the Boston Ruby, Elixir, and Scala meetups.",
+]
+
+[[companies.roles]]
+id = "tb-apprentice"
+title = "Apprentice"
+start = "Mar 2018"
+end = "Jun 2018"
+location = "Boston, MA"
+generic = false
+bullets = [
+  "Apprenticeship in test-driven development, production software patterns, and TypeScript.",
+]
+
+# --------------------------------------------------------- Contracting
+
+[[companies]]
+id = "contractor"
+name = "Independent Contractor"
+note = "Various clients"
+generic = false
+
+[[companies.roles]]
+id = "contractor-frontend"
+title = "Frontend Engineer"
+start = "Jan 2018"
+end = "Mar 2018"
+location = "Remote"
+generic = false
+bullets = [
+  "Built UI/UX features for mobile applications in React Native and brought client apps to market.",
+]
+
+# ------------------------------------------------- Structural engineering
+
+[[companies]]
+id = "desimone"
+name = "DeSimone Consulting Engineers"
+note = "200 person structural engineering firm"
+generic = true
+
+[[companies.roles]]
+id = "desimone-engineer"
+title = "Project Engineer"
+start = "Sep 2014"
+end = "Jul 2017"
+location = "Las Vegas, NV · Boston, MA"
+generic = true
+bullets = [
+  "Wrote software used by other engineers to automate wind load analysis and the design of long-span members and high-strength connections.",
+  "Produced structural design and analysis for commercial and hospitality projects, including The Surf Club (Miami) and Resorts World Las Vegas.",
+]
+
+[[companies]]
+id = "lionakis"
+name = "Lionakis"
+note = ""
+generic = false
+
+[[companies.roles]]
+id = "lionakis-designer"
+title = "Designer / Project Engineer"
+start = "Jan 2014"
+end = "Aug 2014"
+location = "Sacramento, CA"
+generic = false
+bullets = [
+  "Structural design and analysis for educational and healthcare facilities.",
+]
+
+# ------------------------------------------------------------ Education
+
+[[education]]
+id = "app-academy"
+school = "App Academy"
+detail = "Immersive full-stack software development program"
+year = "2017"
+generic = true
+
+[[education]]
+id = "calpoly"
+school = "California Polytechnic State University, San Luis Obispo"
+detail = "BS Architectural Engineering, Minor Mathematics, cum laude"
+year = "2013"
+generic = true
+
+[[education]]
+id = "mit"
+school = "MIT Advanced Study Program"
+detail = "Real Analysis (18.100B), for credit"
+year = ""
+generic = false

@@ -37,10 +37,14 @@ pub fn Header() -> impl IntoView {
             path: "/work_history",
             label: "work history",
         },
+        NavItem {
+            path: "/resume",
+            label: "resume",
+        },
     ];
 
     view! {
-        <nav class="mb-12 sm:mb-24">
+        <nav class="mb-12 sm:mb-24 print:hidden">
             <div class="max-w-4xl px-4 sm:px-8 mx-auto">
                 <div class="flex items-center justify-between h-24">
                     <h1 class="text-lg font-black">

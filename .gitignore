@@ -20,3 +20,6 @@ devenv.lock
 secrets/
 
 .local/
+
+# tailored resume variants
+/resume/variants/

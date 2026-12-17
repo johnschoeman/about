@@ -21,6 +21,7 @@ in
   packages = [
     trunk
     pkgs.tailwindcss_4
+    pkgs.typst
   ];
 
   languages.rust = {
@@ -29,6 +30,22 @@ in
     targets = [ "wasm32-unknown-unknown" ];
     components = [ "rustc" "cargo" "clippy" "rustfmt" "rust-analyzer" ];
   };
+
+  scripts.resume-build.exec = ''
+    typst compile --creation-timestamp 0 resume/resume.typ public/resume.pdf
+  '';
+
+  scripts.resume-check.exec = ''
+    tmp=$(mktemp --suffix=.pdf)
+    typst compile --creation-timestamp 0 resume/resume.typ "$tmp"
+    if ! cmp -s "$tmp" public/resume.pdf; then
+      echo "public/resume.pdf is missing or stale. Run: devenv shell -- resume-build" >&2
+      rm -f "$tmp"
+      exit 1
+    fi
+    rm -f "$tmp"
+    echo "resume.pdf up to date"
+  '';
 
   processes.serve.exec = "trunk serve";
 }
