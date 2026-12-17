@@ -16,9 +16,9 @@ pub fn WorkSummary() -> impl IntoView {
                 <div class="sm:pl-8 w-full">
                     <h3 class="text-2xl font-semibold text-gray-900">"Gen AI Tools Specialist"</h3>
                     <p class="mt-2">
-                        "I help engineering teams adopt AI coding tools safely and effectively. "
-                        "I run pilots, build shared tooling and plugins, and define the governance "
-                        "that lets teams use Claude Code with confidence."
+                        "I turn AI coding tools from individual experiments into safe, shared team practice. "
+                        "I build review agents, plugins, and training, and set defaults and governance "
+                        "so that teams use Claude Code well without having to think about it."
                     </p>
                 </div>
             </div>

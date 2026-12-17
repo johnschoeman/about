@@ -25,9 +25,9 @@ pub fn DetailedExperience() -> impl IntoView {
                 </p>
 
                 <p class="mt-2">
-                    "I established continuous delivery culture, reducing deployment cycles from 6+ months to weekly production releases, "
-                    "while maintaining less than 1% change failure rate. Led complete UI rewrites for flagship products and managed "
-                    "a team of 5 engineers plus 2 contractors across frontend development initiatives."
+                    "I introduced continuous delivery as a principal engineer, and I now apply the "
+                    "same approach to AI adoption: make the good practice the default, "
+                    "and keep humans accountable for what ships."
                 </p>
             </div>
 
@@ -35,25 +35,45 @@ pub fn DetailedExperience() -> impl IntoView {
                 <h4 class="leading-tight text-base font-semibold text-gray-900">"Gen AI Tools Specialist"</h4>
                 <div class="text-sm text-gray-700">"Feb 2026 - Present · Boston, MA"</div>
                 <p class="mt-2">
-                    "Helping engineering teams adopt AI coding tools safely and effectively, "
-                    "through training, shared tooling, and governance."
+                    "I turn AI coding tools from individual experiments into safe, shared team practice. "
+                    "Review capacity, not code generation, is the real limit, so I build review tooling "
+                    "and invest in harnesses, testing, and defaults that make good practice the easy path."
                 </p>
                 <ul class="mt-4 text-base pl-8 list-disc">
                     <li>
-                        "Ran a 10-developer Claude Code pilot: 97% reported higher productivity and "
-                        "4-10 hours saved per week. Wrote the playbook for scaling to 50+ developers"
+                        "Helped grow Claude adoption from zero to ~230 users company-wide, ~50 using "
+                        "Claude Code for development. Ran a 10-developer pilot first (97% reported higher "
+                        "productivity, 4-10 hours saved per week), then led the rollout through tool "
+                        "management and developer training"
                     </li>
                     <li class="mt-1">
-                        "Built the Context Library and an Evolv Claude Code plugin that delivers skills, "
-                        "context, and training with zero setup, including shared repo-setup tooling"
+                        "Built a CI code review agent that applies Evolv's coding standards across web "
+                        "and hardware repositories: ~20 production repos, thousands of PRs reviewed, often "
+                        "catching critical bugs. Blocking or advisory per repo, with pre-supplied prompts "
+                        "that tell developers how to fix each issue"
+                    </li>
+                    <li class="mt-1">
+                        "Made good practice the default: Sonnet and low-effort model defaults (Opus costs "
+                        "~5x), plugins that auto-install, and preconfigured settings. Documentation and "
+                        "announcements did not change behavior; automated defaults and in-person training did"
+                    </li>
+                    <li class="mt-1">
+                        "Built and distributed 7 Claude Code plugins for engineering with a versioned "
+                        "publishing pipeline, an Agent Knowledge Base of standards and workflows, and MCP "
+                        "connectors for Atlassian, Loom, and TestRail"
                     </li>
                     <li class="mt-1">
                         "Defined AI security and governance: usage policy, hooks that block destructive "
-                        "commands, and MCP write-access trials taken to the AI committee"
+                        "commands, and Rovo and Bitbucket MCP write-access trials approved by the AI "
+                        "committee. Administered the Anthropic org: groups, API keys, workspaces, and spend"
                     </li>
                     <li class="mt-1">
-                        "Designed an AI-native SDLC: PRD, TRD, and SDD skills plus a practicum "
-                        "for product and QA teams"
+                        "Introduced spec-driven development (OpenSpec, SpecKit), used heavily by the "
+                        "frontend team, and built PRD, TRD, and SDD skills for an AI-native SDLC"
+                    </li>
+                    <li class="mt-1">
+                        "Ran 4 practicums across software and QA teams, training about 30 people, and "
+                        "wrote the Claude Code training material"
                     </li>
                 </ul>
             </div>
