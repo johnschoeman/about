@@ -15,11 +15,15 @@ pub fn BlogPostView() -> impl IntoView {
 
         match find_post(&slug) {
             Some(post) => {
-                let tags = post.tags.iter().map(|tag| {
-                    view! {
-                        <span class="text-xs text-gray-400">{*tag}</span>
-                    }
-                }).collect_view();
+                let tags = post
+                    .tags
+                    .iter()
+                    .map(|tag| {
+                        view! {
+                            <span class="text-xs text-gray-400">{*tag}</span>
+                        }
+                    })
+                    .collect_view();
                 view! {
                     <article>
                         <h1 class="text-5xl font-black text-gray-900">{post.title}</h1>
@@ -29,8 +33,9 @@ pub fn BlogPostView() -> impl IntoView {
                         </div>
                         <div class="prose mt-8" inner_html=post.render_html()></div>
                     </article>
-                }.into_any()
-            },
+                }
+                .into_any()
+            }
             None => view! { <p>"Post not found."</p> }.into_any(),
         }
     }

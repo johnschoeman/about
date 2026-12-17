@@ -10,8 +10,12 @@ pub struct BlogPost {
 
 impl BlogPost {
     fn parse(slug: &'static str, raw: &'static str) -> BlogPost {
-        let raw = raw.strip_prefix("---\n").expect("missing front matter opening ---");
-        let (front, markdown) = raw.split_once("\n---\n").expect("missing front matter closing ---");
+        let raw = raw
+            .strip_prefix("---\n")
+            .expect("missing front matter opening ---");
+        let (front, markdown) = raw
+            .split_once("\n---\n")
+            .expect("missing front matter closing ---");
 
         let mut title = "";
         let mut date = "";
@@ -27,7 +31,13 @@ impl BlogPost {
             }
         }
 
-        BlogPost { slug, title, date, tags, markdown }
+        BlogPost {
+            slug,
+            title,
+            date,
+            tags,
+            markdown,
+        }
     }
 
     pub fn render_html(&self) -> String {
@@ -40,7 +50,10 @@ impl BlogPost {
 
 pub fn all_posts() -> Vec<BlogPost> {
     let mut posts = vec![
-        BlogPost::parse("hello-world", include_str!("../../../../content/blog/hello-world.md")),
+        BlogPost::parse(
+            "hello-world",
+            include_str!("../../../../content/blog/hello-world.md"),
+        ),
         BlogPost::parse(
             "claude-sessions-waybar",
             include_str!("../../../../content/blog/claude-sessions-waybar.md"),
