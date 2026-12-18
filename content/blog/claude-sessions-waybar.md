@@ -68,4 +68,4 @@ This works with any Waybar setup — just point the custom module at the script.
 
 ## Wrapping Up
 
-About 100 lines of bash across two scripts. Full source is linked above as gists, and also lives in my [dotfiles repo](https://github.com/john-s3/dotfiles).
+About 100 lines of bash across two scripts. Full source is linked above as gists, and also lives in my [dotfiles repo](https://github.com/johnschoeman/dotfiles).

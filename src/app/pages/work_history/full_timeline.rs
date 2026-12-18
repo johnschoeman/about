@@ -10,7 +10,7 @@ pub fn FullTimeline() -> impl IntoView {
             <div class="flex mt-8 flex-col sm:flex-row">
                 <div class="flex border-gray-300 sm:w-44">
                     <div class="w-full text-sm text-gray-700 sm:text-right leading-10">
-                        "May 2021 - Now"
+                        "May 2021 - Sep 2021"
                     </div>
                 </div>
                 <div class="sm:pl-8 w-full">
