@@ -1,7 +1,5 @@
 use leptos::prelude::*;
 
-use super::increment_doodle::IncrementDoodle;
-
 #[component]
 pub fn Doodles() -> impl IntoView {
     let doodles = vec![
