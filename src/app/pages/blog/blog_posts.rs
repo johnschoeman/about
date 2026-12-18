@@ -58,6 +58,10 @@ pub fn all_posts() -> Vec<BlogPost> {
             "claude-sessions-waybar",
             include_str!("../../../../content/blog/claude-sessions-waybar.md"),
         ),
+        BlogPost::parse(
+            "rolling-out-ai-coding-tools",
+            include_str!("../../../../content/blog/rolling-out-ai-coding-tools.md"),
+        ),
     ];
     posts.sort_by(|a, b| b.date.cmp(&a.date));
     posts

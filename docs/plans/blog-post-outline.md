@@ -23,8 +23,8 @@ What I learned rolling out AI coding tools to an engineering org.
 7. **Guardrails that are enforced.** Hooks that block destructive commands versus policy documents.
 8. **Running a pilot.** What a 10-developer cohort taught: structure beats tool access.
 
-## Open Questions
+## Decisions
 
-- Which section leads?
-- Which numbers are cleared for publication? See `gen-ai-role-metrics.md`.
-- Where does the post live on the site (blog module)?
+- Lead section: Defaults beat documentation. The rest of the post builds on it.
+- Numbers: none published. `gen-ai-role-metrics.md` has no cleared values. The ~5x model cost ratio stays as a rough comparison.
+- Location: blog module exists. Draft is `content/blog/rolling-out-ai-coding-tools.md`, not yet registered in `blog_posts.rs`.
