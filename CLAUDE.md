@@ -99,6 +99,17 @@ When verifying, run checks inside `devenv shell` (prefix: `devenv shell --`).
 You may only set `passes` to `true` — never remove or edit feature definitions.
 Add new features when adding functionality.
 
+## Multica
+
+Issue tracking via the `multica` CLI. Run `multica <command> --help` for usage.
+
+- Workspace: `Cygnus X-1` (`cygnus-x-1-zlxg`), issue prefix `CYGN`.
+- One issue per plan in `docs/plans/*.md`. Title is the H1. Description is `--description-file <plan>`.
+- `--description-file` paths must be inside the cwd, or pass `--allow-external-file`.
+- `--output` defaults to `json`. Use `--output table` for readable output.
+- Run `multica issue search` before creating an issue to avoid duplicates.
+- Never delete issues or change status or assignee unless asked.
+
 ## Conventions
 
 - Rust nightly, edition 2024

@@ -183,7 +183,7 @@ pub fn DetailedExperience() -> impl IntoView {
                     <p class="mt-2">
                         "Development Team Lead for the ignite team specializing in early-stage "
                         "proof of concepts and first product iterations. My role breaks down as "
-                        "70% individual contributor and 30% managerial."
+                        "50% individual contributor and 50% managerial."
                     </p>
                     <ul class="mt-4 text-base pl-8 list-disc">
                         <li>
@@ -215,7 +215,7 @@ pub fn DetailedExperience() -> impl IntoView {
                     <div class="text-sm text-gray-700">"Mar 2020 - Jan 2021 (8 mos) · Boston, MA"</div>
                     <p class="mt-2">
                         "Development Team Lead for the Boston studio. The role broke down as "
-                        "90% individual contributor and 10% managerial."
+                        "70% individual contributor and 30% managerial."
                     </p>
                     <ul class="mt-4 text-base pl-8 list-disc">
                         <li>
