@@ -66,3 +66,39 @@ pub fn all_posts() -> Vec<BlogPost> {
 pub fn find_post(slug: &str) -> Option<BlogPost> {
     all_posts().into_iter().find(|p| p.slug == slug)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const RAW: &str = "---\ntitle: Hi\ndate: 2026-01-02\ntags: a, b\n---\n# Heading\n";
+
+    #[test]
+    fn parse_reads_front_matter_fields() {
+        let post = BlogPost::parse("hi", RAW);
+        assert_eq!(post.title, "Hi");
+        assert_eq!(post.date, "2026-01-02");
+        assert_eq!(post.tags, vec!["a", "b"]);
+        assert_eq!(post.markdown, "# Heading\n");
+    }
+
+    #[test]
+    fn render_html_converts_markdown() {
+        let post = BlogPost::parse("hi", RAW);
+        assert!(post.render_html().contains("<h1>Heading</h1>"));
+    }
+
+    #[test]
+    #[should_panic(expected = "missing front matter opening")]
+    fn parse_panics_without_front_matter() {
+        BlogPost::parse("x", "no front matter");
+    }
+
+    #[test]
+    fn all_posts_are_sorted_newest_first_and_findable() {
+        let posts = all_posts();
+        assert!(posts.windows(2).all(|w| w[0].date >= w[1].date));
+        assert!(find_post(posts[0].slug).is_some());
+        assert!(find_post("does-not-exist").is_none());
+    }
+}

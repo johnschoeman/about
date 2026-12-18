@@ -34,42 +34,8 @@ impl Grid {
         self.data.get(row)?.get(col).copied()
     }
 
-    pub fn update_cell(&mut self, row: usize, col: usize, value: u32) {
-        if let Some(cell) = self.data.get_mut(row).and_then(|r| r.get_mut(col)) {
-            *cell = value;
-        }
-    }
-
     pub fn increment_cell(&mut self, row_idx: usize, col_idx: usize) {
         if let Some(cell) = self.data.get_mut(row_idx).and_then(|r| r.get_mut(col_idx)) {
-            *cell += 1;
-        }
-    }
-
-    pub fn increment_row_and_column(&mut self, row_idx: usize, col_idx: usize) {
-        for (r_idx, row) in self.data.iter_mut().enumerate() {
-            for (c_idx, cell) in row.iter_mut().enumerate() {
-                if r_idx == row_idx || c_idx == col_idx {
-                    *cell += 1;
-                }
-            }
-        }
-    }
-
-    pub fn increment_all_cells(&mut self) {
-        for row in self.data.iter_mut() {
-            for cell in row.iter_mut() {
-                *cell += 1;
-            }
-        }
-    }
-
-    pub fn increment_random_cell(&mut self) {
-        let mut rng = rand::rng();
-        let row = rng.random_range(0..self.rows);
-        let col = rng.random_range(0..self.cols);
-
-        if let Some(cell) = self.data.get_mut(row).and_then(|r| r.get_mut(col)) {
             *cell += 1;
         }
     }
@@ -127,10 +93,6 @@ impl Grid {
         self.data = new_data;
     }
 
-    pub fn rows(&self) -> impl Iterator<Item = &Vec<u32>> {
-        self.data.iter()
-    }
-
     pub fn into_rows(self) -> Vec<Vec<u32>> {
         self.data
     }
@@ -175,7 +137,6 @@ pub fn OrthoBoardDoodle() -> impl IntoView {
                             .enumerate()
                             .map(move |(col_idx, cell_value)| {
                                 let color_class = determine_color(cell_value);
-                                let text = format!("{}", cell_value);
                                 view! {
                                     <div
                                         class=format!("cursor-pointer aspect-square {}", color_class)

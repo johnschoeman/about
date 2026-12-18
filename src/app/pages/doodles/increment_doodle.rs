@@ -1,5 +1,4 @@
 use leptos::prelude::*;
-use rand::RngExt;
 use std::time::Duration;
 
 const ROW_COUNT: usize = 16;
@@ -21,7 +20,6 @@ pub struct Grid {
 
 impl Grid {
     pub fn new(rows: usize, cols: usize) -> Self {
-        let mut rng = rand::rng();
         let data = (0..rows)
             // .map(|_| (0..cols).map(|_| 0).collect())
             .map(|_| (0..cols).map(|_| 1).collect())
@@ -37,42 +35,8 @@ impl Grid {
         self.data.get(row)?.get(col).copied()
     }
 
-    pub fn update_cell(&mut self, row: usize, col: usize, value: u32) {
-        if let Some(cell) = self.data.get_mut(row).and_then(|r| r.get_mut(col)) {
-            *cell = value;
-        }
-    }
-
     pub fn increment_cell(&mut self, row_idx: usize, col_idx: usize) {
         if let Some(cell) = self.data.get_mut(row_idx).and_then(|r| r.get_mut(col_idx)) {
-            *cell += 1;
-        }
-    }
-
-    pub fn increment_row_and_column(&mut self, row_idx: usize, col_idx: usize) {
-        for (r_idx, row) in self.data.iter_mut().enumerate() {
-            for (c_idx, cell) in row.iter_mut().enumerate() {
-                if r_idx == row_idx || c_idx == col_idx {
-                    *cell += 1;
-                }
-            }
-        }
-    }
-
-    pub fn increment_all_cells(&mut self) {
-        for row in self.data.iter_mut() {
-            for cell in row.iter_mut() {
-                *cell += 1;
-            }
-        }
-    }
-
-    pub fn increment_random_cell(&mut self) {
-        let mut rng = rand::rng();
-        let row = rng.random_range(0..self.rows);
-        let col = rng.random_range(0..self.cols);
-
-        if let Some(cell) = self.data.get_mut(row).and_then(|r| r.get_mut(col)) {
             *cell += 1;
         }
     }
@@ -146,10 +110,6 @@ impl Grid {
         self.data = new_data;
     }
 
-    pub fn rows(&self) -> impl Iterator<Item = &Vec<u32>> {
-        self.data.iter()
-    }
-
     pub fn into_rows(self) -> Vec<Vec<u32>> {
         self.data
     }
@@ -194,7 +154,6 @@ pub fn IncrementDoodle() -> impl IntoView {
                             .enumerate()
                             .map(move |(col_idx, cell_value)| {
                                 let color_class = determine_color(cell_value);
-                                let text = format!("{}", cell_value);
                                 view! {
                                     <div
                                         class=format!("cursor-pointer aspect-square {} ", color_class)
@@ -248,5 +207,51 @@ fn determine_color(value: u32) -> &'static str {
         purple_style
     } else {
         gray_style
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn new_grid_has_requested_size_filled_with_ones() {
+        let grid = Grid::new(3, 4);
+        assert_eq!(grid.get_cell(2, 3), Some(1));
+        assert_eq!(grid.get_cell(3, 0), None);
+        assert_eq!(grid.get_cell(0, 4), None);
+    }
+
+    #[test]
+    fn increment_cell_adds_one_and_ignores_out_of_bounds() {
+        let mut grid = Grid::new(2, 2);
+        grid.increment_cell(1, 1);
+        grid.increment_cell(5, 5);
+        assert_eq!(grid.get_cell(1, 1), Some(2));
+        assert_eq!(grid.get_cell(0, 0), Some(1));
+    }
+
+    #[test]
+    fn corner_cell_has_three_neighbors_and_center_has_eight() {
+        let grid = Grid::new(3, 3);
+        assert_eq!(grid.get_neighbors(0, 0).len(), 3);
+        assert_eq!(grid.get_neighbors(1, 1).len(), 8);
+    }
+
+    #[test]
+    fn automaton_step_leaves_grid_dimensions_unchanged() {
+        let mut grid = Grid::new(4, 4);
+        grid.update_cellular_automaton();
+        assert_eq!(grid.get_cell(3, 3).is_some(), true);
+        assert_eq!(grid.get_cell(4, 0), None);
+    }
+
+    #[test]
+    fn color_follows_modulus_rules() {
+        assert_eq!(determine_color(3), "bg-white hover:bg-gray-100");
+        assert_eq!(determine_color(37), "bg-green-300 hover:brightness-95");
+        assert_eq!(determine_color(73), "bg-blue-300 hover:brightness-95");
+        assert_eq!(determine_color(49), "bg-purple-300 hover:brightness-95");
+        assert_eq!(determine_color(1), "bg-gray-800 hover:brightness-150");
     }
 }
