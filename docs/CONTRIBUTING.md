@@ -20,4 +20,19 @@ Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workfl
 
 ## Pull requests
 
-[Branch naming, review expectations, required CI checks.]
+Before opening:
+
+- Run the Verify commands.
+- Add a feature to `.claude/features.json` for new functionality. Set `passes: true` only when verified.
+
+Review:
+
+- Rust nightly, edition 2024.
+- `mod.rs` files re-export modules.
+- Component filenames are snake_case and match the component name.
+- Tailwind utility classes live inline in `view!`.
+- Register new routes in `app.rs` and update the route list in CLAUDE.md.
+- Leave `netlify.sh` and `netlify.toml` unchanged unless intended.
+- Keep work history, home and resume content consistent.
+
+Description: why, what changed, how verified.
