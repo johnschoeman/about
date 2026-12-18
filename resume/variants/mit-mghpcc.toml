@@ -1,7 +1,7 @@
 name = "John Schoeman"
 headline = "Senior Full Stack Engineer · Web Platforms · AI Tooling"
 location = "Boston, MA"
-summary = "Full-stack engineer with 8+ years building user-facing web applications, APIs, and internal tools. Python and Ruby on Rails backends, React and TypeScript frontends, REST, GraphQL, and gRPC APIs, and dashboards on ClickHouse. Currently building AI developer tooling and governance at company scale."
+summary = "Product-oriented full-stack engineer with nearly 9 years building reliable digital products and applications, from early-stage prototypes to production platforms. Led the fleet user portal and dashboard application for thousands of deployed IoT devices, led teams of engineers and outside contractors, and now builds AI developer tooling used across the company."
 
 [links]
 email = "johnschoeman1729@gmail.com"
@@ -11,23 +11,19 @@ linkedin = "https://www.linkedin.com/in/john-schoeman-36894658/"
 
 [[skills]]
 group = "Languages"
-items = ["Python", "TypeScript", "JavaScript", "Ruby", "SQL", "HTML", "CSS", "Rust"]
+items = ["TypeScript", "JavaScript", "Python", "SQL", "HTML", "CSS", "Rust"]
 
 [[skills]]
 group = "Backend and APIs"
-items = ["Ruby on Rails", "REST", "GraphQL", "gRPC", "PostgreSQL", "ClickHouse", "Windmill"]
+items = ["Ruby on Rails", "REST", "GraphQL", "gRPC", "PostgreSQL", "Docker", "Kubernetes"]
 
 [[skills]]
 group = "Frontend"
-items = ["React", "React Native", "Effect", "Electron", "Tailwind CSS"]
+items = ["React", "React Native", "EffectTS", "Electron", "Tailwind CSS"]
 
 [[skills]]
 group = "Delivery"
-items = ["Git", "CI/CD", "TDD", "Agile", "Playwright", "Jest", "AWS", "Docker", "Kubernetes (personal projects)"]
-
-[[skills]]
-group = "AI Tooling"
-items = ["Claude Code", "MCP", "Claude API", "CI code review agents", "AI governance"]
+items = ["Git", "Agentic Development", "AWS", "CI/CD", "Nix", "TDD", "Playwright", "Jest"]
 
 [[companies]]
 id = "evolv"
@@ -43,11 +39,9 @@ end = "Present"
 location = "Boston, MA"
 generic = true
 bullets = [
-  "Grew Claude adoption from zero to ~230 users company-wide, ~50 using Claude Code for development. Ran a 10-developer pilot first (97% reported higher productivity, 4-10 hours saved per week), then led the rollout.",
-  "Built a CI code review agent applying coding standards across ~20 production web and hardware repositories. Thousands of PRs reviewed, often catching critical bugs. Blocking or advisory per repo.",
-  "Built an engineering operations dashboard on ClickHouse and Windmill.",
-  "Built and distributed 7 Claude Code plugins with a versioned publishing pipeline, an Agent Knowledge Base of standards and workflows, and MCP connectors for Atlassian, Loom, and TestRail.",
-  "Defined secure-use practices for AI tooling: usage policy, hooks that block destructive commands, and MCP write-access trials approved by the AI committee. Administered the Anthropic org.",
+  "Helped manage Claude adoption growth from zero to ~230 users company-wide, ~50 using Claude Code for development, after a 10-developer pilot (97% reported higher productivity, 4-10 hours saved per week).",
+  "Built a CI code review agent with Python on CircleCI applying coding standard and review across ~20 production web and hardware repositories (thousands of PRs reviewed), and 7 Claude Code plugins with MCP connectors for R&D teams.",
+  "Defined secure-use practices and managed access groups for AI tooling: usage policy, hooks that block destructive commands, and write access.",
   "Introduced spec-driven development (OpenSpec, SpecKit) and built PRD, TRD, and SDD skills for an AI-native SDLC. Trained about 30 people across 4 practicums.",
 ]
 
@@ -57,10 +51,11 @@ title = "Engineering Manager, eXpedite"
 start = "Jun 2024"
 end = "Jun 2025"
 location = "Boston, MA"
-generic = false
+generic = true
 bullets = [
-  "Took over the eXpedite program mid-flight and delivered its production milestones.",
+  "Took over the eXpedite program mid-flight and delivered its v1.0 production milestones.",
   "Managed the team and the stakeholder delivery plan.",
+  "Rebuilt the on device user interface with Electron and React interacting with hardware services over gRPC, replacing licensed tools costing the company over $50,000 annually."
 ]
 
 [[companies.roles]]
@@ -71,8 +66,8 @@ end = "Jun 2024"
 location = "Boston, MA"
 generic = true
 bullets = [
-  "Led a complete UI rewrite of the flagship scanner product and fleet management client using TypeScript, React, Effect, React Native, and Electron, while remaining an individual contributor on product features.",
-  "Reduced release cycles from 6+ months to weekly production deployments with a <1% change failure rate.",
+  "Led a complete UI rewrite of the flagship scanner product and fleet management client, migrating from Angular to React with TypeScript and EffectTS, while remaining an individual contributor on product features.",
+  "Reduced release cycles from 6+ months to weekly production deployments with a <1% change failure rate, bringing the team to elite DORA performance.",
   "Introduced functional programming, continuous delivery, and test-driven development.",
   "Led a team of 5 engineers and 2 contractors. Set technical strategy and hiring practices for the frontend organization.",
 ]
@@ -103,9 +98,9 @@ title = "Ignite Development Team Lead"
 start = "Jan 2021"
 end = "Sep 2021"
 location = "Remote"
-generic = false
+generic = true
 bullets = [
-  "Led the team building early-stage proofs of concept and first product iterations (70% individual contributor, 30% management).",
+  "Led the team building early-stage proofs of concept and first product iterations (50% individual contributor, 50% management).",
   "Scoped new projects and wrote proposals with the managing director. Set technical strategy for the business unit.",
   "Managed developers: 1-on-1s, promotion reviews. Established hiring strategy and the technical interview process.",
 ]
@@ -118,7 +113,7 @@ end = "Jan 2021"
 location = "Boston, MA"
 generic = false
 bullets = [
-  "Led the Boston studio dev team (90% individual contributor, 10% management) while delivering client projects.",
+  "Led a Boston studio developer team (70% individual contributor, 30% management) while delivering client projects.",
   "Worked with the managing director to staff projects and set studio direction.",
   "Managed developers and interviewed new hires.",
 ]
@@ -144,7 +139,7 @@ end = "Sep 2019"
 location = "Boston, MA"
 generic = true
 bullets = [
-  "Shipped full-stack product features in Ruby on Rails and JavaScript/TypeScript for clients from start-ups to growth-stage companies, working closely with designers and product managers.",
+  "Shipped full-stack product features in applications written in Ruby on Rails, PostgreSQL, and JavaScript/TypeScript for clients from start-ups to growth-stage companies, working closely with designers and product managers.",
   "Implemented CI/CD and improved application performance by fixing slow code and database queries.",
   "Gave technical presentations, wrote blog posts, and organized the Boston Ruby, Elixir, and Scala meetups.",
 ]
@@ -157,7 +152,7 @@ end = "Jun 2018"
 location = "Boston, MA"
 generic = false
 bullets = [
-  "Apprenticeship in test-driven development, production software patterns, and TypeScript.",
+  "Apprenticeship in test-driven development, production software patterns, and consulting best practices.",
 ]
 
 [[companies]]
@@ -217,6 +212,13 @@ id = "mit"
 school = "MIT Advanced Study Program"
 detail = "Real Analysis (18.100B), for credit"
 year = "Fall 2026"
+generic = true
+
+[[education]]
+id = "sabbatical"
+school = "Sabbatical, independent study"
+detail = "Mathematics, Rust, Nix, and AI developer tools"
+year = "Jun 2025 - Feb 2026"
 generic = true
 
 [[education]]

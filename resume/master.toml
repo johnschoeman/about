@@ -111,7 +111,7 @@ end = "Sep 2021"
 location = "Remote"
 generic = true
 bullets = [
-  "Led the team building early-stage proofs of concept and first product iterations (70% individual contributor, 30% management).",
+  "Led the team building early-stage proofs of concept and first product iterations (50% individual contributor, 50% management).",
   "Scoped new projects and wrote proposals with the managing director. Set technical strategy for the business unit.",
   "Managed developers: 1-on-1s, promotion reviews. Established hiring strategy and the technical interview process.",
 ]
@@ -124,7 +124,7 @@ end = "Jan 2021"
 location = "Boston, MA"
 generic = false
 bullets = [
-  "Led the Boston studio dev team (90% individual contributor, 10% management) while delivering client projects.",
+  "Led the Boston studio dev team (70% individual contributor, 30% management) while delivering client projects.",
   "Worked with the managing director to staff projects and set studio direction.",
   "Managed developers and interviewed new hires.",
 ]
