@@ -47,11 +47,11 @@ pub fn Header() -> impl IntoView {
         <nav class="mb-12 sm:mb-24 print:hidden">
             <div class="max-w-4xl px-4 sm:px-8 mx-auto">
                 <div class="flex items-center justify-between h-24">
-                    <h1 class="text-lg font-black">
+                    <h1 class="text-lg font-black whitespace-nowrap">
                         <A href="/">"john schoeman"</A>
                     </h1>
                     <div class="flex">
-                        <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <div class="hidden sm:ml-6 sm:flex sm:space-x-4 lg:space-x-8">
                             {links.clone().into_iter()
                                 .map(|link| view! {
                                    <NavLink path=link.path label=link.label />
@@ -111,7 +111,7 @@ fn NavLink(path: &'static str, label: &'static str) -> impl IntoView {
     let location = use_location();
 
     let mobile_base_style = "items-center text-lg font-medium py-2 px-4 border-l-4 block";
-    let desktop_base_style = "sm:inline-flex sm:border-b-4 sm:border-l-0 sm:px-2 sm:pt-2";
+    let desktop_base_style = "sm:inline-flex sm:border-b-4 sm:border-l-0 sm:px-2 sm:pt-2 sm:whitespace-nowrap";
     let base_style = format!("{} {}", mobile_base_style, desktop_base_style);
 
     let mobile_inactive_style = "text-gray-500 border-transparent hover:border-gray-300 hover:text-gray-700 hover:bg-gray-50";
