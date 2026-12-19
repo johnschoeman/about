@@ -122,6 +122,15 @@ Check deploys with `scripts/netlify-readonly.sh <operation>`. Allowed: `listSite
 - The wrapper allowlist is a guardrail, not a boundary.
 - Without the token, detect a finished deploy by polling the live site (`/audit-production` step 1).
 
+## Pull requests
+
+Check a PR with `bash scripts/pr-checks.sh [pr-number | branch]`. Default is the current branch.
+
+- Prints check runs, commit statuses (including the Netlify deploy-preview URL) and the CI job steps.
+- Uses the unauthenticated GitHub API. Works for this public repo, limited to 60 requests an hour.
+- Change `api()` in the script when agents get GitHub credentials (T-14).
+- Audit a preview with `/audit-production` in preview mode.
+
 ## Conventions
 
 - Rust nightly, edition 2024
