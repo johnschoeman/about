@@ -85,7 +85,7 @@ fn header(resume: &Resume) -> impl IntoView + use<> {
         <div class="text-center">
             <h1 class="text-4xl font-black">{resume.name.clone()}</h1>
             <div class="mt-1 text-gray-700">{resume.headline.clone()}</div>
-            <div class="mt-1 text-sm space-x-2">
+            <div class="flex flex-wrap justify-center mt-1 text-sm gap-x-3 gap-y-2">
                 <span>{resume.location.clone()}</span>
                 <a class=LINK href=format!("mailto:{}", resume.links.email)>{resume.links.email.clone()}</a>
                 <a class=LINK href=resume.links.site.clone()>"johnschoeman.com"</a>
