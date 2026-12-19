@@ -118,3 +118,17 @@ Issue tracking via the `multica` CLI. Run `multica <command> --help` for usage.
 - Component filenames use snake_case matching the component name
 - Tailwind utility classes applied directly in `view!` macro templates
 - Links and navigation items defined as inline data within components
+
+## Agent skills
+
+### Issue tracker
+
+Multica (`multica` CLI), not GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. Glossary is at `docs/GLOSSARY.md`. See `docs/agents/domain.md`.
