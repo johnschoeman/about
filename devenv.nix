@@ -22,6 +22,7 @@ in
     trunk
     pkgs.tailwindcss_4
     pkgs.typst
+    pkgs.nodejs
   ];
 
   languages.rust = {
@@ -46,6 +47,8 @@ in
     rm -f "$tmp"
     echo "resume.pdf up to date"
   '';
+
+  scripts.lighthouse.exec = "bash scripts/lighthouse.sh";
 
   processes.serve.exec = "trunk serve";
 }
