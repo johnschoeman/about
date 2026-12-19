@@ -41,7 +41,7 @@ pub fn DetailedExperience() -> impl IntoView {
                 </p>
                 <ul class="mt-4 text-base pl-8 list-disc">
                     <li>
-                        "Helped grow Claude adoption from zero to ~230 users company-wide, ~50 using "
+                        "Helped grow Claude adoption from zero to ~230 users company-wide, ~135 using "
                         "Claude Code for development. Ran a 10-developer pilot first (97% reported higher "
                         "productivity, 4-10 hours saved per week), then led the rollout through tool "
                         "management and developer training"
@@ -57,7 +57,7 @@ pub fn DetailedExperience() -> impl IntoView {
                     </li>
                     <li class="mt-1">
                         "Made good practice the default: Sonnet and low-effort model defaults (Opus costs "
-                        "~5x), plugins that auto-install, and preconfigured settings. Documentation and "
+                        "2x Sonnet per token), plugins that auto-install, and preconfigured settings. Documentation and "
                         "announcements did not change behavior; automated defaults and in-person training did"
                     </li>
                     <li class="mt-1">

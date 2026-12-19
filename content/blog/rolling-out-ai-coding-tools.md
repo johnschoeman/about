@@ -26,7 +26,7 @@ If the right setup requires a person to take a step, most people will not take i
 
 Most orgs run the most expensive model for everything. It feels safe. It is also wasteful.
 
-Set a cheaper model and lower reasoning effort as the default. Let people raise them when a task needs it. The most capable model costs roughly five times as much as the mid-tier one, and most daily work does not need it.
+Set a cheaper model and lower reasoning effort as the default. Let people raise them when a task needs it. The most capable model costs about twice as much as the mid-tier one, and most daily work does not need it.
 
 The default does the work here, as in the previous section. People rarely change the model picker, so whatever you preset is what the org runs.
 
