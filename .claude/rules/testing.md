@@ -16,6 +16,12 @@ cargo fmt              # Format
 trunk build             # Verify build passes
 ```
 
+Before calling a UI change done, run Lighthouse:
+```bash
+devenv shell -- lighthouse   # reports in .local/lighthouse/
+```
+Check mobile layout at 375, 768 and 1280 px widths.
+
 Verify feature-level acceptance criteria in `.claude/features.json` (Feature Inventory Pattern) inside `devenv shell`:
 ```bash
 devenv shell -- cargo check

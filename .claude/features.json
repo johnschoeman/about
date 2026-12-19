@@ -146,5 +146,23 @@
       "Verify resume/variants/ is listed in .gitignore"
     ],
     "passes": false
+  },
+  {
+    "category": "quality",
+    "description": "Lighthouse scores recorded for every route (mobile and desktop)",
+    "steps": [
+      "Run 'devenv shell -- lighthouse'",
+      "Verify reports exist in .local/lighthouse/ and scores are posted on CYGN-10"
+    ],
+    "passes": false
+  },
+  {
+    "category": "quality",
+    "description": "No layout breakage on mobile (375, 768, 1280 px widths)",
+    "steps": [
+      "Run 'trunk serve' and open each route at 375, 768 and 1280 px",
+      "Verify no horizontal scroll, overlap or clipped content, and tap targets are usable"
+    ],
+    "passes": false
   }
 ]

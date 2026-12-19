@@ -11,7 +11,10 @@ trunk build --release # Production build
 cargo check           # Type check
 cargo clippy          # Lint
 cargo fmt             # Format
+devenv shell -- lighthouse  # Release build + Lighthouse (mobile, desktop) on every route
 ```
+
+Lighthouse runs `npx lighthouse@13.7.0` against system Chrome (`CHROME_PATH`) using the public npm registry. Reports are written to `.local/lighthouse/` (gitignored). Update the pinned version in `devenv.nix` to upgrade.
 
 ## Repository Structure
 
