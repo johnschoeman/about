@@ -12,3 +12,10 @@ getrandom = { version = "0.4.2", features = ["wasm_js"] }
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.2.3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
