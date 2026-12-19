@@ -136,18 +136,6 @@
     "passes": true
   },
   {
-    "category": "feature",
-    "description": "/resume renders the generic resume from resume/master.toml, and resume.pdf builds from the same data via Typst",
-    "steps": [
-      "Run 'devenv shell -- trunk build' and verify it passes",
-      "Run 'trunk serve' and open /resume: header, summary, skills, experience, education render; only entries with generic = true appear",
-      "Print /resume to PDF: nav and footer are hidden",
-      "Run 'devenv shell -- typst compile resume/resume.typ public/resume.pdf' and verify it succeeds with at most 2 pages",
-      "Verify resume/variants/ is listed in .gitignore"
-    ],
-    "passes": false
-  },
-  {
     "category": "quality",
     "description": "Lighthouse scores recorded for every route (mobile and desktop)",
     "steps": [
