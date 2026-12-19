@@ -1,6 +1,6 @@
 ---
 name: audit-production
-description: Audit the deployed site (https://www.johnschoeman.com) for deploy health and Lighthouse scores on every route. Checks the build is live, deep links return 200, the WASM is the release build and compressed, then runs Lighthouse mobile and desktop. Use after merging to main, when asked to re-audit production, or to compare live scores with a baseline.
+description: Audit the deployed site (https://www.johnschoeman.com) or a PR deploy preview for deploy health and Lighthouse scores on every route. Checks the build is live, deep links return 200, the WASM is the release build and compressed, then runs Lighthouse mobile and desktop. Use after merging to main, when asked to re-audit production, or to compare live scores with a baseline.
 ---
 
 # Audit Production
@@ -12,6 +12,15 @@ Audit the live site. Read-only except the optional Multica comment.
 - Base URL. Default: `https://www.johnschoeman.com`.
 - Baseline. Default: the scores in the last audit comment on the Multica issue the user names. Ask which issue when none is given.
 - Issue key to post results to. Optional.
+
+## Preview mode
+
+Audit a pull request's deploy preview before merging. Use when the user names a PR.
+
+1. Run `bash scripts/pr-checks.sh <pr-number>`. Stop and report if a check run failed or is not completed.
+2. Take the preview URL from the `netlify/*/deploy-preview` status (`https://deploy-preview-<n>--<site>.netlify.app`).
+3. Use that URL as the base URL in steps 2 to 4. Skip step 1.
+4. Run the Lighthouse step against the preview: `devenv shell -- lighthouse <preview-url>`.
 
 ## Process
 
