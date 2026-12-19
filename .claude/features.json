@@ -154,7 +154,7 @@
       "Run 'devenv shell -- lighthouse'",
       "Verify reports exist in .local/lighthouse/ and scores are posted on CYGN-10"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "quality",
@@ -163,6 +163,6 @@
       "Run 'trunk serve' and open each route at 375, 768 and 1280 px",
       "Verify no horizontal scroll, overlap or clipped content, and tap targets are usable"
     ],
-    "passes": false
+    "passes": true
   }
 ]
