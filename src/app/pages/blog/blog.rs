@@ -17,7 +17,7 @@ pub fn Blog() -> impl IntoView {
                         let href = format!("/blog/{}", post.slug);
                         let tags = post.tags.iter().map(|tag| {
                             view! {
-                                <span class="text-xs text-gray-400">{*tag}</span>
+                                <span class="text-xs text-gray-500">{*tag}</span>
                             }
                         }).collect_view();
                         view! {

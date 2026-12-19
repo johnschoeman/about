@@ -85,7 +85,7 @@ pub fn Doodles() -> impl IntoView {
                         let idx_str = format!("{:02}", length - idx - 1);
                         view! {
                             <li class="flex flex-row items-center mt-8">
-                                <p class="w-12 h-full text-2xl font-bold text-gray-400 align-middle">
+                                <p class="w-12 h-full text-2xl font-bold text-gray-500 align-middle">
                                     {idx_str}
                                 </p>
                                 <a
