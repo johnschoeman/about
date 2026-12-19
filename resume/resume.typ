@@ -1,6 +1,6 @@
 // Usage: typst compile resume/resume.typ public/resume.pdf
-//        typst compile --input data=variants/foo.toml resume/resume.typ out.pdf
-// Renders entries with `generic = true`. Variant files share master.toml's schema.
+//        typst compile --input data=<file>.toml resume/resume.typ out.pdf
+// Renders entries with `generic = true`. `--input data` overrides the data file.
 
 #let data = toml(sys.inputs.at("data", default: "master.toml"))
 

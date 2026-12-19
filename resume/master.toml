@@ -1,6 +1,5 @@
 # Master resume data. Single source for /resume (web) and resume.pdf (Typst).
 # `generic = true` marks entries included in the base resume.
-# Variants (resume/variants/*.toml, gitignored) select entries by `id`.
 
 name = "John Schoeman"
 headline = "Principal Engineer · Engineering Manager · Gen AI Tools"
