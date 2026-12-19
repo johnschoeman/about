@@ -12,9 +12,10 @@ cargo check           # Type check
 cargo clippy          # Lint
 cargo fmt             # Format
 devenv shell -- lighthouse  # Release build + Lighthouse (mobile, desktop) on every route
+devenv shell -- lighthouse https://www.johnschoeman.com  # Audit the live site (or use /audit-production)
 ```
 
-Lighthouse runs `npx lighthouse@13.7.0` against system Chrome (`CHROME_PATH`) using the public npm registry. Reports are written to `.local/lighthouse/` (gitignored). Update the pinned version in `devenv.nix` to upgrade.
+Lighthouse runs `npx lighthouse@13.7.0` against system Chrome (`CHROME_PATH`) using the public npm registry. Reports are written to `.local/lighthouse/`, or `.local/lighthouse-live/` for a URL (both gitignored). Update the pinned version in `devenv.nix` to upgrade.
 
 ## Repository Structure
 
