@@ -48,7 +48,7 @@ in
     echo "resume.pdf up to date"
   '';
 
-  scripts.lighthouse.exec = "bash scripts/lighthouse.sh";
+  scripts.lighthouse.exec = "bash scripts/lighthouse.sh \"$@\"";
 
   processes.serve.exec = "trunk serve";
 }

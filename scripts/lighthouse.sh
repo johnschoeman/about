@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
-# Release build, then Lighthouse (mobile and desktop) on every route.
+# Lighthouse (mobile and desktop) on every route.
+# No argument: release build, served locally. Reports in .local/lighthouse/.
+# With a base URL: audit that site, no build. Reports in .local/lighthouse-live/.
 set -eu
 
-port=4173
-out=.local/lighthouse
 routes="/ /about /blog /blog/hello-world /doodles /doodles/increment /work_history /resume"
 
-mkdir -p "$out"
-trunk build --release
-
-python3 scripts/spa-server.py "$port" &
-server=$!
-trap 'kill $server' EXIT
-sleep 1
+if [ $# -ge 1 ]; then
+  base="${1%/}"
+  out=.local/lighthouse-live
+  mkdir -p "$out"
+else
+  port=4173
+  base="http://127.0.0.1:$port"
+  out=.local/lighthouse
+  mkdir -p "$out"
+  trunk build --release
+  python3 scripts/spa-server.py "$port" &
+  server=$!
+  trap 'kill $server' EXIT
+  sleep 1
+fi
 
 export CHROME_PATH=$(command -v google-chrome)
 export npm_config_registry=https://registry.npmjs.org/
@@ -23,7 +31,7 @@ for route in $routes; do
   for form in mobile desktop; do
     preset=""
     [ "$form" = desktop ] && preset="--preset=desktop"
-    npx --yes lighthouse@13.7.0 "http://127.0.0.1:$port$route" $preset \
+    npx --yes lighthouse@13.7.0 "$base$route" $preset \
       --only-categories=performance,accessibility,best-practices,seo \
       --chrome-flags="--headless=new" --quiet \
       --output=json --output=html --output-path="$out/$form$name"
