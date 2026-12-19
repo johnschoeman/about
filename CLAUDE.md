@@ -112,6 +112,16 @@ Issue tracking via the `multica` CLI. Run `multica <command> --help` for usage.
 - Run `multica issue search` before creating an issue to avoid duplicates.
 - Never delete issues or change status or assignee unless asked.
 
+## Netlify
+
+Check deploys with `scripts/netlify-readonly.sh <operation>`. Allowed: `listSiteDeploys`, `getSite`, `getDeploy <id>`, `getSiteDeploy <id>`.
+
+- The token lives in `~/.config/agent-secrets/netlify.env` (mode `600`, outside the repo). Keys: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
+- Never print, read or copy the token. Deny rules block `Read` on `~/.config/agent-secrets/**` and `~/.config/netlify/**`.
+- Netlify has no scoped or read-only tokens. The token has full account access. Create it with a 30-day expiry and revoke it when debugging ends.
+- The wrapper allowlist is a guardrail, not a boundary.
+- Without the token, detect a finished deploy by polling the live site (`/audit-production` step 1).
+
 ## Conventions
 
 - Rust nightly, edition 2024

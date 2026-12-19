@@ -9,7 +9,9 @@
       "Bash(chmod 777)",
       "Bash(eval)",
       "Bash(mkfs)",
-      "Bash(dd if=)"
+      "Bash(dd if=)",
+      "Read(~/.config/agent-secrets/**)",
+      "Read(~/.config/netlify/**)"
     ],
     "allow": [
       "Bash(git status)",
