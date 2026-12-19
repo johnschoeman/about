@@ -20,7 +20,7 @@ pub fn BlogPostView() -> impl IntoView {
                     .iter()
                     .map(|tag| {
                         view! {
-                            <span class="text-xs text-gray-400">{*tag}</span>
+                            <span class="text-xs text-gray-500">{*tag}</span>
                         }
                     })
                     .collect_view();
