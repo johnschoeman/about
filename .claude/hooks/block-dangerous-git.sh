@@ -1,19 +1,36 @@
 #!/usr/bin/env bash
 # PreToolUse hook: blocks dangerous git commands before execution.
-# Installed by /setup-repo. Runs on every Bash tool call.
+# Runs on every Bash tool call. Reads the tool call JSON on stdin
+# (.tool_input.command), or $TOOL_INPUT (.command) when stdin is empty.
+#
+# Allowed: creating and switching branches, pushing agent/* branches, and
+# deleting agent/* branches (local and remote). Blocked: force, mirror and
+# all-ref pushes, any push or branch delete that names a ref outside agent/*,
+# pushes with no named branch, and the destructive commands below.
+#
+# A regex on command text is a guardrail, not a boundary. Enforcement is the
+# GitHub ruleset on main and the token scope.
 
-set -euo pipefail
+set -uo pipefail
 
-COMMAND=$(echo "$TOOL_INPUT" | jq -r '.command // empty')
+input=""
+[ -t 0 ] || input=$(cat)
+if [ -n "$input" ]; then
+  COMMAND=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
+else
+  COMMAND=$(printf '%s' "${TOOL_INPUT:-}" | jq -r '.command // empty')
+fi
 [ -z "$COMMAND" ] && exit 0
 
-# Patterns that should never run without explicit user action
+block() {
+  echo "BLOCKED: $1" >&2
+  exit 2
+}
+
+# Patterns that never run without explicit user action.
 BLOCKED_PATTERNS=(
-  'git push'
   'git reset --hard'
   'git clean -f'
-  'git branch -D'
-  'git branch --delete --force'
   'git checkout \.'
   'git restore \.'
   'git stash drop'
@@ -23,9 +40,63 @@ BLOCKED_PATTERNS=(
 
 for pattern in "${BLOCKED_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -qE "$pattern"; then
-    echo "BLOCKED: '$pattern' is not allowed. Run this command yourself if intended."
-    exit 2
+    block "'$pattern' is not allowed. Run this command yourself if intended."
   fi
 done
+
+AGENT_REF='^agent/[A-Za-z0-9._/-]+$'
+
+# Arguments after the git subcommand, with git's own -C/-c options skipped.
+args_after() { # <segment> <subcommand>
+  echo "$1" | sed -E "s/^.*git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*$2[[:space:]]*//"
+}
+
+check_push() {
+  local tok toks refs=0 first=1 dest delete=0
+  read -ra toks <<< "$(args_after "$1" push)"
+  for tok in "${toks[@]}"; do
+    case "$tok" in
+      --force | --force-with-lease* | --mirror | --all | --prune | -f* | -[!-]*f*)
+        block "force, mirror and all-ref pushes are not allowed." ;;
+      --delete | -d) delete=1 ;;
+      -*) ;;
+      *)
+        if [ "$first" = 1 ]; then first=0; continue; fi
+        case "$tok" in +*) block "force refspecs (+ref) are not allowed." ;; esac
+        [[ "$tok" == :* ]] && delete=1
+        dest="${tok##*:}"
+        [[ "$dest" =~ $AGENT_REF ]] || block "only agent/* branches can be pushed or deleted. Got '$tok'. Open a pull request from an agent/* branch."
+        refs=$((refs + 1))
+        ;;
+    esac
+  done
+  [ "$refs" -gt 0 ] || block "name the branch to push, and it must be agent/*. Example: git push origin agent/<name>."
+}
+
+check_branch() {
+  local tok toks destructive=0 refs=()
+  read -ra toks <<< "$(args_after "$1" branch)"
+  for tok in "${toks[@]}"; do
+    case "$tok" in
+      --delete | --force | -[dDf]* | -[!-]*[dDf]*) destructive=1 ;;
+      -*) ;;
+      *) refs+=("$tok") ;;
+    esac
+  done
+  [ "$destructive" = 1 ] || return 0
+  [ "${#refs[@]}" -gt 0 ] || block "name the branch to delete, and it must be agent/*."
+  for tok in "${refs[@]}"; do
+    [[ "$tok" =~ $AGENT_REF ]] || block "only agent/* branches can be deleted or force-moved. Got '$tok'."
+  done
+}
+
+# Check each command in a compound line separately.
+while IFS= read -r segment; do
+  if echo "$segment" | grep -qE 'git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*push([[:space:]]|$)'; then
+    check_push "$segment"
+  elif echo "$segment" | grep -qE 'git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*branch([[:space:]]|$)'; then
+    check_branch "$segment"
+  fi
+done < <(echo "$COMMAND" | sed -E 's/(&&|\|\||;|\|)/\n/g')
 
 exit 0

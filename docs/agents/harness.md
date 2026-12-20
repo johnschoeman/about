@@ -10,7 +10,11 @@ Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.
 4. Write the PR body to a file, then `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
 5. Set the issue to `in_review` and comment the PR link.
 
-Never run `git push` directly. Never force-push. Never merge. The owner merges with squash or rebase.
+- Create branches freely (`git switch -c agent/<name>`).
+- Raw `git push` is allowed only when it names an `agent/*` branch. The hook blocks force, mirror and all-ref pushes, pushes naming any other branch, and pushes with no named branch. It returns the reason.
+- Delete `agent/*` branches freely, locally (`git branch -D`) and on the remote (`git push origin --delete`). Deleting any other branch is blocked.
+- Raw `git push` carries no token. Use `scripts/agent-git.sh push` to authenticate.
+- Never merge. The owner merges with squash or rebase.
 
 ## Credentials
 
