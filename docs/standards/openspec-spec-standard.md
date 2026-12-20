@@ -23,7 +23,7 @@ Rules for writing and maintaining durable behavior specs in `openspec/specs/`. A
 | Size | Split a spec that passes about 15 requirements. |
 | Merge | Merge two specs that govern the same files and change together. |
 
-Current capabilities: `agent-harness`, `blog`, `build`, `deploy`, `site-quality`.
+Current capabilities: `agent-harness`, `agent-sandbox`, `agent-secrets`, `blog`, `build`, `deploy`, `site-quality`.
 
 ## Body Format
 

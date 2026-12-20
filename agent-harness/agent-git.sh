@@ -7,7 +7,7 @@
 # Loads GITHUB_TOKEN from a file outside the repo. Pushes only `agent/*` branches,
 # never forces, and never touches main. This is a guardrail, not a boundary:
 # the real limit is the GitHub ruleset on main and the token's repo scope.
-set -eu
+set -euo pipefail
 
 agent_name="${AGENT_GIT_NAME:-Mika (Multica)}"
 bot_email="283917807+multica-ai[bot]@users.noreply.github.com"

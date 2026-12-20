@@ -7,7 +7,7 @@ Conventions for Bash scripts in this repo, in `scripts/` and `agent-harness/`.
 | Script kind | Definition | Example paths |
 | --- | --- | --- |
 | Standalone script | Run by a person or agent from a terminal. Takes arguments or flags. May print freely. | `scripts/*.sh`, `agent-harness/*.sh` |
-| CI script | Run by a GitHub Actions step. Non-interactive. Configured through environment variables. Its exit code gates the build. | `netlify.sh`, `agent-harness/test.sh`, `agent-harness/check.sh` |
+| CI script | Run by a GitHub Actions step or the Netlify build. Non-interactive. Configured through environment variables. Its exit code gates the build. | `netlify.sh`, `agent-harness/test.sh`, `agent-harness/check.sh` |
 
 Rules apply to both kinds unless a section says otherwise.
 

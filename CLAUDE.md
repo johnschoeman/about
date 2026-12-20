@@ -65,7 +65,7 @@ netlify.sh          # Netlify build script (installs trunk + tailwindcss, runs t
 rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
 .cargo/config.toml  # Sets getrandom_backend="wasm_js" rustflag
 public/             # Static assets (favicon)
-scripts/            # pr-checks.sh, lighthouse.sh, spa-server.py
+scripts/            # pr-checks.sh (+ pr_checks.py and test), lighthouse.sh, spa-server.py
 agent-harness/      # Multica agent harness: wrappers, hook, config, tests, checks (see its README)
 openspec/           # Specs (specs/) and proposed changes (changes/)
 docs/               # Agent and contributor docs
@@ -120,7 +120,7 @@ This commit:
 
 ## Specs
 
-Acceptance criteria live in OpenSpec specs under `openspec/specs/` (`build`, `deploy`, `blog`, `site-quality`, `agent-harness`).
+Acceptance criteria live in OpenSpec specs under `openspec/specs/` (`build`, `deploy`, `blog`, `site-quality`, `agent-harness`, `agent-secrets`, `agent-sandbox`).
 
 - Run verification inside `devenv shell` (prefix: `devenv shell --`).
 - Propose new or changed behavior with `/openspec-propose`. Archive finished changes.

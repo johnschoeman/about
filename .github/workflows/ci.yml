@@ -3,19 +3,35 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-      - run: bash agent-harness/test.sh
-      - run: bash agent-harness/check.sh
-      - uses: dtolnay/rust-toolchain@nightly
+      - name: Check out the repository
+        uses: actions/checkout@v5
+      - name: Run harness tests
+        run: bash agent-harness/test.sh
+      - name: Run harness checks
+        run: bash agent-harness/check.sh
+      - name: Run script tests
+        run: python3 -m unittest discover -s scripts -p '*_test.py'
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@nightly
         with:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --check
-      - run: cargo clippy --target wasm32-unknown-unknown
-      - run: cargo test
-      - run: cargo check --target wasm32-unknown-unknown
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --target wasm32-unknown-unknown
+      - name: Run Rust tests
+        run: cargo test
+      - name: Type check
+        run: cargo check --target wasm32-unknown-unknown

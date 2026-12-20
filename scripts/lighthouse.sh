@@ -2,7 +2,7 @@
 # Lighthouse (mobile and desktop) on every route.
 # No argument: release build, served locally. Reports in .local/lighthouse/.
 # With a base URL: audit that site, no build. Reports in .local/lighthouse-live/.
-set -eu
+set -euo pipefail
 
 routes="/ /blog /blog/hello-world /doodles /doodles/increment /work_history /resume"
 
