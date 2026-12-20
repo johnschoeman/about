@@ -146,8 +146,20 @@ Check a PR with `bash scripts/pr-checks.sh [pr-number | branch]`. Default is the
 
 - Prints check runs, commit statuses (including the Netlify deploy-preview URL) and the CI job steps.
 - Uses the unauthenticated GitHub API. Works for this public repo, limited to 60 requests an hour.
-- Change `api()` in the script when agents get GitHub credentials (T-14).
 - Audit a preview with `/audit-production` in preview mode.
+
+Push and open PRs only through `scripts/agent-git.sh`:
+
+```bash
+bash scripts/agent-git.sh push
+bash scripts/agent-git.sh pr --title "<title>" --body-file <file>
+```
+
+- Work on an `agent/*` branch. The script refuses any other branch and never forces.
+- Never run `git push` directly. The hook blocks it.
+- The token lives in `~/.config/agent-secrets/github.env` (mode `600`). Key: `GITHUB_TOKEN`. Never print, read or copy it.
+- The token is a fine-grained PAT scoped to this repo (Contents and Pull requests write). Give it a 30-day expiry.
+- `scripts/main-ruleset.json` is the ruleset for `main`: PR required, CI `check` required, no force push or deletion, no bypass. The repo owner applies it.
 
 ## Conventions
 
