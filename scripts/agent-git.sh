@@ -44,7 +44,7 @@ guard() {
 }
 
 # Refuse commit messages outside the repo format. Reads the message from -m/--message (repeatable)
-# or -F/--file, as git does. Format: .claude/skills/agent-git/SKILL.md.
+# or -F/--file, as git does. The rule lives in scripts/commit-format.sh.
 validate_message() {
   local msg="" file="" have=0 skip=0 a
   while [ $# -gt 0 ]; do
@@ -66,37 +66,12 @@ validate_message() {
     [ "$file" != - ] && [ -f "$file" ] || { echo "Refusing: message file '$file' not found (stdin is not supported)." >&2; return 1; }
     msg=$(cat "$file")
   fi
-  printf '%s\n' "$msg" | awk '
-    function fail(m) { print "Refusing: " m > "/dev/stderr"; bad = 1 }
-    { line[NR] = $0 }
-    END {
-      title = line[1]
-      if (title == "") fail("empty title.")
-      if (length(title) > 50) fail("title is " length(title) " characters, the limit is 50.")
-      if (title ~ /^[A-Za-z]+(\([^)]*\))?!?: /) fail("title has a type prefix (e.g. \"chore:\"). Use a plain imperative summary.")
-      if (NR > 1 && line[2] != "") fail("line 2 must be blank.")
-      why = 0; tc = 0
-      for (i = 2; i <= NR; i++) {
-        l = line[i]
-        if (l == "Why:") why = i
-        else if (l == "This commit:") tc = i
-        if (length(l) > 72 && l !~ /^(Co-Authored-By|Signed-off-by|AI-Generated-By):/) fail("line " i " is " length(l) " characters, the limit is 72.")
-      }
-      if (!why) fail("missing a \"Why:\" line.")
-      if (!tc) fail("missing a \"This commit:\" line.")
-      if (why && tc && why > tc) fail("\"Why:\" must come before \"This commit:\".")
-      if (why && tc && why < tc) {
-        n = 0
-        for (i = why + 1; i < tc; i++) if (line[i] != "") n++
-        if (!n) fail("\"Why:\" has no text.")
-      }
-      if (tc) {
-        n = 0
-        for (i = tc + 1; i <= NR; i++) if (line[i] != "" && line[i] !~ /^(Co-Authored-By|Signed-off-by|AI-Generated-By):/) n++
-        if (!n) fail("\"This commit:\" has no bullets.")
-      }
-      if (bad) { print "Format: see .claude/skills/agent-git/SKILL.md" > "/dev/stderr"; exit 1 }
-    }'
+  local tmpmsg rc=0
+  tmpmsg=$(mktemp)
+  printf '%s\n' "$msg" > "$tmpmsg"
+  bash "$(dirname "$0")/commit-format.sh" "$tmpmsg" || rc=$?
+  rm -f "$tmpmsg"
+  return "$rc"
 }
 
 # Commit as the agent. Keep the checkout's identity when it is already an accepted agent email.

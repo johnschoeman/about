@@ -5,7 +5,7 @@ Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.
 ## Push and open a PR
 
 1. Create an `agent/<name>` branch.
-2. Commit with `bash scripts/agent-git.sh commit -m "<message>"`. The message follows the repo format (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else.
+2. Commit with `bash scripts/agent-git.sh commit -m "<message>"`. The message follows the repo format (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else. Check a message alone with `bash scripts/commit-format.sh <file>`.
 3. `bash scripts/agent-git.sh push`
 4. Write the PR body to a file, then `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
 5. Set the issue to `in_review` and comment the PR link.
