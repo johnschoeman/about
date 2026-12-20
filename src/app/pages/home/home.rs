@@ -10,7 +10,7 @@ pub fn Home() -> impl IntoView {
             <h1 class="text-4xl sm:text-8xl font-black text-gray-900">"hello!"</h1>
 
             <p class="mt-4 sm:mt-8 text-gray-900">
-                "I'm a software developer with expertise in full stack web development."
+                "I'm a software engineer with expertise in full stack web development."
             </p>
 
             <p class="mt-6 text-gray-900">
