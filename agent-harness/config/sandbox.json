@@ -10,6 +10,7 @@
     },
     "excludedCommands": [
       "multica *",
+      "\"$MULTICA_CLI_PATH\" *",
       "bash agent-harness/agent-git.sh *",
       "bash agent-harness/netlify-readonly.sh *"
     ],
