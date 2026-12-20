@@ -1,0 +1,38 @@
+# Agent harness
+
+Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.md`. Check: `bash scripts/harness-check.sh`.
+
+## Push and open a PR
+
+1. Create an `agent/<name>` branch.
+2. Commit.
+3. `bash scripts/agent-git.sh push`
+4. Write the PR body to a file, then `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
+5. Set the issue to `in_review` and comment the PR link.
+
+Never run `git push` directly. Never force-push. Never merge. The owner merges with squash or rebase.
+
+## Credentials
+
+- Tokens live in `~/.config/agent-secrets/` (mode `600`): `github.env`, `netlify.env`.
+- Never read, print or copy a token.
+- The GitHub token is a fine-grained PAT for this repo (Contents and Pull requests write), 30-day expiry.
+- The Netlify token has full account access. Use only `scripts/netlify-readonly.sh`.
+
+## Protection of `main`
+
+- Ruleset `Protect main`: PR required, CI `check` required, linear history, no force push, no deletion, no bypass.
+- Source: `scripts/main-ruleset.json`. The owner applies it in GitHub.
+
+## Issue status
+
+- Set `in_progress` when you start, `in_review` when you open a PR.
+- Do not change assignee or delete issues unless asked.
+
+## Verify
+
+Run `bash scripts/harness-check.sh` after changing any script, hook, deny rule or the ruleset file. The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
+
+## Limits
+
+The wrappers, hook and deny rules are guardrails, not a boundary. Enforcement comes from the ruleset and the token scope.

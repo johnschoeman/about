@@ -179,6 +179,10 @@ Multica (`multica` CLI), not GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
 
+### Agent harness
+
+Push, PR, credential and `main` rules for agents: `docs/agents/harness.md`. Verify with `bash scripts/harness-check.sh`.
+
 ### Domain docs
 
 Single-context. Glossary is at `docs/GLOSSARY.md`. See `docs/agents/domain.md`.
