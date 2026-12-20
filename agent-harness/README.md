@@ -118,7 +118,7 @@ Run both after changing any script, hook, deny rule or the ruleset file. CI runs
   - `--live` adds the ruleset on `main` through the GitHub API. Override the repository with `HARNESS_REPO=owner/name`.
 - Name modules to run a few: `bash agent-harness/test.sh hook installer`.
 
-Test modules live in `agent-harness/tests/`: `format`, `hook`, `installer`, `secrets`, `wrapper`. Check modules live in `agent-harness/checks/`: `format`, `installer`, `ruleset`, `secrets`. Shared helpers: `agent-harness/lib.sh`. Definitions of test, check, eval and tier: `docs/GLOSSARY.md`.
+Test modules live in `agent-harness/tests/`: `format`, `hook`, `installer`, `secrets`, `wrapper`. Check modules live in `agent-harness/checks/`: `format`, `installer`, `layout`, `ruleset`, `secrets`. Shared helpers: `agent-harness/lib.sh`. Definitions of test, check, eval and tier: `docs/GLOSSARY.md`.
 
 The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
 
