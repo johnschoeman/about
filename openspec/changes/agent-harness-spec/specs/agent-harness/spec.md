@@ -11,9 +11,28 @@ The system SHALL allow an agent to push only branches named `agent/*`, and SHALL
 - **WHEN** an agent runs the sanctioned push command on `main` or any branch not matching `agent/*`
 - **THEN** the push is refused before any network call
 
-#### Scenario: Raw git push
-- **WHEN** an agent runs `git push` directly
-- **THEN** the command is blocked and the agent is told to use the sanctioned push command
+#### Scenario: Raw git push of an agent branch
+- **WHEN** an agent runs `git push` naming an `agent/*` branch, without force or delete options
+- **THEN** the command is allowed
+
+#### Scenario: Raw git push of anything else
+- **WHEN** an agent runs `git push` that names a branch outside `agent/*`, names no branch, or uses force, mirror or all-ref options
+- **THEN** the command is blocked and the reason is returned to the agent
+
+#### Scenario: Delete an agent branch
+- **WHEN** an agent deletes an `agent/*` branch, locally or on the remote
+- **THEN** the command is allowed
+
+#### Scenario: Delete any other branch
+- **WHEN** an agent deletes or force-moves a branch outside `agent/*`
+- **THEN** the command is blocked and the reason is returned to the agent
+
+### Requirement: Agents can create and switch branches
+The system SHALL NOT block an agent from creating, switching to or committing on a branch.
+
+#### Scenario: Create a branch
+- **WHEN** an agent runs `git switch -c agent/<name>` or `git checkout -b agent/<name>`
+- **THEN** the command is allowed
 
 ### Requirement: Main changes only through pull requests
 The system SHALL reject any push to `main` that is not a merged pull request with the CI check passing, for every actor including the repository owner.

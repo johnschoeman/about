@@ -37,8 +37,31 @@ mkrepo "$tmp/main-repo" main
 mkrepo "$tmp/other-repo" feature/x
 (cd "$tmp/other-repo" && expect "push refused on non-agent branch" 2 "not an agent/* branch" -- \
   bash "$root/scripts/agent-git.sh" push)
-expect "raw git push blocked by hook" 2 "BLOCKED" -- \
-  env TOOL_INPUT='{"command":"git push origin agent/x"}' bash "$root/.claude/hooks/block-dangerous-git.sh"
+# hook <name> <expected exit> <command>: feed the hook the JSON Claude Code sends on stdin.
+hook() {
+  local code
+  jq -n --arg c "$3" '{tool_input: {command: $c}}' | bash "$root/.claude/hooks/block-dangerous-git.sh" > /dev/null 2>&1 && code=0 || code=$?
+  if [ "$code" = "$2" ]; then pass "hook: $1"; else fail "hook: $1 (exit $code)"; fi
+}
+hook "allows push of an agent branch" 0 "git push -u origin agent/x"
+hook "allows push with refspec to agent branch" 0 "git push origin HEAD:agent/x"
+hook "allows creating a branch" 0 "git switch -c agent/x"
+hook "blocks push to main" 2 "git push origin main"
+hook "blocks push of HEAD to main" 2 "git push origin HEAD:main"
+hook "blocks push with no named branch" 2 "git push"
+hook "blocks force push" 2 "git push --force origin agent/x"
+hook "blocks short force push" 2 "git push -f origin agent/x"
+hook "blocks plus-refspec push" 2 "git push origin +agent/x"
+hook "allows colon-refspec delete of an agent branch" 0 "git push origin :agent/x"
+hook "blocks main push after an agent push" 2 "git push origin agent/x && git push origin main"
+hook "allows deleting a local agent branch" 0 "git branch -D agent/x"
+hook "allows deleting a remote agent branch" 0 "git push origin --delete agent/x"
+hook "blocks deleting main" 2 "git branch -D main"
+hook "blocks deleting main with an agent branch" 2 "git branch -D agent/x main"
+hook "blocks deleting remote main" 2 "git push origin --delete main"
+hook "blocks moving main" 2 "git branch -f main HEAD"
+expect "hook falls back to TOOL_INPUT" 2 "BLOCKED" -- \
+  env TOOL_INPUT='{"command":"git push origin main"}' bash "$root/.claude/hooks/block-dangerous-git.sh" < /dev/null
 
 echo "== Agents open pull requests with a title and body"
 mkrepo "$tmp/agent-repo" agent/check
