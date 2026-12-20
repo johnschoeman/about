@@ -43,8 +43,65 @@ guard() {
   fi
 }
 
+# Refuse commit messages outside the repo format. Reads the message from -m/--message (repeatable)
+# or -F/--file, as git does. Format: .claude/skills/agent-git/SKILL.md.
+validate_message() {
+  local msg="" file="" have=0 skip=0 a
+  while [ $# -gt 0 ]; do
+    a=$1; shift
+    case "$a" in
+      -m | --message) msg+="${msg:+$'\n\n'}${1:-}"; have=1; shift || true ;;
+      --message=*) msg+="${msg:+$'\n\n'}${a#--message=}"; have=1 ;;
+      -F | --file) file=${1:-}; have=1; shift || true ;;
+      --file=*) file=${a#--file=}; have=1 ;;
+      --no-edit | -C | --reuse-message | -c) skip=1 ;;
+    esac
+  done
+  [ "$skip" = 1 ] && return 0
+  if [ "$have" = 0 ]; then
+    echo "Refusing: pass the message with -m or -F." >&2
+    return 1
+  fi
+  if [ -n "$file" ]; then
+    [ "$file" != - ] && [ -f "$file" ] || { echo "Refusing: message file '$file' not found (stdin is not supported)." >&2; return 1; }
+    msg=$(cat "$file")
+  fi
+  printf '%s\n' "$msg" | awk '
+    function fail(m) { print "Refusing: " m > "/dev/stderr"; bad = 1 }
+    { line[NR] = $0 }
+    END {
+      title = line[1]
+      if (title == "") fail("empty title.")
+      if (length(title) > 50) fail("title is " length(title) " characters, the limit is 50.")
+      if (title ~ /^[A-Za-z]+(\([^)]*\))?!?: /) fail("title has a type prefix (e.g. \"chore:\"). Use a plain imperative summary.")
+      if (NR > 1 && line[2] != "") fail("line 2 must be blank.")
+      why = 0; tc = 0
+      for (i = 2; i <= NR; i++) {
+        l = line[i]
+        if (l == "Why:") why = i
+        else if (l == "This commit:") tc = i
+        if (length(l) > 72 && l !~ /^(Co-Authored-By|Signed-off-by|AI-Generated-By):/) fail("line " i " is " length(l) " characters, the limit is 72.")
+      }
+      if (!why) fail("missing a \"Why:\" line.")
+      if (!tc) fail("missing a \"This commit:\" line.")
+      if (why && tc && why > tc) fail("\"Why:\" must come before \"This commit:\".")
+      if (why && tc && why < tc) {
+        n = 0
+        for (i = why + 1; i < tc; i++) if (line[i] != "") n++
+        if (!n) fail("\"Why:\" has no text.")
+      }
+      if (tc) {
+        n = 0
+        for (i = tc + 1; i <= NR; i++) if (line[i] != "" && line[i] !~ /^(Co-Authored-By|Signed-off-by|AI-Generated-By):/) n++
+        if (!n) fail("\"This commit:\" has no bullets.")
+      }
+      if (bad) { print "Format: see .claude/skills/agent-git/SKILL.md" > "/dev/stderr"; exit 1 }
+    }'
+}
+
 # Commit as the agent. Keep the checkout's identity when it is already an accepted agent email.
 if [ "$op" = commit ]; then
+  validate_message "$@" || exit 2
   cur_email=$(git config user.email || true)
   case " $agent_emails " in
     *" $cur_email "*) [ -n "$cur_email" ] && exec git commit "$@" ;;
