@@ -51,7 +51,7 @@ set +a
 case "$op" in
   push)
     # Refuse commits not authored by the agent identity.
-    base=$(git rev-parse --verify -q origin/main || true)
+    base=$(git rev-parse --verify -q "origin/$branch" || git rev-parse --verify -q origin/main || true)
     range=${base:+$base..HEAD}
     bad=$(git log --format='%h %ae' ${range:-HEAD} | grep -v " $agent_email\$" || true)
     if [ -n "$bad" ]; then

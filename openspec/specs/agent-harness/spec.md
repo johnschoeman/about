@@ -111,7 +111,7 @@ The system SHALL author and commit agent work under an agent identity, not the r
 - **THEN** the commit's author and committer are the agent identity
 
 #### Scenario: Push with owner-authored commits
-- **WHEN** an agent runs the sanctioned push command and a commit ahead of `origin/main` has a different author email
+- **WHEN** an agent runs the sanctioned push command and an unpushed commit (ahead of its remote branch, or of `origin/main` for a new branch) has a different author email
 - **THEN** the push is refused before any network call
 
 ### Requirement: Issue status stays current
