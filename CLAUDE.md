@@ -65,7 +65,7 @@ netlify.sh          # Netlify build script (installs trunk + tailwindcss, runs t
 rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
 .cargo/config.toml  # Sets getrandom_backend="wasm_js" rustflag
 public/             # Static assets (favicon)
-scripts/            # agent-git.sh, harness-check.sh, checks/, pr-checks.sh, netlify-readonly.sh, lighthouse.sh
+scripts/            # agent-git.sh, harness-test.sh, harness-check.sh, tests/, checks/, pr-checks.sh, netlify-readonly.sh, lighthouse.sh
 openspec/           # Specs (specs/) and proposed changes (changes/)
 docs/               # Agent and contributor docs
 ```
@@ -123,7 +123,7 @@ Acceptance criteria live in OpenSpec specs under `openspec/specs/` (`build`, `de
 
 - Run verification inside `devenv shell` (prefix: `devenv shell --`).
 - Propose new or changed behavior with `/openspec-propose`. Archive finished changes.
-- Check the agent harness with `bash scripts/harness-check.sh` (`--machine` and `--live` add machine and network checks). CI runs it.
+- Verify the agent harness with `bash scripts/harness-test.sh` (tests) and `bash scripts/harness-check.sh` (checks; `--machine` and `--live` add machine and network checks). CI runs both.
 
 ## Multica
 
@@ -188,7 +188,7 @@ Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
 
 ### Agent harness
 
-Push, PR, credential and `main` rules for agents: `docs/agents/harness.md`. Verify with `bash scripts/harness-check.sh`.
+Push, PR, credential and `main` rules for agents: `docs/agents/harness.md`. Verify with `bash scripts/harness-test.sh` and `bash scripts/harness-check.sh`.
 
 ### Domain docs
 

@@ -16,6 +16,22 @@ _Avoid_: sensitive file, credential file
 A wrapper script allowed to use a protected secret on an agent's behalf.
 _Avoid_: trusted command, allowed script
 
+**Test**:
+Runs a module with controlled input and asserts on its behavior. A failure means the module is wrong. Always hermetic.
+_Avoid_: verification
+
+**Check**:
+Asserts that existing state agrees with what it must agree with, such as a generated file with its source or the installed harness with the repo. A failure means something drifted.
+_Avoid_: test, lint
+
+**Eval**:
+Runs an agent and judges what it did. Non-deterministic and costs model calls. A failure means the agent behaved wrongly.
+_Avoid_: test
+
+**Tier**:
+What a check needs from its environment: hermetic (nothing), machine (this computer's installed files) or live (the network). Tests are always hermetic.
+_Avoid_: level, mode
+
 ## Decisions
 
 ### Local dev environment: devenv

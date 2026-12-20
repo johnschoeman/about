@@ -152,12 +152,12 @@ The system SHALL refuse an agent commit whose message does not follow the repo f
 The system SHALL apply the git hook and the secret deny rules to agent runs started by the Multica daemon, whatever directory the run starts in.
 
 #### Scenario: Installed harness matches the repo
-- **WHEN** the harness check runs
+- **WHEN** the harness check runs with `--machine`
 - **THEN** the hook installed under `~/.config/agent-harness/` is identical to the repo's hook, or the check fails
 
 #### Scenario: Settings file carries the guardrails
-- **WHEN** the harness check runs
-- **THEN** the installed settings file registers the hook by absolute path and denies `Read` on every protected secret directory
+- **WHEN** the harness tests run
+- **THEN** the settings file the installer writes registers the hook by absolute path and denies `Read` on every protected secret directory
 
 #### Scenario: Raw push in a daemon run
 - **WHEN** a daemon run executes `git push` naming `main`
@@ -171,8 +171,8 @@ The system SHALL apply the git hook and the secret deny rules to agent runs star
 The system SHALL run agent Bash commands in the Claude Code sandbox, fail closed when it cannot start, and deny sandboxed commands access to token files and token environment variables.
 
 #### Scenario: Installed settings carry the sandbox
-- **WHEN** the harness check runs
-- **THEN** the installed settings file enables the sandbox with `failIfUnavailable`, hides every protected secret directory and variable, refuses other network hosts, and excludes `multica` and the two wrapper commands
+- **WHEN** the harness tests run
+- **THEN** the settings file the installer writes enables the sandbox with `failIfUnavailable`, hides every protected secret directory and variable, refuses other network hosts, and excludes `multica` and the two wrapper commands
 
 #### Scenario: Bash reads a token file
 - **WHEN** a daemon run reads a file under `~/.config/agent-secrets` with a Bash command
@@ -198,8 +198,8 @@ The system SHALL define the protected secret directories and variables in one fi
 - **THEN** the secret deny rules in `.claude/settings.json` equal the rules generated from the list, or the check fails
 
 #### Scenario: Installed settings match the list
-- **WHEN** the harness check runs
-- **THEN** the sandbox block of the installed settings file equals the block derived from the list and the sandbox file, or the check fails
+- **WHEN** the harness tests run
+- **THEN** the sandbox block of the settings file the installer writes equals the block derived from the list and the sandbox file, or the test fails
 
 #### Scenario: Adding a protected secret
 - **WHEN** a directory or variable is added to the list and the sync and install scripts run
@@ -220,8 +220,12 @@ The system SHALL implement the commit message format in one script that any call
 - **WHEN** an agent runs the sanctioned commit command with a message the format script refuses
 - **THEN** the command refuses with the script's reason and does not commit
 
-### Requirement: Harness checks are grouped by module and tiered
-The system SHALL group the harness checks by module, run only hermetic checks by default, and run machine and network checks only when asked.
+### Requirement: Harness tests and checks are separate
+The system SHALL provide hermetic tests that exercise each module's behavior and checks that compare existing state with what it must agree with, SHALL group both by module, and SHALL run machine and network checks only when asked.
+
+#### Scenario: Tests are hermetic
+- **WHEN** the harness tests run in an environment with no installed harness, no credentials and no network
+- **THEN** they pass
 
 #### Scenario: Default run on a fresh checkout
 - **WHEN** the harness check runs with no options in an environment with no installed harness and no credentials
@@ -232,9 +236,9 @@ The system SHALL group the harness checks by module, run only hermetic checks by
 - **THEN** it also checks the installed harness copy and credential file modes, or the ruleset on GitHub, and fails when they differ from the repo
 
 #### Scenario: Failure names the module
-- **WHEN** a check fails
+- **WHEN** a test or check fails
 - **THEN** the run exits non-zero and names the failing module
 
 #### Scenario: CI runs the default check
 - **WHEN** a pull request is opened
-- **THEN** CI runs the default harness check and the required status fails when it fails
+- **THEN** CI runs the harness tests and the default harness check, and the required status fails when either fails
