@@ -49,19 +49,6 @@ Reference tables, specs, quoted text and code blocks are exempt.
 ## Rules
 
 - When voice rules conflict with clarity on a complex topic, prefer clarity.
-- Report a readability violation as `improvement`. Report one long sentence as `minor`. Never report either as `critical`.
-
-## Examples
-
-Flag the heading `## Setup` followed by `=====`: headings are ATX-style.
-
-Flag `api_reference.md`: rename it `api-reference.md`.
-
-Flag this line: "To install, after downloading and extracting the archive into a directory you have write access to, you might run the installer." It holds three actions in one nested sentence with a hedged verb. Rewrite:
-
-1. Download the archive.
-2. Extract it to a directory you can write to.
-3. Run the installer.
 
 ## Exclusions
 

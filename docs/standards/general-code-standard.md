@@ -1,39 +1,45 @@
 # General Code Standard
 
-General coding conventions for this repo. They are defaults. Reliability, testability, readability and maintainability win when they conflict with a convention.
+General coding conventions for this repo. Language-specific rules live in the language standards.
 
-Language-specific rules, such as Rust formatting and lint, live in `.claude/rules/conventions.md` and `rustfmt`/`clippy`.
+## Simplicity
 
-## Convention Summary
+- Implement only what is requested. No speculative features.
+- Match existing patterns before inventing new ones.
+- Use early returns to reduce nesting.
+- Keep functions under about 40 lines and files under about 500 lines.
+- Keep one concept per file. Split a file that does two unrelated things.
+- Prefer hand-rolled parsing over a crate for a simple, fixed-shape format, such as blog front matter. This avoids WASM compatibility risk and bundle growth.
 
-| Convention | Rule | Avoid |
-| --- | --- | --- |
-| Solve problems | Measure success by problems solved, not code volume | Optimizing for lines of code |
-| Mostly-functional style | Favor a [mostly functional style](https://github.com/MostlyAdequate/mostly-adequate-guide) | Bikeshedding category theory |
-| Domain-driven naming | Name constructs after real concepts in the site and the work | `utils`, `helpers`, `components` folders |
-| Type-driven development | Write types before implementations | — |
-| Test-driven development | Write tests before implementations | — |
-| Types vs. tests | If forced to choose, spend time on types | — |
-| Comments | Describe *why*, not *how*, only when non-obvious. Track work in tickets | Comments restating the code; `TODO` comments |
-| Legacy code | New code follows current standards. Modernize legacy code you modify | Standalone modernization mixed into feature work |
+## Naming
 
-## Domain-Driven Naming
+Name things for the domain, not the implementation. Name folders for the feature.
 
 | Do | Avoid |
 | --- | --- |
-| `work_history/`, `doodles/`, `blog/` (feature-named folders) | `utils/`, `helpers/` |
+| `work_history/`, `doodles/`, `blog/` | `utils/`, `helpers/` |
 | `full_timeline`, `detailed_experience` | `list_view`, `data_component` |
 
 Naming is thoughtful and time-boxed. It is not a full DDD methodology.
 
-## Type-Driven vs. Test-Driven Development
+## Types and Tests
 
-| Technique | What it ensures | Boundary |
-| --- | --- | --- |
-| Type-driven development | Soundness: what the program *will not* do | Bottom boundary |
-| Test-driven development | Correctness: what the program *will* do | Top boundary |
+- Write types before implementations. Types ensure soundness: what the program will not do.
+- Write tests before implementations where the code is testable, such as harness scripts and pure functions.
+- Verify UI by hand against the specs. The site has no automated UI tests.
+- When types and tests compete for limited time, prefer types.
 
-When types and tests compete for limited time, prefer types.
+## Style
+
+Favor small pure functions. Push I/O and mutation to the edges.
+
+## Composed Functions
+
+- Split work into small functions. Each does one task.
+- Name each function after the domain concept it handles, such as `heading`, `output`, `publish_verdict`. Do not name it after the mechanism.
+- Write one main function that composes them. It reads as the sequence of steps.
+- Keep decisions in the main function. Keep formatting and I/O in the helpers.
+- Keep side effects at the edges, such as the output function or the entry point.
 
 ## Comments
 
@@ -43,7 +49,7 @@ Before adding a comment, ask in order:
 2. Could this explanation go in the commit message instead?
 3. Could a better name replace the comment?
 
-Do not leave `TODO` comments. Create a Multica ticket that describes the work. Source code does not track work.
+Comment the *why*, only when it is not obvious. Do not leave `TODO` comments. Create a Multica ticket that describes the work.
 
 **Don't:**
 
@@ -65,14 +71,6 @@ if can_edit {
 }
 ```
 
-## Composed Functions
-
-- Split work into small functions. Each does one task.
-- Name each function after the domain concept it handles, such as `heading`, `output`, `publish_verdict`. Do not name it after the mechanism.
-- Write one main function that composes them. It reads as the sequence of steps.
-- Keep decisions in the main function. Keep formatting and I/O in the helpers.
-- Keep side effects at the edges, such as the output function or the entry point.
-
 ## Legacy Code
 
 - All new code follows the current standards.
@@ -80,11 +78,3 @@ if can_edit {
 - Leave legacy code as is where modernizing is too costly or risky. Examples: broad refactors, cross-module changes, code without tests.
 - Update whole functions, not individual lines. Do not mix styles inside one function.
 - Keep modernization-only changes out of unrelated feature commits.
-
-## Further Reading
-
-- ["Mostly" functional style](https://github.com/MostlyAdequate/mostly-adequate-guide)
-- [Type-Driven Development](https://blog.ploeh.dk/2015/08/10/type-driven-development/)
-- [Test-Driven Development](https://testdriven.io/test-driven-development/)
-- [Nuanced TDD](https://thoughtbot.com/blog/nuanced-tdd)
-- [CodeAesthetic on comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA)
