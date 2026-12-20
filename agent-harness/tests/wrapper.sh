@@ -58,6 +58,15 @@ msgc() { (cd "$tmp/msg-repo" && bash "$root/agent-harness/agent-git.sh" commit -
 if msgc -m "$good" > /dev/null 2>&1; then pass "agent commit accepts the repo format"; else fail "agent commit accepts the repo format"; fi
 printf '%s\n' "$good" > "$tmp/msg.txt"
 if msgc -F "$tmp/msg.txt" > /dev/null 2>&1; then pass "agent commit accepts a message file"; else fail "agent commit accepts a message file"; fi
+# Combined short options, as git accepts them.
+if msgc -am "$good" > /dev/null 2>&1; then pass "agent commit accepts -am"; else fail "agent commit accepts -am"; fi
+if msgc -qm "$good" > /dev/null 2>&1; then pass "agent commit accepts -qm"; else fail "agent commit accepts -qm"; fi
+if msgc "-m$good" > /dev/null 2>&1; then pass "agent commit accepts an attached -m<message>"; else fail "agent commit accepts an attached -m<message>"; fi
+if msgc "-F$tmp/msg.txt" > /dev/null 2>&1; then pass "agent commit accepts an attached -F<file>"; else fail "agent commit accepts an attached -F<file>"; fi
+for form in -am -qm; do
+  out=$(msgc "$form" "chore: x" 2>&1) && code=0 || code=$?
+  if [ "$code" = 2 ] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message given with $form"; else fail "agent commit refuses a bad message given with $form (exit $code)"; fi
+done
 out=$(msgc -m "chore: x" 2>&1) && code=0 || code=$?
 if [ "$code" = 2 ] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message with the script's reason"; else fail "agent commit refuses a bad message (exit $code)"; fi
 out=$(msgc 2>&1) && code=0 || code=$?

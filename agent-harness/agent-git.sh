@@ -46,7 +46,7 @@ guard() {
 # Refuse commit messages outside the repo format. Reads the message from -m/--message (repeatable)
 # or -F/--file, as git does. The rule lives in agent-harness/commit-format.sh.
 validate_message() {
-  local msg="" file="" have=0 skip=0 a
+  local msg="" file="" have=0 skip=0 a cluster ch
   while [ $# -gt 0 ]; do
     a=$1; shift
     case "$a" in
@@ -55,6 +55,21 @@ validate_message() {
       -F | --file) file=${1:-}; have=1; shift || true ;;
       --file=*) file=${a#--file=}; have=1 ;;
       --no-edit | -C | --reuse-message | -c) skip=1 ;;
+      -[!-]*)
+        # Short option cluster as git accepts it: -am "text", -qm "text", -m"text", -F<file>.
+        cluster=${a#-}
+        while [ -n "$cluster" ]; do
+          ch=${cluster:0:1}; cluster=${cluster:1}
+          case "$ch" in
+            m)
+              if [ -n "$cluster" ]; then msg+="${msg:+$'\n\n'}$cluster"; else msg+="${msg:+$'\n\n'}${1:-}"; shift || true; fi
+              have=1; cluster="" ;;
+            F)
+              if [ -n "$cluster" ]; then file=$cluster; else file=${1:-}; shift || true; fi
+              have=1; cluster="" ;;
+            C | c) skip=1; cluster="" ;;
+          esac
+        done ;;
     esac
   done
   [ "$skip" = 1 ] && return 0
