@@ -10,7 +10,7 @@
 # `multica agent update <agent> --custom-args "$(agent-harness/install.sh --print-args)"`.
 # `--print-settings` prints the settings file without installing. Override the target with
 # AGENT_HARNESS_DIR.
-set -eu
+set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 dir="${AGENT_HARNESS_DIR:-$HOME/.config/agent-harness}"

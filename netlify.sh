@@ -1,3 +1,7 @@
+#!/usr/bin/env bash
+# Netlify build: install trunk and tailwindcss, then build the release site.
+set -euo pipefail
+
 echo "---- Start netlify.sh"
 
 echo "---- Install trunk"

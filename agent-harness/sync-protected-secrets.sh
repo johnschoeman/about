@@ -4,7 +4,7 @@
 #
 # Source: agent-harness/config/protected-secrets.json. Replaces every `Read(~/.config/...)` deny rule
 # with one rule per protected directory. `--check` changes nothing and exits 1 when stale.
-set -eu
+set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 settings="$root/.claude/settings.json"

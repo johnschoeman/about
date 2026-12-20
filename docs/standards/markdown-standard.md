@@ -6,8 +6,8 @@ Conventions for Markdown in this repo: filenames, structure, formatting and docs
 
 | Rule | Detail |
 | --- | --- |
-| Hyphenated filenames | `coding-conventions.md`, never `coding_conventions.md`. Established names such as `CLAUDE.md`, `GLOSSARY.md` and `SKILL.md` stay. |
-| Every directory has a `README.md` | It is that directory's table of contents. Read it before drilling into files. |
+| Hyphenated filenames | `coding-conventions.md`, never `coding_conventions.md`. Names that tools fix stay: `CLAUDE.md`, `GLOSSARY.md`, `SKILL.md`, `.github/pull_request_template.md`. |
+| Every directory of documents has a `README.md` | It is that directory's table of contents. Read it before drilling into files. Exempt: `.claude/`, `.github/`, `openspec/` (specs and archived changes) and a directory that holds one tool-defined file. |
 | One concept per file | Split a file that covers two unrelated topics. |
 
 ## Formatting Rules

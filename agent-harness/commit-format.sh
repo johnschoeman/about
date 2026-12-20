@@ -7,7 +7,7 @@
 # then a "This commit:" section with at least one bullet, no line over 72 characters.
 # Trailers (Co-Authored-By, Signed-off-by, AI-Generated-By) are allowed and exempt from the
 # line limit. Prose and a worked example: .claude/skills/agent-git/SKILL.md.
-set -eu
+set -euo pipefail
 
 file="${1:-}"
 if [ -z "$file" ]; then

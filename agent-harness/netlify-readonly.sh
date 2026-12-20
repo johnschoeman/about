@@ -5,7 +5,7 @@
 # Loads NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID from a file outside the repo.
 # Only the operations below are allowed. This is a guardrail, not a boundary:
 # the token itself has full account access (Netlify has no scoped tokens).
-set -eu
+set -euo pipefail
 
 env_file="${NETLIFY_ENV_FILE:-$HOME/.config/agent-secrets/netlify.env}"
 op="${1:-}"
