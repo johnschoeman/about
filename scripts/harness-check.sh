@@ -76,9 +76,21 @@ echo "== Credentials stay out of the repository and the model context"
 printf 'GITHUB_TOKEN=dummy\n' > "$tmp/loose.env"; chmod 644 "$tmp/loose.env"
 (cd "$tmp/agent-repo" && GITHUB_ENV_FILE="$tmp/loose.env" expect "loose credential file refused" 1 "mode 600" -- \
   bash "$root/scripts/agent-git.sh" push)
-for dir in agent-secrets netlify gh; do
-  if grep -q "Read(~/.config/$dir/\*\*)" "$root/.claude/settings.json"; then pass "deny Read ~/.config/$dir"; else fail "deny Read ~/.config/$dir"; fi
-done
+secrets="$root/scripts/protected-secrets.json"
+if bash "$root/scripts/sync-protected-secrets.sh" --check 2> /dev/null
+then pass "repo deny rules match the protected-secrets list"; else fail "repo deny rules match the protected-secrets list (run scripts/sync-protected-secrets.sh)"; fi
+mkdir -p "$tmp/sync/scripts" "$tmp/sync/.claude"
+cp "$root/scripts/sync-protected-secrets.sh" "$tmp/sync/scripts/"
+cp "$root/.claude/settings.json" "$tmp/sync/.claude/"
+jq '.directories += ["~/.config/extra"]' "$secrets" > "$tmp/sync/scripts/protected-secrets.json"
+expect "a new protected directory makes the sync check fail" 1 "Stale" -- bash "$tmp/sync/scripts/sync-protected-secrets.sh" --check
+bash "$tmp/sync/scripts/sync-protected-secrets.sh"
+if bash "$tmp/sync/scripts/sync-protected-secrets.sh" --check 2> /dev/null && grep -q 'Read(~/.config/extra/\*\*)' "$tmp/sync/.claude/settings.json"
+then pass "sync adds the new directory and the check passes"; else fail "sync adds the new directory and the check passes"; fi
+while read -r d; do
+  if jq -e --arg r "Read($d/**)" '.permissions.deny | index($r)' "$root/.claude/settings.json" > /dev/null 2>&1
+  then pass "deny Read $d"; else fail "deny Read $d"; fi
+done < <(jq -r '.directories[]' "$secrets")
 for f in github.env netlify.env; do
   p="$HOME/.config/agent-secrets/$f"
   if [ ! -f "$p" ]; then skip "$f mode (file absent)"
@@ -91,30 +103,29 @@ hs="$tmp/harness/mika-settings.json"
 if jq -e --arg c "bash $tmp/harness/block-dangerous-git.sh" \
   '.hooks.PreToolUse[0].matcher == "Bash" and .hooks.PreToolUse[0].hooks[0].command == $c' "$hs" > /dev/null 2>&1
 then pass "installer registers the hook by absolute path"; else fail "installer registers the hook by absolute path"; fi
-for dir in agent-secrets netlify gh; do
-  if jq -e --arg r "Read(~/.config/$dir/**)" '.permissions.deny | index($r)' "$hs" > /dev/null 2>&1
-  then pass "installed settings deny Read ~/.config/$dir"; else fail "installed settings deny Read ~/.config/$dir"; fi
-done
+while read -r d; do
+  if jq -e --arg r "Read($d/**)" '.permissions.deny | index($r)' "$hs" > /dev/null 2>&1
+  then pass "installed settings deny Read $d"; else fail "installed settings deny Read $d"; fi
+done < <(jq -r '.directories[]' "$secrets")
 printf '%s' '{"tool_input":{"command":"git push origin main"}}' | bash "$tmp/harness/block-dangerous-git.sh" > /dev/null 2>&1; rc=$?
 [ "$rc" = 2 ] && pass "installed hook blocks a push of main" || fail "installed hook blocks a push of main"
 if jq -e '.sandbox.enabled == true and .sandbox.failIfUnavailable == true and .sandbox.allowUnsandboxedCommands == false' "$hs" > /dev/null 2>&1
 then pass "installed settings enable the sandbox and fail closed"; else fail "installed settings enable the sandbox and fail closed"; fi
-for dir in agent-secrets netlify gh; do
-  if jq -e --arg p "~/.config/$dir" '.sandbox.filesystem.denyRead | index($p)' "$hs" > /dev/null 2>&1
-  then pass "sandbox denies Bash reads of ~/.config/$dir"; else fail "sandbox denies Bash reads of ~/.config/$dir"; fi
-done
-for v in NETLIFY_AUTH_TOKEN GITHUB_TOKEN BITBUCKET_TOKEN CLAUDE_CODE_MESSAGING_TOKEN; do
+while read -r d; do
+  if jq -e --arg p "$d" '(.sandbox.filesystem.denyRead | index($p)) != null and ([.sandbox.credentials.files[].path] | index($p)) != null' "$hs" > /dev/null 2>&1
+  then pass "sandbox denies Bash reads of $d"; else fail "sandbox denies Bash reads of $d"; fi
+done < <(jq -r '.directories[]' "$secrets")
+while read -r v; do
   if jq -e --arg n "$v" '[.sandbox.credentials.envVars[].name] | index($n)' "$hs" > /dev/null 2>&1
   then pass "sandbox hides $v"; else fail "sandbox hides $v"; fi
-done
-if jq -e '.sandbox.excludedCommands == ["multica *", "bash scripts/agent-git.sh *", "bash scripts/netlify-readonly.sh *"] and .sandbox.network.strictAllowlist == true' "$hs" > /dev/null 2>&1
+done < <(jq -r '.envVars[]' "$secrets")
+if jq -e '.sandbox.network.strictAllowlist == true and ([.sandbox.excludedCommands[] | select(test("agent-git.sh|netlify-readonly.sh|^multica"))] | length) == 3 and (.sandbox.excludedCommands | length) == 3' "$hs" > /dev/null 2>&1
 then pass "sandbox excludes only multica and the two wrappers, and refuses other hosts"; else fail "sandbox excludes only multica and the two wrappers, and refuses other hosts"; fi
 live="$HOME/.config/agent-harness"
 if [ ! -f "$live/mika-settings.json" ]; then
   fail "harness installed (run scripts/install-agent-harness.sh)"
 elif cmp -s "$root/.claude/hooks/block-dangerous-git.sh" "$live/block-dangerous-git.sh" \
-  && jq -e --slurpfile r "$root/.claude/settings.json" --slurpfile s "$root/scripts/agent-sandbox.json" \
-    '.permissions.deny == $r[0].permissions.deny and .sandbox == $s[0].sandbox' "$live/mika-settings.json" > /dev/null 2>&1
+  && [ "$(jq -S . "$live/mika-settings.json")" = "$(AGENT_HARNESS_DIR="$live" bash "$root/scripts/install-agent-harness.sh" --print-settings | jq -S .)" ]
 then pass "installed harness matches the repo"
 else fail "installed harness matches the repo (rerun scripts/install-agent-harness.sh)"; fi
 
