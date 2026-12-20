@@ -10,6 +10,12 @@ Coding and writing standards for this repo. Agents and people read the same file
 - [markdown-standard.md](markdown-standard.md) — filenames, formatting, docs voice
 - [openspec-spec-standard.md](openspec-spec-standard.md) — specs in `openspec/specs/`
 
+## Standards and policies
+
+A standard is the typical way to do something. Follow it by default. Deviate when it is not practical. A deviation does not block a merge.
+
+A policy must be followed. A change that violates a policy must not be merged. Policies live in `.claude/rules/security.md`, `CLAUDE.md` and the OpenSpec specs.
+
 ## Reading order
 
 Read the matching standard before writing or reviewing code, scripts, docs or specs.
