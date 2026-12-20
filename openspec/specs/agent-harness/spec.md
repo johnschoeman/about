@@ -103,6 +103,17 @@ The system SHALL let agents query Netlify deploys only through an allowlist of r
 - **WHEN** an agent requests any other Netlify operation
 - **THEN** the command refuses and lists the allowed operations
 
+### Requirement: Agent work is attributable
+The system SHALL author and commit agent work under an agent identity, not the repository owner's, and SHALL refuse to push commits that are not.
+
+#### Scenario: Agent commits
+- **WHEN** an agent runs the sanctioned commit command on an `agent/*` branch
+- **THEN** the commit's author and committer are the agent identity
+
+#### Scenario: Push with owner-authored commits
+- **WHEN** an agent runs the sanctioned push command and a commit ahead of `origin/main` has a different author email
+- **THEN** the push is refused before any network call
+
 ### Requirement: Issue status stays current
 The system SHALL have agents keep the status of the issues they work on current in the tracker.
 
