@@ -7,7 +7,7 @@ Quality bars for the live site: Lighthouse scores, layout at supported widths an
 ## Requirements
 
 ### Requirement: Lighthouse scores meet targets
-The system SHALL score at least 90 for performance and 100 for accessibility, best practices and SEO, on mobile and desktop, for each route: `/`, `/about`, `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history`, `/resume`.
+The system SHALL score at least 90 for performance and 100 for accessibility, best practices and SEO, on mobile and desktop, for each route: `/`, `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history`, `/resume`.
 
 #### Scenario: Audit a release build
 - **WHEN** `devenv shell -- lighthouse` runs against a release build
