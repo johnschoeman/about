@@ -97,11 +97,24 @@ for dir in agent-secrets netlify gh; do
 done
 printf '%s' '{"tool_input":{"command":"git push origin main"}}' | bash "$tmp/harness/block-dangerous-git.sh" > /dev/null 2>&1; rc=$?
 [ "$rc" = 2 ] && pass "installed hook blocks a push of main" || fail "installed hook blocks a push of main"
+if jq -e '.sandbox.enabled == true and .sandbox.failIfUnavailable == true and .sandbox.allowUnsandboxedCommands == false' "$hs" > /dev/null 2>&1
+then pass "installed settings enable the sandbox and fail closed"; else fail "installed settings enable the sandbox and fail closed"; fi
+for dir in agent-secrets netlify gh; do
+  if jq -e --arg p "~/.config/$dir" '.sandbox.filesystem.denyRead | index($p)' "$hs" > /dev/null 2>&1
+  then pass "sandbox denies Bash reads of ~/.config/$dir"; else fail "sandbox denies Bash reads of ~/.config/$dir"; fi
+done
+for v in NETLIFY_AUTH_TOKEN GITHUB_TOKEN BITBUCKET_TOKEN CLAUDE_CODE_MESSAGING_TOKEN; do
+  if jq -e --arg n "$v" '[.sandbox.credentials.envVars[].name] | index($n)' "$hs" > /dev/null 2>&1
+  then pass "sandbox hides $v"; else fail "sandbox hides $v"; fi
+done
+if jq -e '.sandbox.excludedCommands == ["multica *", "bash scripts/agent-git.sh *", "bash scripts/netlify-readonly.sh *"] and .sandbox.network.strictAllowlist == true' "$hs" > /dev/null 2>&1
+then pass "sandbox excludes only multica and the two wrappers, and refuses other hosts"; else fail "sandbox excludes only multica and the two wrappers, and refuses other hosts"; fi
 live="$HOME/.config/agent-harness"
 if [ ! -f "$live/mika-settings.json" ]; then
   fail "harness installed (run scripts/install-agent-harness.sh)"
 elif cmp -s "$root/.claude/hooks/block-dangerous-git.sh" "$live/block-dangerous-git.sh" \
-  && jq -e --slurpfile r "$root/.claude/settings.json" '.permissions.deny == $r[0].permissions.deny' "$live/mika-settings.json" > /dev/null 2>&1
+  && jq -e --slurpfile r "$root/.claude/settings.json" --slurpfile s "$root/scripts/agent-sandbox.json" \
+    '.permissions.deny == $r[0].permissions.deny and .sandbox == $s[0].sandbox' "$live/mika-settings.json" > /dev/null 2>&1
 then pass "installed harness matches the repo"
 else fail "installed harness matches the repo (rerun scripts/install-agent-harness.sh)"; fi
 

@@ -18,6 +18,8 @@ Commit, push and open PRs only through `scripts/agent-git.sh`. Run it from the r
 
 Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
 
+Run `bash scripts/agent-git.sh push`, `bash scripts/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
+
 ## Commit message
 
 Format:

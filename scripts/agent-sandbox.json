@@ -1,0 +1,70 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.config/agent-secrets",
+        "~/.config/netlify",
+        "~/.config/gh"
+      ],
+      "allowWrite": [
+        "~/multica_workspaces/.repos/cd583ace-03e1-4623-aa1d-2979dbde3531"
+      ]
+    },
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.config/agent-secrets",
+          "mode": "deny"
+        },
+        {
+          "path": "~/.config/netlify",
+          "mode": "deny"
+        },
+        {
+          "path": "~/.config/gh",
+          "mode": "deny"
+        }
+      ],
+      "envVars": [
+        {
+          "name": "NETLIFY_AUTH_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "GITHUB_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "BITBUCKET_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "CLAUDE_CODE_MESSAGING_TOKEN",
+          "mode": "deny"
+        }
+      ]
+    },
+    "excludedCommands": [
+      "multica *",
+      "bash scripts/agent-git.sh *",
+      "bash scripts/netlify-readonly.sh *"
+    ],
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io",
+        "static.rust-lang.org",
+        "registry.npmjs.org",
+        "www.johnschoeman.com",
+        "api.multica.ai"
+      ],
+      "strictAllowlist": true
+    }
+  }
+}
