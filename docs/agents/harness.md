@@ -25,6 +25,18 @@ The `agent-git` skill (`.claude/skills/agent-git/SKILL.md`) holds the steps, the
 - The GitHub token is a fine-grained PAT for this repo (Contents and Pull requests write), 30-day expiry.
 - The Netlify token has full account access. Use only `scripts/netlify-readonly.sh`.
 
+## Daemon runs
+
+Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above the checkout. They do not load `.claude/settings.json`. The harness reaches them through a settings file passed to the agent.
+
+1. Run `bash scripts/install-agent-harness.sh` after changing the hook or the deny rules.
+2. Apply once: `multica agent update <agent-id> --custom-args "$(bash scripts/install-agent-harness.sh --print-args)"`.
+
+- Files live in `~/.config/agent-harness/`: `block-dangerous-git.sh` and `mika-settings.json`.
+- The settings file holds the repo's deny rules and registers the hook by absolute path.
+- `bash scripts/harness-check.sh` fails when the installed copy differs from the repo.
+- Hooks and deny rules in the file merge with any other settings the run loads.
+
 ## Protection of `main`
 
 - Ruleset `Protect main`: PR required, CI `check` required, linear history, no force push, no deletion, no bypass.
