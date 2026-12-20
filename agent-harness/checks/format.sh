@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Check module: documented commit message examples agree with the format script. Hermetic.
-. "$(dirname "$0")/../harness-lib.sh"
+. "$(dirname "$0")/../lib.sh"
 
-fmt="$root/scripts/commit-format.sh"
+fmt="$root/agent-harness/commit-format.sh"
 
 # The worked example in the agent-git skill must pass the format script.
 awk '/^Example:/{f=1} f&&/^```/{n++; next} f&&n==1{print} n==2{exit}' "$root/.claude/skills/agent-git/SKILL.md" > "$tmp/example.txt"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only Netlify API wrapper for agents.
-# Usage: scripts/netlify-readonly.sh <operation> [deploy_id]
+# Usage: agent-harness/netlify-readonly.sh <operation> [deploy_id]
 #
 # Loads NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID from a file outside the repo.
 # Only the operations below are allowed. This is a guardrail, not a boundary:

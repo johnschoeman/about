@@ -66,7 +66,7 @@ End with the attribution trailer the session instructs, for example `Co-Authored
 
 ### 5. Check and Output
 
-Write the message to a temp file and run `bash scripts/commit-format.sh <file>`. Fix what it names, then run it again.
+Write the message to a temp file and run `bash agent-harness/commit-format.sh <file>`. Fix what it names, then run it again.
 
 Show the message in a fenced code block in the session.
 
@@ -75,4 +75,4 @@ When the request asks to write it to a file ("save it to commit-msg.txt"), also 
 ## Notes
 
 - Never commit secrets, credentials or environment files.
-- The format rule lives in `scripts/commit-format.sh`.
+- The format rule lives in `agent-harness/commit-format.sh`.

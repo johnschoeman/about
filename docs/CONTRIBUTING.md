@@ -18,7 +18,7 @@ Run before opening a PR:
 
 Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workflow.
 
-Agents follow the same format and use `scripts/agent-git.sh commit`.
+Agents follow the same format and use `agent-harness/agent-git.sh commit`.
 Details: `.claude/skills/agent-git/SKILL.md`.
 
 ## Pull requests

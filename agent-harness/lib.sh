@@ -1,8 +1,8 @@
 # Shared helpers for the harness tests and checks. Source it from a module:
-#   . "$(dirname "$0")/../harness-lib.sh"
+#   . "$(dirname "$0")/../lib.sh"
 #
 # A module prints PASS, FAIL or SKIP lines and ends with `finish`, which exits non-zero on any FAIL.
-# Tests (scripts/tests/) are hermetic. Checks (scripts/checks/) may need the machine or network:
+# Tests (agent-harness/tests/) are hermetic. Checks (agent-harness/checks/) may need the machine or network:
 # harness-check.sh sets HARNESS_MACHINE=1 and HARNESS_LIVE=1 for --machine and --live.
 # Vocabulary: docs/GLOSSARY.md (Test, Check, Eval, Tier).
 set -u

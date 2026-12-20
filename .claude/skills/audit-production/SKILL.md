@@ -31,13 +31,13 @@ Production deploys from `main` on Netlify. Merge first, then check.
 Preferred: the read-only wrapper. It needs `~/.config/agent-secrets/netlify.env` (see `CLAUDE.md`, Netlify).
 
 ```bash
-bash scripts/netlify-readonly.sh listSiteDeploys > "$SCRATCH/deploys.json"
+bash agent-harness/netlify-readonly.sh listSiteDeploys > "$SCRATCH/deploys.json"
 git fetch -q && git rev-parse origin/main
 ```
 
 - Take the newest entry with `context` `production`. It is live when `state` is `ready` and `commit_ref` equals `origin/main`.
 - `state` `building` or `enqueued`: wait 30 seconds and list again. Run the poll in the background.
-- `state` `error`: run `bash scripts/netlify-readonly.sh getDeploy <id>` and report `error_message`. The wrapper does not return build logs. Ask the user for the log from the Netlify UI.
+- `state` `error`: run `bash agent-harness/netlify-readonly.sh getDeploy <id>` and report `error_message`. The wrapper does not return build logs. Ask the user for the log from the Netlify UI.
 - Never print the env file or the token.
 
 Fallback when the env file is missing or the call fails: probe the live site.

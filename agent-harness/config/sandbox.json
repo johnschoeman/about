@@ -10,8 +10,8 @@
     },
     "excludedCommands": [
       "multica *",
-      "bash scripts/agent-git.sh *",
-      "bash scripts/netlify-readonly.sh *"
+      "bash agent-harness/agent-git.sh *",
+      "bash agent-harness/netlify-readonly.sh *"
     ],
     "network": {
       "allowedDomains": [

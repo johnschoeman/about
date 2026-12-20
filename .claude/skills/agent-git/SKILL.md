@@ -1,24 +1,24 @@
 ---
 name: agent-git
-description: Commit, push and open a pull request in johnschoeman/about through scripts/agent-git.sh. Use when an agent needs to commit changes, write a commit message, push a branch, open a PR, or a git or gh command was denied. Covers the commit message format, branch naming and what to do after a denial.
+description: Commit, push and open a pull request in johnschoeman/about through agent-harness/agent-git.sh. Use when an agent needs to commit changes, write a commit message, push a branch, open a PR, or a git or gh command was denied. Covers the commit message format, branch naming and what to do after a denial.
 ---
 
 # Agent git
 
-Commit, push and open PRs only through `scripts/agent-git.sh`. Run it from the repo checkout root (`about/`). Do not copy the script or run another copy of it. The checkout's version is the one that is reviewed and tested.
+Commit, push and open PRs only through `agent-harness/agent-git.sh`. Run it from the repo checkout root (`about/`). Do not copy the script or run another copy of it. The checkout's version is the one that is reviewed and tested.
 
 ## Steps
 
 1. Create a branch named `agent/<name>`: `git switch -c agent/<name>`.
 2. Make the change and run the checks in `CLAUDE.md`.
-3. Commit: `bash scripts/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
-4. Push: `bash scripts/agent-git.sh push`.
-5. Open the PR: `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
+3. Commit: `bash agent-harness/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
+4. Push: `bash agent-harness/agent-git.sh push`.
+5. Open the PR: `bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>`.
 6. Set the issue to `in_review` and comment the PR link.
 
 Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
 
-Run `bash scripts/agent-git.sh push`, `bash scripts/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
+Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
 
 ## Commit message
 
@@ -29,7 +29,7 @@ Format:
 - `Why:` line, then the motivation.
 - `This commit:` line, then bullets of what changed.
 - Wrap every line at 72 characters.
-- Trailers such as `Co-Authored-By:` go last. The allowed trailers are listed in `scripts/commit-format.sh`.
+- Trailers such as `Co-Authored-By:` go last. The allowed trailers are listed in `agent-harness/commit-format.sh`.
 
 Example:
 
@@ -47,7 +47,7 @@ This commit:
 - Accept a list of agent emails.
 ```
 
-The wrapper refuses a message that breaks the format and prints the reason. Fix the message and run it again. Check a message without committing: `bash scripts/commit-format.sh <file>`.
+The wrapper refuses a message that breaks the format and prints the reason. Fix the message and run it again. Check a message without committing: `bash agent-harness/commit-format.sh <file>`.
 
 ## Pull request body
 
@@ -64,4 +64,4 @@ The wrapper refuses a message that breaks the format and prints the reason. Fix 
 
 ## Reference
 
-Full rules: `docs/agents/harness.md`. Spec: `openspec/specs/agent-harness/spec.md`.
+Full rules: `agent-harness/README.md`. Spec: `openspec/specs/agent-harness/spec.md`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check a commit message against the repo format.
-# Usage: scripts/commit-format.sh <message-file | ->
+# Usage: agent-harness/commit-format.sh <message-file | ->
 #
 # Exit 0 when the message conforms. Exit 1 and print each broken rule to stderr when not.
 # Format: title of 50 characters or fewer, no type prefix, blank second line, a "Why:" section
