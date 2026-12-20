@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Deterministic checks for the agent harness (openspec/specs/agent-harness).
+# Usage: scripts/harness-check.sh
+#
+# No credentials needed. Never pushes. Prints PASS/FAIL per check and exits 1 on any FAIL.
+# The live ruleset check calls the unauthenticated GitHub API and is skipped when offline.
+set -u
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+fails=0
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+pass() { echo "PASS  $1"; }
+fail() { echo "FAIL  $1"; fails=$((fails + 1)); }
+skip() { echo "SKIP  $1"; }
+# expect <name> <expected exit> <expected stderr substring> -- <command...>
+expect() {
+  local name=$1 want=$2 needle=$3
+  shift 4
+  local out code
+  out=$("$@" 2>&1) && code=0 || code=$?
+  if [ "$code" = "$want" ] && [[ "$out" == *"$needle"* ]]; then pass "$name"; else fail "$name (exit $code)"; fi
+}
+
+# Sandbox repo with an origin and a given branch.
+mkrepo() { # <dir> <branch>
+  git init -q -b "$2" "$1"
+  git -C "$1" remote add origin https://github.com/example/example.git
+  git -C "$1" -c user.name=t -c user.email=t@t commit -q --allow-empty -m init
+}
+
+echo "== Agents push only agent branches"
+mkrepo "$tmp/main-repo" main
+(cd "$tmp/main-repo" && expect "push refused on main" 2 "not an agent/* branch" -- \
+  bash "$root/scripts/agent-git.sh" push)
+mkrepo "$tmp/other-repo" feature/x
+(cd "$tmp/other-repo" && expect "push refused on non-agent branch" 2 "not an agent/* branch" -- \
+  bash "$root/scripts/agent-git.sh" push)
+expect "raw git push blocked by hook" 2 "BLOCKED" -- \
+  env TOOL_INPUT='{"command":"git push origin agent/x"}' bash "$root/.claude/hooks/block-dangerous-git.sh"
+
+echo "== Agents open pull requests with a title and body"
+mkrepo "$tmp/agent-repo" agent/check
+printf 'GITHUB_TOKEN=dummy\n' > "$tmp/ok.env"; chmod 600 "$tmp/ok.env"
+(cd "$tmp/agent-repo" && GITHUB_ENV_FILE="$tmp/ok.env" expect "pr without title or body fails" 2 "needs --title" -- \
+  bash "$root/scripts/agent-git.sh" pr)
+
+echo "== Credentials stay out of the repository and the model context"
+printf 'GITHUB_TOKEN=dummy\n' > "$tmp/loose.env"; chmod 644 "$tmp/loose.env"
+(cd "$tmp/agent-repo" && GITHUB_ENV_FILE="$tmp/loose.env" expect "loose credential file refused" 1 "mode 600" -- \
+  bash "$root/scripts/agent-git.sh" push)
+for dir in agent-secrets netlify gh; do
+  if grep -q "Read(~/.config/$dir/\*\*)" "$root/.claude/settings.json"; then pass "deny Read ~/.config/$dir"; else fail "deny Read ~/.config/$dir"; fi
+done
+for f in github.env netlify.env; do
+  p="$HOME/.config/agent-secrets/$f"
+  if [ ! -f "$p" ]; then skip "$f mode (file absent)"
+  elif [ "$(stat -c %a "$p")" = 600 ]; then pass "$f mode 600"; else fail "$f mode 600"; fi
+done
+
+echo "== Deploy checks are read-only"
+expect "netlify wrapper rejects other operations" 2 "Allowed operations" -- \
+  bash "$root/scripts/netlify-readonly.sh" deleteSite
+
+echo "== Main changes only through pull requests"
+rs="$root/scripts/main-ruleset.json"
+for q in \
+  '.bypass_actors == []' \
+  '[.rules[].type] | contains(["deletion","non_fast_forward","required_linear_history","pull_request","required_status_checks"])' \
+  '.enforcement == "active"'; do
+  if jq -e "$q" "$rs" > /dev/null; then pass "ruleset file: $q"; else fail "ruleset file: $q"; fi
+done
+live=$(curl -fsS --max-time 10 https://api.github.com/repos/johnschoeman/about/rulesets 2> /dev/null) || live=""
+if [ -z "$live" ]; then
+  skip "live ruleset (offline or rate limited)"
+else
+  id=$(echo "$live" | jq -r '[.[] | select(.name == "Protect main")][0].id // empty')
+  if [ -z "$id" ]; then fail "live ruleset 'Protect main' exists"
+  else
+    detail=$(curl -fsS --max-time 10 "https://api.github.com/repos/johnschoeman/about/rulesets/$id" 2> /dev/null) || detail=""
+    if [ -z "$detail" ]; then skip "live ruleset detail"
+    else
+      want=$(jq -S '{enforcement, bypass_actors: (.bypass_actors // []), rules: [.rules[] | .type] | sort}' "$rs")
+      have=$(echo "$detail" | jq -S '{enforcement, bypass_actors: (.bypass_actors // []), rules: [.rules[] | .type] | sort}')
+      if [ "$want" = "$have" ]; then pass "live ruleset matches file"; else fail "live ruleset matches file"; fi
+    fi
+  fi
+fi
+
+echo
+[ "$fails" -eq 0 ] && echo "All checks passed." || echo "$fails check(s) failed."
+[ "$fails" -eq 0 ]
