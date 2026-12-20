@@ -111,6 +111,15 @@ else
   fi
 fi
 
+echo "== Agent work is attributable"
+mkrepo "$tmp/id-repo" agent/id
+(cd "$tmp/id-repo" && GITHUB_ENV_FILE="$tmp/ok.env" expect "push refused for owner-authored commits" 2 "not authored" -- \
+  bash "$root/scripts/agent-git.sh" push)
+(cd "$tmp/id-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m x \
+  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m y \
+  && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika-multica@users.noreply.github.com" ]) \
+  && pass "commit op authors as agent" || fail "commit op authors as agent"
+
 echo
 [ "$fails" -eq 0 ] && echo "All checks passed." || echo "$fails check(s) failed."
 [ "$fails" -eq 0 ]
