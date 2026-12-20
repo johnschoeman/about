@@ -91,6 +91,8 @@ public/             # Static assets (favicon)
 
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
+**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash scripts/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. This overrides "commit only when told" for agent runs.
+
 **After significant work:**
 1. Run `git status` to see what's actually uncommitted
 2. Write commit message to `commit-msg.txt`

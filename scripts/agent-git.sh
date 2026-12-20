@@ -10,7 +10,7 @@
 set -eu
 
 agent_name="${AGENT_GIT_NAME:-Mika (Multica)}"
-agent_email="${AGENT_GIT_EMAIL:-mika-multica@users.noreply.github.com}"
+agent_email="${AGENT_GIT_EMAIL:-mika@multica.invalid}"
 env_file="${GITHUB_ENV_FILE:-$HOME/.config/agent-secrets/github.env}"
 op="${1:-}"
 shift || true
