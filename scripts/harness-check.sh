@@ -114,11 +114,31 @@ fi
 echo "== Agent work is attributable"
 mkrepo "$tmp/id-repo" agent/id
 (cd "$tmp/id-repo" && GITHUB_ENV_FILE="$tmp/ok.env" expect "push refused for owner-authored commits" 2 "not authored" -- \
-  bash "$root/scripts/agent-git.sh" push)
+  bash "$root/scripts/agent-git.sh" check)
 (cd "$tmp/id-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m x \
   && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m y \
   && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]) \
   && pass "commit op authors as agent" || fail "commit op authors as agent"
+
+bot="283917807+multica-ai[bot]@users.noreply.github.com"
+mkrepo "$tmp/bot-repo" agent/bot
+(cd "$tmp/bot-repo" && git -c user.name=Mika -c "user.email=$bot" commit -q --allow-empty -m b \
+  && git update-ref refs/remotes/origin/agent/bot HEAD~1 \
+  && bash "$root/scripts/agent-git.sh" check) \
+  && pass "guard accepts bot-authored commits" || fail "guard accepts bot-authored commits"
+(cd "$tmp/bot-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m o \
+  && expect "guard refuses other emails" 2 "not authored" -- bash "$root/scripts/agent-git.sh" check)
+(cd "$tmp/bot-repo" && AGENT_GIT_EMAILS="$bot owner@example.com" bash "$root/scripts/agent-git.sh" check > /dev/null 2>&1) \
+  && pass "guard emails overridable by env" || fail "guard emails overridable by env"
+(cd "$tmp/bot-repo" && git config user.email "$bot" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m k \
+  && [ "$(git log -1 --format=%ae)" = "$bot" ]) \
+  && pass "commit op keeps bot identity" || fail "commit op keeps bot identity"
+# An older foreign commit already on the remote branch does not block a new agent commit.
+mkrepo "$tmp/old-repo" agent/old
+(cd "$tmp/old-repo" && git update-ref refs/remotes/origin/agent/old HEAD \
+  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m n \
+  && bash "$root/scripts/agent-git.sh" check) \
+  && pass "older foreign commit on remote branch does not block" || fail "older foreign commit on remote branch does not block"
 
 echo
 [ "$fails" -eq 0 ] && echo "All checks passed." || echo "$fails check(s) failed."

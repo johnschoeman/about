@@ -108,11 +108,15 @@ The system SHALL author and commit agent work under an agent identity, not the r
 
 #### Scenario: Agent commits
 - **WHEN** an agent runs the sanctioned commit command on an `agent/*` branch
-- **THEN** the commit's author and committer are the agent identity
+- **THEN** the commit's author and committer are the agent identity: the checkout's identity when it is already the bot (`283917807+multica-ai[bot]@users.noreply.github.com`), otherwise `mika@multica.invalid`
 
 #### Scenario: Push with owner-authored commits
-- **WHEN** an agent runs the sanctioned push command and an unpushed commit (ahead of its remote branch, or of `origin/main` for a new branch) has a different author email
-- **THEN** the push is refused before any network call
+- **WHEN** an agent runs the sanctioned push command and an unpushed commit (ahead of its remote branch, or of `origin/main` for a new branch) has an author email outside the accepted agent emails (the bot email and `mika@multica.invalid`, overridable with `AGENT_GIT_EMAILS`)
+- **THEN** the push is refused before anything is pushed
+
+#### Scenario: Push after an earlier agent push
+- **WHEN** an agent pushes to a branch that already exists on the remote
+- **THEN** the remote branch is fetched first (`origin/main` for a new branch), so older commits on it do not block the push
 
 ### Requirement: Issue status stays current
 The system SHALL have agents keep the status of the issues they work on current in the tracker.
