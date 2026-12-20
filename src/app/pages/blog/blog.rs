@@ -39,6 +39,26 @@ pub fn Blog() -> impl IntoView {
                     })
                     .collect_view()}
             </ul>
+
+            <div class="mt-12">
+                <h2 class="text-4xl font-black text-gray-900">"writing and talks"</h2>
+
+                <a
+                    class="block mt-4 text-lg text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                    href="https://thoughtbot.com/blog/structure-for-styling-in-react-native"
+                >
+                    "React Native Styling: Structure for Style Organization"
+                </a>
+                <p class="mt-0 text-sm text-gray-700">"blog post"</p>
+
+                <a
+                    class="block mt-4 text-lg text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                    href="https://www.youtube.com/watch?v=toSedSFnzOE"
+                >
+                    "Sprinkles of Functional Programming"
+                </a>
+                <p class="mt-0 text-sm text-gray-700">"rails conf 2019"</p>
+            </div>
         </div>
     }
 }

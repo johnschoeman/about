@@ -4,7 +4,6 @@ use leptos_router::path;
 
 use crate::app::footer::Footer;
 use crate::app::header::Header;
-use crate::app::pages::about::About;
 use crate::app::pages::blog::Blog;
 use crate::app::pages::blog::BlogPostView;
 use crate::app::pages::doodles::Doodles;
@@ -23,7 +22,7 @@ pub fn App() -> impl IntoView {
                 <div class="w-full max-w-3xl px-4 sm:px-8 pb-12 mx-auto mb-auto">
                     <Routes fallback=|| "Page not found.">
                         <Route path=path!("/") view=Home/>
-                        <Route path=path!("/about") view=About/>
+                        <Route path=path!("/about") view=|| view! { <Redirect path="/blog" /> }/>
                         <Route path=path!("/blog") view=Blog/>
                         <Route path=path!("/blog/:slug") view=BlogPostView/>
                         <Route path=path!("/doodles") view=Doodles/>

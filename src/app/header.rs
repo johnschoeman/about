@@ -22,10 +22,6 @@ pub fn Header() -> impl IntoView {
             label: "home",
         },
         NavItem {
-            path: "/about",
-            label: "about",
-        },
-        NavItem {
             path: "/blog",
             label: "blog",
         },
