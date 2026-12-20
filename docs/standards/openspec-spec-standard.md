@@ -97,8 +97,8 @@ The system SHALL compile for `wasm32-unknown-unknown` with no errors.
 
 | Rule | Detail |
 | --- | --- |
-| Same PR | A PR that changes governed behavior updates the spec in that PR, or states "no spec impact" in the PR description. |
-| Changes | Edit main specs through an OpenSpec change that carries delta specs. Do not edit a main spec directly, except its Purpose section. |
+| Policies | Same-PR updates and edits through OpenSpec changes are policies. See `docs/policies/README.md`. |
+| Changes | A change carries delta specs. |
 | Archive | Run `openspec archive <name> --yes`, then `openspec validate --specs`. |
 | Deprecation | Remove a capability through a change that removes its requirements. Delete the empty directory after archive. Do not delete spec files directly. |
 
