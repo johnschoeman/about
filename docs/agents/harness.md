@@ -37,6 +37,19 @@ Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above 
 - `bash scripts/harness-check.sh` fails when the installed copy differs from the repo.
 - Hooks and deny rules in the file merge with any other settings the run loads.
 
+### Sandbox
+
+The settings file also enables the Claude Code sandbox (`scripts/agent-sandbox.json`). Needs Claude Code 2.1.341 or later, `bwrap` and `socat`.
+
+- Bash commands may write only the run directory and this workspace's shared git store (`~/multica_workspaces/.repos/<workspace-id>`).
+- Bash commands cannot read `~/.config/agent-secrets`, `~/.config/netlify` or `~/.config/gh`. Token environment variables are hidden.
+- The run refuses to start when the sandbox is unavailable (`failIfUnavailable`). Unsandboxed retries are off.
+- `multica *`, `bash scripts/agent-git.sh *` and `bash scripts/netlify-readonly.sh *` run outside the sandbox. The wrappers read tokens. `multica` reaches the local daemon and the Multica server. Keep these patterns narrow.
+- Network is limited to the hosts in `allowedDomains` (`strictAllowlist`: other hosts are refused, not prompted). Add a host when a run needs one.
+- The sandbox covers Bash only. Read, Edit and WebFetch are guarded by the deny rules. Hooks and MCP servers run outside it.
+- An exclusion applies only when the whole command matches. `cd`, `&&`, `;`, pipes, redirects, heredocs, subshells and full paths keep it sandboxed. Run `agent-git.sh push`, `agent-git.sh pr` and `multica repo checkout` as their own command. Server calls from `multica` work sandboxed because `api.multica.ai` is allowed.
+- Excluded commands run unsandboxed. Treat the wrapper allowlist as a guardrail, not a boundary.
+
 ## Protection of `main`
 
 - Ruleset `Protect main`: PR required, CI `check` required, linear history, no force push, no deletion, no bypass.
