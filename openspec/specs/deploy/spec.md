@@ -24,7 +24,7 @@ The system SHALL deploy the output of `trunk build --release`.
 The system SHALL return 200 for each route and static asset on a direct request, not only after client-side navigation.
 
 #### Scenario: Deep link
-- **WHEN** a client requests `/about`, `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history` or `/resume`
+- **WHEN** a client requests `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history` or `/resume`
 - **THEN** the response is 200 and serves the app
 
 #### Scenario: Static assets

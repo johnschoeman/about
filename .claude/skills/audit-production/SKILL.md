@@ -49,12 +49,12 @@ curl -s -H 'Accept-Encoding: identity' $B/$W | wc -c
 ```
 
 - Release WASM is under 2 MB raw. A debug build is about 12 MB.
-- To wait for a deploy, poll every 30 seconds until `/about` returns 200 and the WASM is under 2 MB. Run the poll in the background.
+- To wait for a deploy, poll every 30 seconds until `/blog` returns 200 and the WASM is under 2 MB. Run the poll in the background.
 - Compare the WASM filename with the previous audit to see whether a new build shipped.
 
 ### 2. Check routes and assets
 
-Each must return 200 on a direct request: `/about`, `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history`, `/resume`, `/resume.pdf`, `/robots.txt`.
+Each must return 200 on a direct request: `/blog`, `/blog/hello-world`, `/doodles`, `/doodles/increment`, `/work_history`, `/resume`, `/resume.pdf`, `/robots.txt`.
 
 - A 404 on a route means the `[[redirects]]` rewrite in `netlify.toml` is missing or broken.
 - Check `Content-Encoding: br` on `/` and on the WASM with `curl -sI -H 'Accept-Encoding: br, gzip'`.

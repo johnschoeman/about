@@ -4,7 +4,7 @@
 # With a base URL: audit that site, no build. Reports in .local/lighthouse-live/.
 set -eu
 
-routes="/ /about /blog /blog/hello-world /doodles /doodles/increment /work_history /resume"
+routes="/ /blog /blog/hello-world /doodles /doodles/increment /work_history /resume"
 
 if [ $# -ge 1 ]; then
   base="${1%/}"
