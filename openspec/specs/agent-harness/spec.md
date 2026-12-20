@@ -224,8 +224,8 @@ The system SHALL implement the commit message format in one script that any call
 The system SHALL provide hermetic tests that exercise each module's behavior and checks that compare existing state with what it must agree with, SHALL group both by module, and SHALL run machine and network checks only when asked.
 
 #### Scenario: Tests are hermetic
-- **WHEN** the harness tests run in an environment with no installed harness, no credentials and no network
-- **THEN** they pass
+- **WHEN** the harness tests run in an environment with no installed harness, no credentials, no network and no git identity
+- **THEN** they pass, and the runner ignores the machine's git configuration so they behave the same on any host
 
 #### Scenario: Default run on a fresh checkout
 - **WHEN** the harness check runs with no options in an environment with no installed harness and no credentials

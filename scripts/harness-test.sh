@@ -8,6 +8,11 @@
 # pass on a fresh checkout and in CI. For state that can drift, see scripts/harness-check.sh.
 set -u
 
+# Ignore the host's git configuration and never guess an identity, so a test cannot pass only
+# because the developer's machine fills something in.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=user.useConfigOnly GIT_CONFIG_VALUE_0=true
+
 dir=$(cd "$(dirname "$0")" && pwd)
 . "$dir/harness-lib.sh"
 command -v jq > /dev/null || { echo "jq is required." >&2; exit 2; }
