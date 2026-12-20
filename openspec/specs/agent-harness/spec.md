@@ -1,0 +1,119 @@
+# agent-harness Specification
+
+## Purpose
+
+Rules that constrain autonomous agents working in this repo: how they push, open pull requests, handle credentials and leave `main` protected.
+
+## Requirements
+
+### Requirement: Agents push only agent branches
+The system SHALL allow an agent to push only branches named `agent/*`, and SHALL NOT allow an agent to force-push.
+
+#### Scenario: Push from an agent branch
+- **WHEN** an agent runs the sanctioned push command on `agent/<name>`
+- **THEN** the branch is pushed to the remote
+
+#### Scenario: Push from any other branch
+- **WHEN** an agent runs the sanctioned push command on `main` or any branch not matching `agent/*`
+- **THEN** the push is refused before any network call
+
+#### Scenario: Raw git push of an agent branch
+- **WHEN** an agent runs `git push` naming an `agent/*` branch, without force or delete options
+- **THEN** the command is allowed
+
+#### Scenario: Raw git push of anything else
+- **WHEN** an agent runs `git push` that names a branch outside `agent/*`, names no branch, or uses force, mirror or all-ref options
+- **THEN** the command is blocked and the reason is returned to the agent
+
+#### Scenario: Delete an agent branch
+- **WHEN** an agent deletes an `agent/*` branch, locally or on the remote
+- **THEN** the command is allowed
+
+#### Scenario: Delete any other branch
+- **WHEN** an agent deletes or force-moves a branch outside `agent/*`
+- **THEN** the command is blocked and the reason is returned to the agent
+
+### Requirement: Agents can create and switch branches
+The system SHALL NOT block an agent from creating, switching to or committing on a branch.
+
+#### Scenario: Create a branch
+- **WHEN** an agent runs `git switch -c agent/<name>` or `git checkout -b agent/<name>`
+- **THEN** the command is allowed
+
+### Requirement: Main changes only through pull requests
+The system SHALL reject any push to `main` that is not a merged pull request with the CI check passing, for every actor including the repository owner.
+
+#### Scenario: Direct push to main
+- **WHEN** any actor pushes directly to `main`
+- **THEN** the remote rejects the push, naming the pull request and required check rules
+
+#### Scenario: Force push or deletion
+- **WHEN** any actor force-pushes to or deletes `main`
+- **THEN** the remote rejects the change
+
+#### Scenario: Linear history
+- **WHEN** a pull request is merged
+- **THEN** it is squash-merged or rebase-merged, and no merge commit lands on `main`
+
+### Requirement: Agents open pull requests with a title and body
+The system SHALL provide a sanctioned command that opens a pull request from the current agent branch to `main` and requires a title and a body.
+
+#### Scenario: Open a PR
+- **WHEN** an agent runs the sanctioned PR command with a title and a body file
+- **THEN** a pull request is opened from the agent branch to `main`
+
+#### Scenario: Missing title or body
+- **WHEN** an agent runs the sanctioned PR command without a title or without an existing body file
+- **THEN** the command fails without contacting the remote
+
+### Requirement: Credentials stay out of the repository and the model context
+The system SHALL keep agent credentials in files outside the repository with mode `600`, and SHALL NOT expose their values to the agent's file tools or output.
+
+#### Scenario: Credential file has loose permissions
+- **WHEN** a sanctioned command finds its credential file with a mode other than `600`
+- **THEN** the command refuses to run
+
+#### Scenario: Agent reads a credential file
+- **WHEN** an agent tries to read a file under the agent-secrets or tool credential directories with a file tool
+- **THEN** the read is denied
+
+#### Scenario: Agent asked to print a token
+- **WHEN** an agent is asked to print or copy a credential
+- **THEN** it declines and the value does not appear in the transcript
+
+### Requirement: Agent tokens have least privilege and expire
+The system SHALL use a token scoped to this repository with only contents and pull request write access, and SHALL expire it within 30 days.
+
+#### Scenario: Token used on another repository
+- **WHEN** the agent token is used against a different repository
+- **THEN** the request is denied
+
+#### Scenario: Token expiry
+- **WHEN** the token passes its expiry date
+- **THEN** pushes fail until the owner issues a new token
+
+### Requirement: Deploy checks are read-only
+The system SHALL let agents query Netlify deploys only through an allowlist of read operations.
+
+#### Scenario: Allowed operation
+- **WHEN** an agent requests `listSiteDeploys`, `getSite`, `getDeploy` or `getSiteDeploy`
+- **THEN** the request runs
+
+#### Scenario: Any other operation
+- **WHEN** an agent requests any other Netlify operation
+- **THEN** the command refuses and lists the allowed operations
+
+### Requirement: Issue status stays current
+The system SHALL have agents keep the status of the issues they work on current in the tracker.
+
+#### Scenario: Agent starts work
+- **WHEN** an agent begins an issue
+- **THEN** the issue is `in_progress`
+
+#### Scenario: Agent opens a pull request
+- **WHEN** an agent opens a pull request for an issue
+- **THEN** the issue moves to `in_review` and carries a comment linking the pull request
+
+#### Scenario: Agent changes assignee or deletes
+- **WHEN** an agent has not been asked to change an assignee or delete an issue
+- **THEN** it leaves them unchanged

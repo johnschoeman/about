@@ -22,14 +22,14 @@ devenv shell -- lighthouse   # reports in .local/lighthouse/
 ```
 Check mobile layout at 375, 768 and 1280 px widths.
 
-Verify feature-level acceptance criteria in `.claude/features.json` (Feature Inventory Pattern) inside `devenv shell`:
+Verify acceptance criteria against the scenarios in `openspec/specs/` inside `devenv shell`:
 ```bash
 devenv shell -- cargo check
 devenv shell -- trunk build
 ```
-Only set `passes: true` in `features.json` after manually confirming the behavior — never edit or remove feature definitions.
+Confirm each affected scenario by running it. Do not claim a scenario holds without checking.
 
 ## Project-Specific
 
-- No automated test suite yet (CSR UI, mostly visual/interactive) — verification is cargo check/clippy/fmt + trunk build + manual check against `features.json` criteria
+- No automated test suite yet (CSR UI, mostly visual/interactive) — verification is cargo check/clippy/fmt + trunk build + manual check against the spec scenarios
 - For UI changes, run `trunk serve` and check the feature in a browser before calling it done
