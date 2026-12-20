@@ -214,7 +214,7 @@ The system SHALL implement the commit message format in one script that any call
 
 #### Scenario: Documented example conforms
 - **WHEN** the harness check runs
-- **THEN** the example in the `agent-git` skill passes the format script, or the check fails
+- **THEN** the example in the `agent-git` skill and every example in the `commit-message` skill's reference pass the format script, or the check fails
 
 #### Scenario: Sanctioned commit uses the same rule
 - **WHEN** an agent runs the sanctioned commit command with a message the format script refuses
