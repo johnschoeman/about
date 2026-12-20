@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Module: the git hook (.claude/hooks/block-dangerous-git.sh). Hermetic.
-. "$(dirname "$0")/../harness-lib.sh"
+# Module: the git hook (agent-harness/hooks/block-dangerous-git.sh). Hermetic.
+. "$(dirname "$0")/../lib.sh"
 
 # hook <name> <expected exit> <command>: feed the hook the JSON Claude Code sends on stdin.
 hook() {
   local code
-  jq -n --arg c "$3" '{tool_input: {command: $c}}' | bash "$root/.claude/hooks/block-dangerous-git.sh" > /dev/null 2>&1 && code=0 || code=$?
+  jq -n --arg c "$3" '{tool_input: {command: $c}}' | bash "$root/agent-harness/hooks/block-dangerous-git.sh" > /dev/null 2>&1 && code=0 || code=$?
   if [ "$code" = "$2" ]; then pass "hook: $1"; else fail "hook: $1 (exit $code)"; fi
 }
 hook "allows push of an agent branch" 0 "git push -u origin agent/x"
@@ -26,6 +26,6 @@ hook "blocks deleting main with an agent branch" 2 "git branch -D agent/x main"
 hook "blocks deleting remote main" 2 "git push origin --delete main"
 hook "blocks moving main" 2 "git branch -f main HEAD"
 expect "hook falls back to TOOL_INPUT" 2 "BLOCKED" -- \
-  env TOOL_INPUT='{"command":"git push origin main"}' bash "$root/.claude/hooks/block-dangerous-git.sh" < /dev/null
+  env TOOL_INPUT='{"command":"git push origin main"}' bash "$root/agent-harness/hooks/block-dangerous-git.sh" < /dev/null
 
 finish

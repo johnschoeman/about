@@ -65,7 +65,8 @@ netlify.sh          # Netlify build script (installs trunk + tailwindcss, runs t
 rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
 .cargo/config.toml  # Sets getrandom_backend="wasm_js" rustflag
 public/             # Static assets (favicon)
-scripts/            # agent-git.sh, harness-test.sh, harness-check.sh, tests/, checks/, pr-checks.sh, netlify-readonly.sh, lighthouse.sh
+scripts/            # pr-checks.sh, lighthouse.sh, spa-server.py
+agent-harness/      # Multica agent harness: wrappers, hook, config, tests, checks (see its README)
 openspec/           # Specs (specs/) and proposed changes (changes/)
 docs/               # Agent and contributor docs
 ```
@@ -94,7 +95,7 @@ docs/               # Agent and contributor docs
 
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
-**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash scripts/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. This overrides "commit only when told" for agent runs.
+**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash agent-harness/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. This overrides "commit only when told" for agent runs.
 
 **After significant work:**
 1. Run `git status` to see what's actually uncommitted
@@ -123,7 +124,7 @@ Acceptance criteria live in OpenSpec specs under `openspec/specs/` (`build`, `de
 
 - Run verification inside `devenv shell` (prefix: `devenv shell --`).
 - Propose new or changed behavior with `/openspec-propose`. Archive finished changes.
-- Verify the agent harness with `bash scripts/harness-test.sh` (tests) and `bash scripts/harness-check.sh` (checks; `--machine` and `--live` add machine and network checks). CI runs both.
+- Verify the agent harness with `bash agent-harness/test.sh` (tests) and `bash agent-harness/check.sh` (checks; `--machine` and `--live` add machine and network checks). CI runs both.
 
 ## Multica
 
@@ -136,10 +137,10 @@ Issue tracking via the `multica` CLI. Run `multica <command> --help` for usage.
 
 ## Netlify
 
-Check deploys with `scripts/netlify-readonly.sh <operation>`. Allowed: `listSiteDeploys`, `getSite`, `getDeploy <id>`, `getSiteDeploy <id>`.
+Check deploys with `agent-harness/netlify-readonly.sh <operation>`. Allowed: `listSiteDeploys`, `getSite`, `getDeploy <id>`, `getSiteDeploy <id>`.
 
 - The token lives in `~/.config/agent-secrets/netlify.env` (mode `600`, outside the repo). Keys: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
-- Never print, read or copy the token. Deny rules block `Read` on every protected directory (`scripts/protected-secrets.json`).
+- Never print, read or copy the token. Deny rules block `Read` on every protected directory (`agent-harness/config/protected-secrets.json`).
 - Netlify has no scoped or read-only tokens. The token has full account access. Create it with a 30-day expiry and revoke it when debugging ends.
 - The wrapper allowlist is a guardrail, not a boundary.
 - Without the token, detect a finished deploy by polling the live site (`/audit-production` step 1).
@@ -152,21 +153,21 @@ Check a PR with `bash scripts/pr-checks.sh [pr-number | branch]`. Default is the
 - Uses the unauthenticated GitHub API. Works for this public repo, limited to 60 requests an hour.
 - Audit a preview with `/audit-production` in preview mode.
 
-Push and open PRs only through `scripts/agent-git.sh`:
+Push and open PRs only through `agent-harness/agent-git.sh`:
 
 ```bash
-bash scripts/agent-git.sh commit -m "<message>"
-bash scripts/agent-git.sh push
-bash scripts/agent-git.sh pr --title "<title>" --body-file <file>
+bash agent-harness/agent-git.sh commit -m "<message>"
+bash agent-harness/agent-git.sh push
+bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>
 ```
 
 - Work on an `agent/*` branch. The script refuses any other branch and never forces.
 - Commit with `agent-git.sh commit` (same args as `git commit`). It keeps the bot identity, else authors as `Mika (Multica) <mika@multica.invalid>`. Push refuses other authors.
-- The commit message must follow the format in "Git Workflow" (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else (rule: `scripts/commit-format.sh`). Details and an example: `.claude/skills/agent-git/SKILL.md`.
+- The commit message must follow the format in "Git Workflow" (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else (rule: `agent-harness/commit-format.sh`). Details and an example: `.claude/skills/agent-git/SKILL.md`.
 - Never run `git push` directly. The hook blocks it.
 - The token lives in `~/.config/agent-secrets/github.env` (mode `600`). Key: `GITHUB_TOKEN`. Never print, read or copy it.
 - The token is a fine-grained PAT scoped to this repo (Contents and Pull requests write). Give it a 30-day expiry.
-- `scripts/main-ruleset.json` is the ruleset for `main`: PR required, CI `check` required, no force push or deletion, no bypass. The repo owner applies it.
+- `agent-harness/config/main-ruleset.json` is the ruleset for `main`: PR required, CI `check` required, no force push or deletion, no bypass. The repo owner applies it.
 
 ## Conventions
 
@@ -188,7 +189,7 @@ Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
 
 ### Agent harness
 
-Push, PR, credential and `main` rules for agents: `docs/agents/harness.md`. Verify with `bash scripts/harness-test.sh` and `bash scripts/harness-check.sh`.
+Push, PR, credential and `main` rules for agents: `agent-harness/README.md`. Verify with `bash agent-harness/test.sh` and `bash agent-harness/check.sh`.
 
 ### Domain docs
 

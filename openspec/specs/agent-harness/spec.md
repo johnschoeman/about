@@ -179,7 +179,7 @@ The system SHALL run agent Bash commands in the Claude Code sandbox, fail closed
 - **THEN** the read fails
 
 #### Scenario: Wrapper reads the token
-- **WHEN** a daemon run executes `bash scripts/agent-git.sh push`
+- **WHEN** a daemon run executes `bash agent-harness/agent-git.sh push`
 - **THEN** the wrapper authenticates with the token
 
 #### Scenario: Multica server call
@@ -242,3 +242,18 @@ The system SHALL provide hermetic tests that exercise each module's behavior and
 #### Scenario: CI runs the default check
 - **WHEN** a pull request is opened
 - **THEN** CI runs the harness tests and the default harness check, and the required status fails when either fails
+
+### Requirement: Harness files live under one directory
+The system SHALL keep the agent harness in `agent-harness/`, apart from the locations that tools fix, and SHALL list every harness file in the directory's README.
+
+#### Scenario: Pinned locations exist
+- **WHEN** the harness check runs
+- **THEN** each location a tool fixes exists: `.claude/settings.json`, `.claude/skills/agent-git/`, `openspec/specs/agent-harness/`, `.github/workflows/ci.yml` and `CLAUDE.md`
+
+#### Scenario: No harness file outside the directory
+- **WHEN** the harness check runs
+- **THEN** it fails when a moved harness file reappears under `scripts/`, `.claude/hooks/` or `docs/agents/`
+
+#### Scenario: Every harness file is listed
+- **WHEN** a file is added under `agent-harness/` and not listed in its README
+- **THEN** the harness check fails and names the file

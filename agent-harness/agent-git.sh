@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Push an agent branch and open a pull request. The only sanctioned push path for agents.
-# Usage: scripts/agent-git.sh commit [git commit args]
-#        scripts/agent-git.sh push
-#        scripts/agent-git.sh pr --title <title> --body-file <file>
+# Usage: agent-harness/agent-git.sh commit [git commit args]
+#        agent-harness/agent-git.sh push
+#        agent-harness/agent-git.sh pr --title <title> --body-file <file>
 #
 # Loads GITHUB_TOKEN from a file outside the repo. Pushes only `agent/*` branches,
 # never forces, and never touches main. This is a guardrail, not a boundary:
@@ -37,14 +37,14 @@ guard() {
   bad=$(git log --format='%h %ae' ${range:-HEAD} | awk -v list="$agent_emails" \
     'BEGIN { n = split(list, a, " "); for (i = 1; i <= n; i++) ok[a[i]] = 1 } !($2 in ok)')
   if [ -n "$bad" ]; then
-    echo "Refusing: commits not authored as an agent email ($agent_emails). Commit with 'scripts/agent-git.sh commit'." >&2
+    echo "Refusing: commits not authored as an agent email ($agent_emails). Commit with 'agent-harness/agent-git.sh commit'." >&2
     echo "$bad" >&2
     exit 2
   fi
 }
 
 # Refuse commit messages outside the repo format. Reads the message from -m/--message (repeatable)
-# or -F/--file, as git does. The rule lives in scripts/commit-format.sh.
+# or -F/--file, as git does. The rule lives in agent-harness/commit-format.sh.
 validate_message() {
   local msg="" file="" have=0 skip=0 a
   while [ $# -gt 0 ]; do

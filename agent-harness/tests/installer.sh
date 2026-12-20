@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Test module: the daemon harness installer (scripts/install-agent-harness.sh). Hermetic: it
+# Test module: the daemon harness installer (agent-harness/install.sh). Hermetic: it
 # installs into a temp directory and asserts on the settings file it generates.
-. "$(dirname "$0")/../harness-lib.sh"
+. "$(dirname "$0")/../lib.sh"
 
-secrets="$root/scripts/protected-secrets.json"
-AGENT_HARNESS_DIR="$tmp/harness" bash "$root/scripts/install-agent-harness.sh" > /dev/null 2>&1
+secrets="$root/agent-harness/config/protected-secrets.json"
+AGENT_HARNESS_DIR="$tmp/harness" bash "$root/agent-harness/install.sh" > /dev/null 2>&1
 hs="$tmp/harness/mika-settings.json"
 
 if jq -e --arg c "bash $tmp/harness/block-dangerous-git.sh" \

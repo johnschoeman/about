@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Test module: the commit message format script (scripts/commit-format.sh). Hermetic.
-. "$(dirname "$0")/../harness-lib.sh"
+# Test module: the commit message format script (agent-harness/commit-format.sh). Hermetic.
+. "$(dirname "$0")/../lib.sh"
 
-fmt="$root/scripts/commit-format.sh"
+fmt="$root/agent-harness/commit-format.sh"
 # fmt_ok <name> <message>: the format script accepts it. fmt_bad <name> <needle> <message>: it refuses with needle.
 fmt_ok() {
   printf '%s\n' "$2" > "$tmp/m.txt"
