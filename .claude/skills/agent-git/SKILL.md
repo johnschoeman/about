@@ -18,7 +18,7 @@ Commit, push and open PRs only through `agent-harness/agent-git.sh`. Run it from
 
 Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
 
-Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
+Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Call the CLI as `multica`, or as `"$MULTICA_CLI_PATH"`, never chained with another command. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
 
 ## Commit message
 
