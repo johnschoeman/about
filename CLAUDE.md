@@ -65,6 +65,9 @@ netlify.sh          # Netlify build script (installs trunk + tailwindcss, runs t
 rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
 .cargo/config.toml  # Sets getrandom_backend="wasm_js" rustflag
 public/             # Static assets (favicon)
+scripts/            # agent-git.sh, harness-check.sh, pr-checks.sh, netlify-readonly.sh, lighthouse.sh
+openspec/           # Specs (specs/) and proposed changes (changes/)
+docs/               # Agent and contributor docs
 ```
 
 ## Architecture
