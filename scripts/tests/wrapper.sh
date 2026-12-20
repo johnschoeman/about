@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Module: the sanctioned wrappers (scripts/agent-git.sh, scripts/netlify-readonly.sh). Hermetic.
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$0")/../harness-lib.sh"
 
 echo "-- push refusals"
 mkrepo "$tmp/main-repo" main

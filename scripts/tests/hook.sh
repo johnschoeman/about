@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Module: the git hook (.claude/hooks/block-dangerous-git.sh). Hermetic.
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$0")/../harness-lib.sh"
 
 # hook <name> <expected exit> <command>: feed the hook the JSON Claude Code sends on stdin.
 hook() {

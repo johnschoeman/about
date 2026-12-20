@@ -2,7 +2,7 @@
 # Module: the ruleset on main (scripts/main-ruleset.json). The file checks are hermetic.
 # --live compares the file with the ruleset on GitHub through the unauthenticated API.
 # The repository comes from `origin`. Override it with HARNESS_REPO=owner/name.
-. "$(dirname "$0")/lib.sh"
+. "$(dirname "$0")/../harness-lib.sh"
 
 rs="$root/scripts/main-ruleset.json"
 for q in \

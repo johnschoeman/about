@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - run: bash scripts/harness-test.sh
       - run: bash scripts/harness-check.sh
       - uses: dtolnay/rust-toolchain@nightly
         with:

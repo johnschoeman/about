@@ -1,6 +1,6 @@
 # Agent harness
 
-Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.md`. Check: `bash scripts/harness-check.sh`.
+Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.md`. Verify: `bash scripts/harness-test.sh` and `bash scripts/harness-check.sh`.
 
 ## Push and open a PR
 
@@ -71,14 +71,15 @@ The settings file also enables the Claude Code sandbox (`scripts/agent-sandbox.j
 
 ## Verify
 
-Run `bash scripts/harness-check.sh` after changing any script, hook, deny rule or the ruleset file. CI runs it on every PR.
+Run both after changing any script, hook, deny rule or the ruleset file. CI runs both on every PR.
 
-- Default: every module, hermetic checks only. Passes on a fresh checkout.
-- `--machine`: also checks this machine (installed harness copy, credential file modes).
-- `--live`: also compares the ruleset on `main` through the GitHub API. Override the repository with `HARNESS_REPO=owner/name`.
-- Name modules to run a few: `bash scripts/harness-check.sh hook installer`.
+- `bash scripts/harness-test.sh`: tests. Hermetic. Passes on a fresh checkout.
+- `bash scripts/harness-check.sh`: checks. Hermetic by default.
+  - `--machine` adds the installed harness copy and credential file modes.
+  - `--live` adds the ruleset on `main` through the GitHub API. Override the repository with `HARNESS_REPO=owner/name`.
+- Name modules to run a few: `bash scripts/harness-test.sh hook installer`.
 
-Modules live in `scripts/checks/`: `hook`, `wrapper`, `secrets`, `installer`, `format`, `ruleset`. Shared helpers: `scripts/checks/lib.sh`.
+Test modules live in `scripts/tests/`: `format`, `hook`, `installer`, `secrets`, `wrapper`. Check modules live in `scripts/checks/`: `format`, `installer`, `ruleset`, `secrets`. Shared helpers: `scripts/harness-lib.sh`. Definitions of test, check, eval and tier: `docs/GLOSSARY.md`.
 
 The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
 
