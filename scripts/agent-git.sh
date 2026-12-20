@@ -10,7 +10,10 @@
 set -eu
 
 agent_name="${AGENT_GIT_NAME:-Mika (Multica)}"
-agent_email="${AGENT_GIT_EMAIL:-mika@multica.invalid}"
+bot_email="283917807+multica-ai[bot]@users.noreply.github.com"
+fallback_email="mika@multica.invalid"
+# Space-separated emails the push guard accepts as agent-authored.
+agent_emails="${AGENT_GIT_EMAILS:-$bot_email $fallback_email}"
 env_file="${GITHUB_ENV_FILE:-$HOME/.config/agent-secrets/github.env}"
 op="${1:-}"
 shift || true
@@ -24,12 +27,35 @@ case "$branch" in
   *[!A-Za-z0-9._/-]*) echo "Refusing: unsafe branch name." >&2; exit 2 ;;
 esac
 
-# Commit as the agent, whatever user.* the checkout is configured with.
+# Refuse commits not authored by an accepted agent email.
+# Compares against origin/<branch>, falling back to origin/main for a new branch.
+guard() {
+  local base range bad
+  base=$(git rev-parse --verify -q "origin/$branch" || git rev-parse --verify -q origin/main || true)
+  range=${base:+$base..HEAD}
+  # shellcheck disable=SC2086
+  bad=$(git log --format='%h %ae' ${range:-HEAD} | awk -v list="$agent_emails" \
+    'BEGIN { n = split(list, a, " "); for (i = 1; i <= n; i++) ok[a[i]] = 1 } !($2 in ok)')
+  if [ -n "$bad" ]; then
+    echo "Refusing: commits not authored as an agent email ($agent_emails). Commit with 'scripts/agent-git.sh commit'." >&2
+    echo "$bad" >&2
+    exit 2
+  fi
+}
+
+# Commit as the agent. Keep the checkout's identity when it is already an accepted agent email.
 if [ "$op" = commit ]; then
-  GIT_AUTHOR_NAME="$agent_name" GIT_AUTHOR_EMAIL="$agent_email" \
-  GIT_COMMITTER_NAME="$agent_name" GIT_COMMITTER_EMAIL="$agent_email" \
+  cur_email=$(git config user.email || true)
+  case " $agent_emails " in
+    *" $cur_email "*) [ -n "$cur_email" ] && exec git commit "$@" ;;
+  esac
+  GIT_AUTHOR_NAME="$agent_name" GIT_AUTHOR_EMAIL="$fallback_email" \
+  GIT_COMMITTER_NAME="$agent_name" GIT_COMMITTER_EMAIL="$fallback_email" \
     exec git commit "$@"
 fi
+
+# Local guard only: no credentials, no network.
+if [ "$op" = check ]; then guard; exit 0; fi
 
 slug=$(git remote get-url origin | sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##')
 
@@ -50,19 +76,16 @@ set +a
 
 case "$op" in
   push)
-    # Refuse commits not authored by the agent identity.
-    base=$(git rev-parse --verify -q "origin/$branch" || git rev-parse --verify -q origin/main || true)
-    range=${base:+$base..HEAD}
-    bad=$(git log --format='%h %ae' ${range:-HEAD} | grep -v " $agent_email\$" || true)
-    if [ -n "$bad" ]; then
-      echo "Refusing: commits not authored as $agent_email. Commit with 'scripts/agent-git.sh commit'." >&2
-      echo "$bad" >&2
-      exit 2
-    fi
     askpass=$(mktemp)
     trap 'rm -f "$askpass"' EXIT
     printf '#!/bin/sh\ncase "$1" in Username*) echo x-access-token ;; *) echo "$GITHUB_TOKEN" ;; esac\n' > "$askpass"
     chmod 700 "$askpass"
+    # Refresh origin/<branch> (or origin/main for a new branch) so the guard sees the remote state.
+    fetch() { GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch -q "https://github.com/$slug.git" "$@"; }
+    fetch "+refs/heads/$branch:refs/remotes/origin/$branch" 2> /dev/null \
+      || fetch "+refs/heads/main:refs/remotes/origin/main" \
+      || { echo "Could not fetch the remote to verify authorship." >&2; exit 1; }
+    guard
     GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 \
       git -c credential.helper= push "https://github.com/$slug.git" "HEAD:refs/heads/$branch"
     ;;
@@ -80,7 +103,7 @@ case "$op" in
       --title "$title" --body-file "$body_file"
     ;;
   *)
-    echo "Usage: agent-git.sh commit | push | pr --title <title> --body-file <file>" >&2
+    echo "Usage: agent-git.sh commit | check | push | pr --title <title> --body-file <file>" >&2
     exit 2
     ;;
 esac

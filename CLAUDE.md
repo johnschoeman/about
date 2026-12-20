@@ -156,7 +156,7 @@ bash scripts/agent-git.sh pr --title "<title>" --body-file <file>
 ```
 
 - Work on an `agent/*` branch. The script refuses any other branch and never forces.
-- Commit with `agent-git.sh commit` (same args as `git commit`). It authors as `Mika (Multica)`. Push refuses other authors.
+- Commit with `agent-git.sh commit` (same args as `git commit`). It keeps the bot identity, else authors as `Mika (Multica) <mika@multica.invalid>`. Push refuses other authors.
 - Never run `git push` directly. The hook blocks it.
 - The token lives in `~/.config/agent-secrets/github.env` (mode `600`). Key: `GITHUB_TOKEN`. Never print, read or copy it.
 - The token is a fine-grained PAT scoped to this repo (Contents and Pull requests write). Give it a 30-day expiry.
