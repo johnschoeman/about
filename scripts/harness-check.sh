@@ -117,7 +117,7 @@ mkrepo "$tmp/id-repo" agent/id
   bash "$root/scripts/agent-git.sh" push)
 (cd "$tmp/id-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m x \
   && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m y \
-  && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika-multica@users.noreply.github.com" ]) \
+  && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]) \
   && pass "commit op authors as agent" || fail "commit op authors as agent"
 
 echo
