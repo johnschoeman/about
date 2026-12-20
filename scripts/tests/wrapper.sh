@@ -42,7 +42,7 @@ mkrepo "$tmp/bot-repo" agent/bot
   && expect "guard refuses other emails" 2 "not authored" -- bash "$root/scripts/agent-git.sh" check)
 (cd "$tmp/bot-repo" && AGENT_GIT_EMAILS="$bot owner@example.com" bash "$root/scripts/agent-git.sh" check > /dev/null 2>&1) \
   && pass "guard emails overridable by env" || fail "guard emails overridable by env"
-(cd "$tmp/bot-repo" && git config user.email "$bot" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m "$good" \
+(cd "$tmp/bot-repo" && git config user.name Mika && git config user.email "$bot" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m "$good" \
   && [ "$(git log -1 --format=%ae)" = "$bot" ]) \
   && pass "commit op keeps bot identity" || fail "commit op keeps bot identity"
 # An older foreign commit already on the remote branch does not block a new agent commit.
