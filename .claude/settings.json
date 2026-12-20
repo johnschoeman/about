@@ -11,7 +11,8 @@
       "Bash(mkfs)",
       "Bash(dd if=)",
       "Read(~/.config/agent-secrets/**)",
-      "Read(~/.config/netlify/**)"
+      "Read(~/.config/netlify/**)",
+      "Read(~/.config/gh/**)"
     ],
     "allow": [
       "Bash(git status)",
