@@ -23,6 +23,9 @@ expect() {
   if [ "$code" = "$want" ] && [[ "$out" == *"$needle"* ]]; then pass "$name"; else fail "$name (exit $code)"; fi
 }
 
+# A commit message in the repo format.
+good=$'Add a thing\n\nWhy:\n\nIt is needed.\n\nThis commit:\n\n- Adds the thing.'
+
 # Sandbox repo with an origin and a given branch.
 mkrepo() { # <dir> <branch>
   git init -q -b "$2" "$1"
@@ -116,9 +119,34 @@ mkrepo "$tmp/id-repo" agent/id
 (cd "$tmp/id-repo" && GITHUB_ENV_FILE="$tmp/ok.env" expect "push refused for owner-authored commits" 2 "not authored" -- \
   bash "$root/scripts/agent-git.sh" check)
 (cd "$tmp/id-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m x \
-  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m y \
+  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m "$good" \
   && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]) \
   && pass "commit op authors as agent" || fail "commit op authors as agent"
+
+echo "== Agent commit messages follow the repo format"
+mkrepo "$tmp/msg-repo" agent/msg
+msgc() { (cd "$tmp/msg-repo" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty "$@"); }
+msg_ok() { # <name> <args...>: commit accepted
+  local name=$1; shift
+  if msgc "$@" > /dev/null 2>&1; then pass "commit message: $name"; else fail "commit message: $name"; fi
+}
+msg_bad() { # <name> <expected stderr substring> <args...>: commit refused
+  local name=$1 needle=$2 out code; shift 2
+  out=$(msgc "$@" 2>&1) && code=0 || code=$?
+  if [ "$code" = 2 ] && [[ "$out" == *"$needle"* ]]; then pass "commit message: $name"; else fail "commit message: $name (exit $code)"; fi
+}
+msg_ok "accepts the repo format" -m "$good"
+msg_ok "accepts a trailer after the bullets" -m "$good"$'
+
+Co-Authored-By: Claude <noreply@anthropic.com>'
+printf '%s\n' "$good" > "$tmp/msg.txt"
+msg_ok "accepts a message file" -F "$tmp/msg.txt"
+msg_bad "refuses a type prefix" "type prefix" -m $'chore: add a thing\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
+msg_bad "refuses a long title" "limit is 50" -m $'Add a thing with a title that is far too long to read\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
+msg_bad "refuses a title-only message" "Why:" -m "Add a thing"
+msg_bad "refuses a missing This commit section" "This commit:" -m $'Add a thing\n\nWhy:\n\nx'
+msg_bad "refuses a long body line" "limit is 72" -m "$good"$'\n- '"$(printf 'x%.0s' $(seq 1 80))"
+msg_bad "refuses when no message is given" "-m or -F"
 
 bot="283917807+multica-ai[bot]@users.noreply.github.com"
 mkrepo "$tmp/bot-repo" agent/bot
@@ -130,13 +158,13 @@ mkrepo "$tmp/bot-repo" agent/bot
   && expect "guard refuses other emails" 2 "not authored" -- bash "$root/scripts/agent-git.sh" check)
 (cd "$tmp/bot-repo" && AGENT_GIT_EMAILS="$bot owner@example.com" bash "$root/scripts/agent-git.sh" check > /dev/null 2>&1) \
   && pass "guard emails overridable by env" || fail "guard emails overridable by env"
-(cd "$tmp/bot-repo" && git config user.email "$bot" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m k \
+(cd "$tmp/bot-repo" && git config user.email "$bot" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m "$good" \
   && [ "$(git log -1 --format=%ae)" = "$bot" ]) \
   && pass "commit op keeps bot identity" || fail "commit op keeps bot identity"
 # An older foreign commit already on the remote branch does not block a new agent commit.
 mkrepo "$tmp/old-repo" agent/old
 (cd "$tmp/old-repo" && git update-ref refs/remotes/origin/agent/old HEAD \
-  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m n \
+  && bash "$root/scripts/agent-git.sh" commit -q --allow-empty -m "$good" \
   && bash "$root/scripts/agent-git.sh" check) \
   && pass "older foreign commit on remote branch does not block" || fail "older foreign commit on remote branch does not block"
 

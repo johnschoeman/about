@@ -5,7 +5,7 @@ Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.
 ## Push and open a PR
 
 1. Create an `agent/<name>` branch.
-2. Commit.
+2. Commit with `bash scripts/agent-git.sh commit -m "<message>"`. The message follows the repo format (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else.
 3. `bash scripts/agent-git.sh push`
 4. Write the PR body to a file, then `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
 5. Set the issue to `in_review` and comment the PR link.
@@ -15,6 +15,8 @@ Rules for agents working in this repo. Spec: `openspec/specs/agent-harness/spec.
 - Delete `agent/*` branches freely, locally (`git branch -D`) and on the remote (`git push origin --delete`). Deleting any other branch is blocked.
 - Raw `git push` carries no token. Use `scripts/agent-git.sh push` to authenticate.
 - Never merge. The owner merges with squash or rebase.
+
+The `agent-git` skill (`.claude/skills/agent-git/SKILL.md`) holds the steps, the commit format with an example, and what to do after a denial. It is the source for the Multica workspace skill.
 
 ## Credentials
 

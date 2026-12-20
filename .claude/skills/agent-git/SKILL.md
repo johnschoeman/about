@@ -1,0 +1,65 @@
+---
+name: agent-git
+description: Commit, push and open a pull request in johnschoeman/about through scripts/agent-git.sh. Use when an agent needs to commit changes, write a commit message, push a branch, open a PR, or a git or gh command was denied. Covers the commit message format, branch naming and what to do after a denial.
+---
+
+# Agent git
+
+Commit, push and open PRs only through `scripts/agent-git.sh`. Run it from the repo checkout root (`about/`). Do not copy the script or run another copy of it. The checkout's version is the one that is reviewed and tested.
+
+## Steps
+
+1. Create a branch named `agent/<name>`: `git switch -c agent/<name>`.
+2. Make the change and run the checks in `CLAUDE.md`.
+3. Commit: `bash scripts/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
+4. Push: `bash scripts/agent-git.sh push`.
+5. Open the PR: `bash scripts/agent-git.sh pr --title "<title>" --body-file <file>`.
+6. Set the issue to `in_review` and comment the PR link.
+
+Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
+
+## Commit message
+
+Format:
+
+- Title: imperative, 50 characters or fewer, capitalized, no period, no `type:` prefix.
+- Blank line.
+- `Why:` line, then the motivation.
+- `This commit:` line, then bullets of what changed.
+- Wrap every line at 72 characters.
+- Trailers such as `Co-Authored-By:` go last.
+
+Example:
+
+```
+Fetch remote before agent authorship guard
+
+Why:
+
+The push wrapper pushes to a URL, so origin/<branch> is never
+refreshed and the guard could refuse a valid push.
+
+This commit:
+
+- Fetch the remote branch before the guard runs.
+- Accept a list of agent emails.
+```
+
+The wrapper refuses a message that breaks the format and prints the reason. Fix the message and run it again.
+
+## Pull request body
+
+- Summary: what changed and why, in two or three sentences.
+- Checks run and their result. Say which checks you could not run.
+- Anything the reviewer must decide.
+
+## After a denial
+
+- A denied `git` or `gh` command means you used the wrong path. Use the script. Do not ask for approval.
+- `Refusing: ... not an agent/* branch`: switch to an `agent/<name>` branch.
+- `Refusing: commits not authored as an agent email`: recommit through `agent-git.sh commit`.
+- `Missing ... github.env` or `must have mode 600`: stop and report on the issue. Do not read or create the file.
+
+## Reference
+
+Full rules: `docs/agents/harness.md`. Spec: `openspec/specs/agent-harness/spec.md`.
