@@ -8,6 +8,18 @@ Personal portfolio site for John Schoeman. Leptos (Rust/WASM) client-side app st
 
 ### Agent harness
 
+**Harness**:
+The tooling and rules this repo maintains so Multica agents can do work safely and efficiently without a human at the prompt. It stands in for the approval a person gives in an interactive session. Claude Code, the Multica daemon and GitHub are configured by it, not part of it.
+_Avoid_: infrastructure, scaffolding, environment
+
+**Workflow**:
+The path of one change from a Multica ticket to a merged pull request: ticket, agent run, branch, commit, push, pull request, review, merge.
+_Avoid_: pipeline
+
+**Guardrail**:
+A harness rule or tool that limits what an agent can do, such as the hook, the sandbox, the deny rules and the ruleset on `main`.
+_Avoid_: boundary
+
 **Protected secret**:
 A credential location or variable that agents must never read or print.
 _Avoid_: sensitive file, credential file
