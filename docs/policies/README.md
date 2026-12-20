@@ -4,21 +4,23 @@ A policy must be followed. A change that violates a policy must not be merged. T
 
 Each policy has one source. This index lists them and shows what enforces each one. Standards are not policies. See `docs/standards/README.md`.
 
+Policy documents: [security.md](security.md).
+
 ## Content
 
 | Policy | Source | Enforced by |
 | --- | --- | --- |
 | Publish counts and percentages only. No dollar figures, customer or colleague names, internal repo names or non-public information. | `CLAUDE.md`, Purpose | Review |
 | Keep private job-search material out of this repo. | `CLAUDE.md`, Purpose | Review |
-| Render blog Markdown without executing raw HTML or script. | `.claude/rules/security.md` | Review |
+| Render blog Markdown without executing raw HTML or script. | `docs/policies/security.md` | Review |
 
 ## Secrets and deploy
 
 | Policy | Source | Enforced by |
 | --- | --- | --- |
-| Never commit or hardcode secrets, API keys or deploy tokens. | `.claude/rules/security.md` | Review |
+| Never commit or hardcode secrets, API keys or deploy tokens. | `docs/policies/security.md` | Review |
 | Agents never read protected secrets. | `openspec/specs/agent-secrets/spec.md` | Deny rules, sandbox |
-| Confirm with the owner before changing `netlify.toml` or `netlify.sh`. | `.claude/rules/security.md` | Review |
+| Confirm with the owner before changing `netlify.toml` or `netlify.sh`. | `docs/policies/security.md` | Review |
 
 ## Git and pull requests
 

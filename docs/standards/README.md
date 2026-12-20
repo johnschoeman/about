@@ -8,6 +8,7 @@ Coding and writing standards for this repo. Agents and people read the same file
 - [bash-shell-coding-standard.md](bash-shell-coding-standard.md) — shell scripts in `scripts/` and `agent-harness/`
 - [github-actions-standard.md](github-actions-standard.md) — workflows in `.github/workflows/`
 - [rust-leptos-standard.md](rust-leptos-standard.md) — site code in `src/`
+- [testing-standard.md](testing-standard.md) — verifying a change
 - [markdown-standard.md](markdown-standard.md) — filenames, formatting, docs voice
 - [openspec-spec-standard.md](openspec-spec-standard.md) — specs in `openspec/specs/`
 

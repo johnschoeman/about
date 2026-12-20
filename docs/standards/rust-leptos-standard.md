@@ -4,15 +4,7 @@ Conventions for the site code in `src/`. Leptos 0.8, client-side rendered, Rust 
 
 ## Tooling
 
-Run these before calling a change done:
-
-```bash
-devenv shell -- cargo fmt
-devenv shell -- cargo clippy --target wasm32-unknown-unknown
-devenv shell -- cargo check --target wasm32-unknown-unknown
-devenv shell -- trunk build
-```
-
+- Verify with the commands in `testing-standard.md`.
 - Leave no clippy warning you introduced.
 - Do not downgrade the toolchain. `rust-toolchain.toml` pins nightly.
 
@@ -64,9 +56,3 @@ devenv shell -- trunk build
 - Use one `h1` per page and do not skip heading levels.
 - Keep tap targets usable at 375 px width.
 - Hold the Lighthouse targets in `openspec/specs/site-quality/spec.md`.
-
-## Verification
-
-- Run `trunk serve` and check the change in a browser.
-- Check 375, 768 and 1280 px widths.
-- Run `devenv shell -- lighthouse` before calling a UI change done.

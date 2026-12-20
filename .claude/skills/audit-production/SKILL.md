@@ -86,5 +86,5 @@ Never change issue status or assignee unless asked.
 ## Notes
 
 - The script uses the public npm registry. The user `.npmrc` points at JFrog with expired credentials.
-- Netlify config changes (`netlify.toml`, `netlify.sh`) need user confirmation. See `.claude/rules/security.md`.
+- Netlify config changes (`netlify.toml`, `netlify.sh`) need user confirmation. See `docs/policies/security.md`.
 - Local release-build audit: `devenv shell -- lighthouse` with no argument.
