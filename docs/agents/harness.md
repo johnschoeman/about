@@ -32,7 +32,7 @@ The `agent-git` skill (`.claude/skills/agent-git/SKILL.md`) holds the steps, the
 1. Edit the file.
 2. `bash scripts/sync-protected-secrets.sh` writes the deny rules into `.claude/settings.json`.
 3. `bash scripts/install-agent-harness.sh` writes the sandbox block into the installed settings.
-4. `bash scripts/harness-check.sh` fails when either is stale.
+4. `bash scripts/harness-check.sh` fails when the deny rules are stale. Add `--machine` to check the installed copy.
 
 ## Daemon runs
 
@@ -43,7 +43,7 @@ Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above 
 
 - Files live in `~/.config/agent-harness/`: `block-dangerous-git.sh` and `mika-settings.json`.
 - The settings file holds the repo's deny rules and registers the hook by absolute path.
-- `bash scripts/harness-check.sh` fails when the installed copy differs from the repo.
+- `bash scripts/harness-check.sh --machine` fails when the installed copy differs from the repo.
 - Hooks and deny rules in the file merge with any other settings the run loads.
 
 ### Sandbox
@@ -71,7 +71,16 @@ The settings file also enables the Claude Code sandbox (`scripts/agent-sandbox.j
 
 ## Verify
 
-Run `bash scripts/harness-check.sh` after changing any script, hook, deny rule or the ruleset file. The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
+Run `bash scripts/harness-check.sh` after changing any script, hook, deny rule or the ruleset file. CI runs it on every PR.
+
+- Default: every module, hermetic checks only. Passes on a fresh checkout.
+- `--machine`: also checks this machine (installed harness copy, credential file modes).
+- `--live`: also compares the ruleset on `main` through the GitHub API. Override the repository with `HARNESS_REPO=owner/name`.
+- Name modules to run a few: `bash scripts/harness-check.sh hook installer`.
+
+Modules live in `scripts/checks/`: `hook`, `wrapper`, `secrets`, `installer`, `format`, `ruleset`. Shared helpers: `scripts/checks/lib.sh`.
+
+The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
 
 ## Limits
 
