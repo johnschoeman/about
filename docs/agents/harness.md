@@ -25,6 +25,15 @@ The `agent-git` skill (`.claude/skills/agent-git/SKILL.md`) holds the steps, the
 - The GitHub token is a fine-grained PAT for this repo (Contents and Pull requests write), 30-day expiry.
 - The Netlify token has full account access. Use only `scripts/netlify-readonly.sh`.
 
+### Protected secrets
+
+`scripts/protected-secrets.json` lists the protected directories and variables. It is the only list.
+
+1. Edit the file.
+2. `bash scripts/sync-protected-secrets.sh` writes the deny rules into `.claude/settings.json`.
+3. `bash scripts/install-agent-harness.sh` writes the sandbox block into the installed settings.
+4. `bash scripts/harness-check.sh` fails when either is stale.
+
 ## Daemon runs
 
 Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above the checkout. They do not load `.claude/settings.json`. The harness reaches them through a settings file passed to the agent.
@@ -42,7 +51,7 @@ Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above 
 The settings file also enables the Claude Code sandbox (`scripts/agent-sandbox.json`). Needs Claude Code 2.1.341 or later, `bwrap` and `socat`.
 
 - Bash commands may write only the run directory and this workspace's shared git store (`~/multica_workspaces/.repos/<workspace-id>`).
-- Bash commands cannot read `~/.config/agent-secrets`, `~/.config/netlify` or `~/.config/gh`. Token environment variables are hidden.
+- Bash commands cannot read a protected directory, and protected variables are hidden (see "Protected secrets").
 - The run refuses to start when the sandbox is unavailable (`failIfUnavailable`). Unsandboxed retries are off.
 - `multica *`, `bash scripts/agent-git.sh *` and `bash scripts/netlify-readonly.sh *` run outside the sandbox. The wrappers read tokens. `multica` reaches the local daemon and the Multica server. Keep these patterns narrow.
 - Network is limited to the hosts in `allowedDomains` (`strictAllowlist`: other hosts are refused, not prompted). Add a host when a run needs one.

@@ -6,6 +6,16 @@ Personal portfolio site for John Schoeman. Leptos (Rust/WASM) client-side app st
 
 <!-- Add terms with /domain-update. Format: .claude/skills/domain-update/GLOSSARY-FORMAT.md -->
 
+### Agent harness
+
+**Protected secret**:
+A credential location or variable that agents must never read or print.
+_Avoid_: sensitive file, credential file
+
+**Sanctioned reader**:
+A wrapper script allowed to use a protected secret on an agent's behalf.
+_Avoid_: trusted command, allowed script
+
 ## Decisions
 
 ### Local dev environment: devenv
