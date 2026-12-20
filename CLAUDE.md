@@ -191,6 +191,10 @@ Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
 
 Push, PR, credential and `main` rules for agents: `agent-harness/README.md`. Verify with `bash agent-harness/test.sh` and `bash agent-harness/check.sh`.
 
+### Standards
+
+Read the matching standard in `docs/standards/` before writing code, shell scripts, docs or specs. Index: `docs/standards/README.md`.
+
 ### Domain docs
 
 Single-context. Glossary is at `docs/GLOSSARY.md`. See `docs/agents/domain.md`.
