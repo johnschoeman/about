@@ -72,7 +72,7 @@ public/             # Static assets (favicon)
 ## Architecture
 
 - **Framework:** Leptos 0.8 with client-side rendering (`csr` feature). Components use `#[component]` macro and `view!` macro for RSX.
-- **Routing:** `leptos_router` with `<Router>`, `<Routes>`, `<Route path=path!("/...")>` pattern. Routes: `/`, `/about`, `/doodles`, `/doodles/increment`, `/work_history`.
+- **Routing:** `leptos_router` with `<Router>`, `<Routes>`, `<Route path=path!("/...")>` pattern. Routes: `/`, `/about`, `/blog`, `/blog/:slug`, `/doodles`, `/doodles/increment`, `/work_history`, `/resume`.
 - **Randomness:** Uses `rand` + `getrandom` with `wasm_js` feature for browser-compatible RNG (configured via `.cargo/config.toml` rustflag).
 - **Build:** Trunk compiles Rust to WASM, processes `data-trunk` link elements in `index.html` for assets and Tailwind CSS.
 - **Styling:** Tailwind CSS v4 via Trunk's built-in `tailwind-css` integration. All styling is utility classes in `view!` templates.
