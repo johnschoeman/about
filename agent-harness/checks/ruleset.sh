@@ -19,25 +19,25 @@ if ! live_checks; then
 fi
 
 repo="${HARNESS_REPO:-$(git -C "$root" remote get-url origin 2> /dev/null | sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##')}"
-if [ -z "$repo" ]; then
+if [[ -z "$repo" ]]; then
   fail "live ruleset: no repository (set HARNESS_REPO)"
   finish
   exit
 fi
 
 live=$(curl -fsS --max-time 10 "https://api.github.com/repos/$repo/rulesets" 2> /dev/null) || live=""
-if [ -z "$live" ]; then
+if [[ -z "$live" ]]; then
   skip "live ruleset (offline or rate limited)"
 else
   id=$(echo "$live" | jq -r '[.[] | select(.name == "Protect main")][0].id // empty')
-  if [ -z "$id" ]; then fail "live ruleset 'Protect main' exists"
+  if [[ -z "$id" ]]; then fail "live ruleset 'Protect main' exists"
   else
     detail=$(curl -fsS --max-time 10 "https://api.github.com/repos/$repo/rulesets/$id" 2> /dev/null) || detail=""
-    if [ -z "$detail" ]; then skip "live ruleset detail"
+    if [[ -z "$detail" ]]; then skip "live ruleset detail"
     else
       want=$(jq -S '{enforcement, bypass_actors: (.bypass_actors // []), rules: [.rules[] | .type] | sort}' "$rs")
       have=$(echo "$detail" | jq -S '{enforcement, bypass_actors: (.bypass_actors // []), rules: [.rules[] | .type] | sort}')
-      if [ "$want" = "$have" ]; then pass "live ruleset matches file"; else fail "live ruleset matches file"; fi
+      if [[ "$want" = "$have" ]]; then pass "live ruleset matches file"; else fail "live ruleset matches file"; fi
     fi
   fi
 fi

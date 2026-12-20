@@ -3,6 +3,7 @@
 # Usage: agent-harness/agent-git.sh commit [git commit args]
 #        agent-harness/agent-git.sh push
 #        agent-harness/agent-git.sh pr --title <title> --body-file <file>
+# Requires: git, gh; GITHUB_TOKEN in the file named by GITHUB_ENV_FILE (default ~/.config/agent-secrets/github.env, mode 600); optional AGENT_GIT_NAME, AGENT_GIT_EMAILS
 #
 # Loads GITHUB_TOKEN from a file outside the repo. Pushes only `agent/*` branches,
 # never forces, and never touches main. This is a guardrail, not a boundary:
@@ -36,7 +37,7 @@ guard() {
   # shellcheck disable=SC2086
   bad=$(git log --format='%h %ae' ${range:-HEAD} | awk -v list="$agent_emails" \
     'BEGIN { n = split(list, a, " "); for (i = 1; i <= n; i++) ok[a[i]] = 1 } !($2 in ok)')
-  if [ -n "$bad" ]; then
+  if [[ -n "$bad" ]]; then
     echo "Refusing: commits not authored as an agent email ($agent_emails). Commit with 'agent-harness/agent-git.sh commit'." >&2
     echo "$bad" >&2
     exit 2
@@ -47,7 +48,7 @@ guard() {
 # or -F/--file, as git does. The rule lives in agent-harness/commit-format.sh.
 validate_message() {
   local msg="" file="" have=0 skip=0 a cluster ch
-  while [ $# -gt 0 ]; do
+  while [[ $# -gt 0 ]]; do
     a=$1; shift
     case "$a" in
       -m | --message) msg+="${msg:+$'\n\n'}${1:-}"; have=1; shift || true ;;
@@ -58,27 +59,27 @@ validate_message() {
       -[!-]*)
         # Short option cluster as git accepts it: -am "text", -qm "text", -m"text", -F<file>.
         cluster=${a#-}
-        while [ -n "$cluster" ]; do
+        while [[ -n "$cluster" ]]; do
           ch=${cluster:0:1}; cluster=${cluster:1}
           case "$ch" in
             m)
-              if [ -n "$cluster" ]; then msg+="${msg:+$'\n\n'}$cluster"; else msg+="${msg:+$'\n\n'}${1:-}"; shift || true; fi
+              if [[ -n "$cluster" ]]; then msg+="${msg:+$'\n\n'}$cluster"; else msg+="${msg:+$'\n\n'}${1:-}"; shift || true; fi
               have=1; cluster="" ;;
             F)
-              if [ -n "$cluster" ]; then file=$cluster; else file=${1:-}; shift || true; fi
+              if [[ -n "$cluster" ]]; then file=$cluster; else file=${1:-}; shift || true; fi
               have=1; cluster="" ;;
             C | c) skip=1; cluster="" ;;
           esac
         done ;;
     esac
   done
-  [ "$skip" = 1 ] && return 0
-  if [ "$have" = 0 ]; then
+  [[ "$skip" = 1 ]] && return 0
+  if [[ "$have" = 0 ]]; then
     echo "Refusing: pass the message with -m or -F." >&2
     return 1
   fi
-  if [ -n "$file" ]; then
-    [ "$file" != - ] && [ -f "$file" ] || { echo "Refusing: message file '$file' not found (stdin is not supported)." >&2; return 1; }
+  if [[ -n "$file" ]]; then
+    [[ "$file" != - ]] && [[ -f "$file" ]] || { echo "Refusing: message file '$file' not found (stdin is not supported)." >&2; return 1; }
     msg=$(cat "$file")
   fi
   local tmpmsg rc=0
@@ -90,11 +91,11 @@ validate_message() {
 }
 
 # Commit as the agent. Keep the checkout's identity when it is already an accepted agent email.
-if [ "$op" = commit ]; then
+if [[ "$op" = commit ]]; then
   validate_message "$@" || exit 2
   cur_email=$(git config user.email || true)
   case " $agent_emails " in
-    *" $cur_email "*) [ -n "$cur_email" ] && exec git commit "$@" ;;
+    *" $cur_email "*) [[ -n "$cur_email" ]] && exec git commit "$@" ;;
   esac
   GIT_AUTHOR_NAME="$agent_name" GIT_AUTHOR_EMAIL="$fallback_email" \
   GIT_COMMITTER_NAME="$agent_name" GIT_COMMITTER_EMAIL="$fallback_email" \
@@ -102,15 +103,15 @@ if [ "$op" = commit ]; then
 fi
 
 # Local guard only: no credentials, no network.
-if [ "$op" = check ]; then guard; exit 0; fi
+if [[ "$op" = check ]]; then guard; exit 0; fi
 
 slug=$(git remote get-url origin | sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##')
 
-if [ ! -f "$env_file" ]; then
+if [[ ! -f "$env_file" ]]; then
   echo "Missing $env_file. See CLAUDE.md, Pull requests." >&2
   exit 1
 fi
-if [ "$(stat -c %a "$env_file")" != "600" ]; then
+if [[ "$(stat -c %a "$env_file")" != "600" ]]; then
   echo "$env_file must have mode 600." >&2
   exit 1
 fi
@@ -138,14 +139,14 @@ case "$op" in
     ;;
   pr)
     title="" body_file=""
-    while [ $# -gt 0 ]; do
+    while [[ $# -gt 0 ]]; do
       case "$1" in
         --title) title="${2:?--title needs a value}"; shift 2 ;;
         --body-file) body_file="${2:?--body-file needs a value}"; shift 2 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
       esac
     done
-    [ -n "$title" ] && [ -f "$body_file" ] || { echo "pr needs --title and an existing --body-file." >&2; exit 2; }
+    [[ -n "$title" ]] && [[ -f "$body_file" ]] || { echo "pr needs --title and an existing --body-file." >&2; exit 2; }
     GH_TOKEN="$GITHUB_TOKEN" gh pr create --repo "$slug" --base main --head "$branch" \
       --title "$title" --body-file "$body_file"
     ;;

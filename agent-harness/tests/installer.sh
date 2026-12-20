@@ -15,7 +15,7 @@ while read -r d; do
   then pass "installed settings deny Read $d"; else fail "installed settings deny Read $d"; fi
 done < <(jq -r '.directories[]' "$secrets")
 printf '%s' '{"tool_input":{"command":"git push origin main"}}' | bash "$tmp/harness/block-dangerous-git.sh" > /dev/null 2>&1; rc=$?
-[ "$rc" = 2 ] && pass "installed hook blocks a push of main" || fail "installed hook blocks a push of main"
+[[ "$rc" = 2 ]] && pass "installed hook blocks a push of main" || fail "installed hook blocks a push of main"
 if jq -e '.sandbox.enabled == true and .sandbox.failIfUnavailable == true and .sandbox.allowUnsandboxedCommands == false' "$hs" > /dev/null 2>&1
 then pass "installed settings enable the sandbox and fail closed"; else fail "installed settings enable the sandbox and fail closed"; fi
 while read -r d; do

@@ -15,11 +15,11 @@ trap 'rm -rf "$tmp"' EXIT
 pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; fails=$((fails + 1)); }
 skip() { echo "SKIP  $1"; }
-finish() { [ "$fails" -eq 0 ]; }
+finish() { [[ "$fails" -eq 0 ]]; }
 
 # machine_checks / live_checks: true when the runner enabled that tier.
-machine_checks() { [ "${HARNESS_MACHINE:-0}" = 1 ]; }
-live_checks() { [ "${HARNESS_LIVE:-0}" = 1 ]; }
+machine_checks() { [[ "${HARNESS_MACHINE:-0}" = 1 ]]; }
+live_checks() { [[ "${HARNESS_LIVE:-0}" = 1 ]]; }
 
 # expect <name> <expected exit> <expected output substring> -- <command...>
 expect() {
@@ -27,7 +27,7 @@ expect() {
   shift 4
   local out code
   out=$("$@" 2>&1) && code=0 || code=$?
-  if [ "$code" = "$want" ] && [[ "$out" == *"$needle"* ]]; then pass "$name"; else fail "$name (exit $code)"; fi
+  if [[ "$code" = "$want" ]] && [[ "$out" == *"$needle"* ]]; then pass "$name"; else fail "$name (exit $code)"; fi
 }
 
 # A commit message in the repo format.
@@ -35,9 +35,10 @@ good=$'Add a thing\n\nWhy:\n\nIt is needed.\n\nThis commit:\n\n- Adds the thing.
 
 # Sandbox repo with an origin and a given branch.
 mkrepo() { # <dir> <branch>
-  git init -q -b "$2" "$1"
-  git -C "$1" remote add origin https://github.com/example/example.git
-  git -C "$1" -c user.name=t -c user.email=t@t commit -q --allow-empty -m init
+  local dir=$1 branch=$2
+  git init -q -b "$branch" "$dir"
+  git -C "$dir" remote add origin https://github.com/example/example.git
+  git -C "$dir" -c user.name=t -c user.email=t@t commit -q --allow-empty -m init
 }
 
 # run_modules <directory> <module...>: run each module, print its heading, collect failures.
@@ -50,7 +51,7 @@ run_modules() {
     bash "$dir/$m.sh" || failed+=("$m")
   done
   echo
-  if [ ${#failed[@]} -eq 0 ]; then
+  if [[ ${#failed[@]} -eq 0 ]]; then
     echo "All $(basename "$dir") passed."
   else
     echo "Failed modules: ${failed[*]}"
@@ -65,10 +66,10 @@ parse_modules() {
   modules=()
   local a
   for a in "$@"; do
-    [ -f "$dir/$a.sh" ] || { echo "Unknown module: $a" >&2; return 2; }
+    [[ -f "$dir/$a.sh" ]] || { echo "Unknown module: $a" >&2; return 2; }
     modules+=("$a")
   done
-  if [ ${#modules[@]} -eq 0 ]; then
+  if [[ ${#modules[@]} -eq 0 ]]; then
     local f
     for f in "$dir"/*.sh; do modules+=("$(basename "$f" .sh)"); done
   fi

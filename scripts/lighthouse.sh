@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Lighthouse (mobile and desktop) on every route.
+# Usage: scripts/lighthouse.sh [base-url]
+# Requires: npx, python3, Chrome (CHROME_PATH); the release build needs trunk
+#
 # No argument: release build, served locally. Reports in .local/lighthouse/.
 # With a base URL: audit that site, no build. Reports in .local/lighthouse-live/.
 set -euo pipefail
 
 routes="/ /blog /blog/hello-world /doodles /doodles/increment /work_history /resume"
 
-if [ $# -ge 1 ]; then
+if [[ $# -ge 1 ]]; then
   base="${1%/}"
   out=.local/lighthouse-live
   mkdir -p "$out"
@@ -30,7 +33,7 @@ for route in $routes; do
   name=$(echo "$route" | tr / _)
   for form in mobile desktop; do
     preset=""
-    [ "$form" = desktop ] && preset="--preset=desktop"
+    [[ "$form" = desktop ]] && preset="--preset=desktop"
     npx --yes lighthouse@13.7.0 "$base$route" $preset \
       --only-categories=performance,accessibility,best-practices,seo \
       --chrome-flags="--headless=new" --quiet \

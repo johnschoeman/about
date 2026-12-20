@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Checks for the agent harness (openspec/specs/agent-harness).
 # Usage: agent-harness/check.sh [--machine] [--live] [module...]
+# Requires: jq, git
+# Notes: No `-e`: a failing module must not stop the remaining modules.
 #
-# Modules (agent-harness/checks/<module>.sh): format, installer, ruleset, secrets.
+# Modules (agent-harness/checks/<module>.sh): format, installer, layout, ruleset, secrets.
 # A check asserts that existing state agrees with what it must agree with: generated files
 # against their source, documented examples against the rules, the installed harness against
 # the repo, the ruleset file against GitHub. A failing check means something drifted.

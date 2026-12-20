@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Read-only Netlify API wrapper for agents.
 # Usage: agent-harness/netlify-readonly.sh <operation> [deploy_id]
+# Requires: npx (netlify CLI); NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID in the file named by NETLIFY_ENV_FILE (mode 600)
 #
 # Loads NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID from a file outside the repo.
 # Only the operations below are allowed. This is a guardrail, not a boundary:
@@ -20,11 +21,11 @@ case "$op" in
     ;;
 esac
 
-if [ ! -f "$env_file" ]; then
+if [[ ! -f "$env_file" ]]; then
   echo "Missing $env_file. See CLAUDE.md, Netlify." >&2
   exit 1
 fi
-if [ "$(stat -c %a "$env_file")" != "600" ]; then
+if [[ "$(stat -c %a "$env_file")" != "600" ]]; then
   echo "$env_file must have mode 600." >&2
   exit 1
 fi
@@ -39,7 +40,7 @@ set +a
 
 case "$data" in
   *%DEPLOY%*)
-    [ -n "$deploy_id" ] || { echo "$op needs a deploy_id." >&2; exit 2; }
+    [[ -n "$deploy_id" ]] || { echo "$op needs a deploy_id." >&2; exit 2; }
     case "$deploy_id" in *[!A-Za-z0-9]*) echo "Invalid deploy_id." >&2; exit 2 ;; esac
     data="${data/\%DEPLOY\%/$deploy_id}"
     ;;

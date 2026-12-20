@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Tests for the agent harness (openspec/specs/agent-harness).
 # Usage: agent-harness/test.sh [module...]
+# Requires: jq, git
+# Notes: No `-e`: a failing module must not stop the remaining modules.
 #
 # Modules (agent-harness/tests/<module>.sh): format, hook, installer, secrets, wrapper.
 # A test runs a module with controlled input and asserts on its behavior. Tests are always
