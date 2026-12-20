@@ -60,7 +60,6 @@ src/
         detailed_experience.rs
 index.html          # Trunk entry HTML (data-trunk directives)
 input.css           # Tailwind entry point (@import "tailwindcss")
-postcss.config.js   # PostCSS config (uses @tailwindcss/postcss)
 netlify.toml        # Netlify build config
 netlify.sh          # Netlify build script (installs trunk + tailwindcss, runs trunk build)
 rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
@@ -85,7 +84,6 @@ public/             # Static assets (favicon)
 | `rust-toolchain.toml` | Nightly channel, rust-analyzer + rustfmt, wasm32 target |
 | `.cargo/config.toml` | `getrandom_backend="wasm_js"` rustflag for WASM RNG |
 | `index.html` | Trunk directives: rust build, favicon copy, tailwind-css processing |
-| `postcss.config.js` | `@tailwindcss/postcss` plugin |
 
 ## Git Workflow
 
