@@ -29,7 +29,7 @@ mkrepo "$tmp/id-repo" agent/id
   bash "$root/agent-harness/agent-git.sh" check)
 (cd "$tmp/id-repo" && git -c user.name=Owner -c user.email=owner@example.com commit -q --allow-empty -m x \
   && bash "$root/agent-harness/agent-git.sh" commit -q --allow-empty -m "$good" \
-  && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]) \
+  && [[ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]]) \
   && pass "commit op authors as agent" || fail "commit op authors as agent"
 
 bot="283917807+multica-ai[bot]@users.noreply.github.com"
@@ -43,7 +43,7 @@ mkrepo "$tmp/bot-repo" agent/bot
 (cd "$tmp/bot-repo" && AGENT_GIT_EMAILS="$bot owner@example.com" bash "$root/agent-harness/agent-git.sh" check > /dev/null 2>&1) \
   && pass "guard emails overridable by env" || fail "guard emails overridable by env"
 (cd "$tmp/bot-repo" && git config user.name Mika && git config user.email "$bot" && bash "$root/agent-harness/agent-git.sh" commit -q --allow-empty -m "$good" \
-  && [ "$(git log -1 --format=%ae)" = "$bot" ]) \
+  && [[ "$(git log -1 --format=%ae)" = "$bot" ]]) \
   && pass "commit op keeps bot identity" || fail "commit op keeps bot identity"
 # An older foreign commit already on the remote branch does not block a new agent commit.
 mkrepo "$tmp/old-repo" agent/old
@@ -65,11 +65,11 @@ if msgc "-m$good" > /dev/null 2>&1; then pass "agent commit accepts an attached 
 if msgc "-F$tmp/msg.txt" > /dev/null 2>&1; then pass "agent commit accepts an attached -F<file>"; else fail "agent commit accepts an attached -F<file>"; fi
 for form in -am -qm; do
   out=$(msgc "$form" "chore: x" 2>&1) && code=0 || code=$?
-  if [ "$code" = 2 ] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message given with $form"; else fail "agent commit refuses a bad message given with $form (exit $code)"; fi
+  if [[ "$code" = 2 ]] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message given with $form"; else fail "agent commit refuses a bad message given with $form (exit $code)"; fi
 done
 out=$(msgc -m "chore: x" 2>&1) && code=0 || code=$?
-if [ "$code" = 2 ] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message with the script's reason"; else fail "agent commit refuses a bad message (exit $code)"; fi
+if [[ "$code" = 2 ]] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message with the script's reason"; else fail "agent commit refuses a bad message (exit $code)"; fi
 out=$(msgc 2>&1) && code=0 || code=$?
-if [ "$code" = 2 ] && [[ "$out" == *"-m or -F"* ]]; then pass "agent commit refuses when no message is given"; else fail "agent commit refuses when no message is given (exit $code)"; fi
+if [[ "$code" = 2 ]] && [[ "$out" == *"-m or -F"* ]]; then pass "agent commit refuses when no message is given"; else fail "agent commit refuses when no message is given (exit $code)"; fi
 
 finish

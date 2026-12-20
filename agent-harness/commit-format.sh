@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check a commit message against the repo format.
 # Usage: agent-harness/commit-format.sh <message-file | ->
+# Requires: awk
 #
 # Exit 0 when the message conforms. Exit 1 and print each broken rule to stderr when not.
 # Format: title of 50 characters or fewer, no type prefix, blank second line, a "Why:" section
@@ -10,11 +11,11 @@
 set -euo pipefail
 
 file="${1:-}"
-if [ -z "$file" ]; then
+if [[ -z "$file" ]]; then
   echo "Usage: commit-format.sh <message-file | ->" >&2
   exit 2
 fi
-if [ "$file" != - ] && [ ! -f "$file" ]; then
+if [[ "$file" != - ]] && [[ ! -f "$file" ]]; then
   echo "Message file '$file' not found." >&2
   exit 2
 fi

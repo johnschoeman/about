@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Show CI and deploy-preview status for a pull request.
 # Usage: scripts/pr-checks.sh [pr-number | branch]   (default: current branch)
+# Requires: curl, git, python3
 #
 # Uses the unauthenticated GitHub API. Works for public repos, 60 requests/hour.
 # To authenticate later (T-14), change api() only.
@@ -12,7 +13,8 @@ owner="${slug%%/*}"
 fmt="$(dirname "$0")/pr_checks.py"
 
 api() {
-  curl -fsS "https://api.github.com/repos/$slug/$1"
+  local path=$1
+  curl -fsS "https://api.github.com/repos/$slug/$path"
 }
 
 if [[ "$target" =~ ^[0-9]+$ ]]; then
@@ -21,7 +23,7 @@ else
   pr=$(api "pulls?state=open&head=$owner:$target" | python3 "$fmt" first-pr)
 fi
 
-if [ -z "$pr" ]; then
+if [[ -z "$pr" ]]; then
   echo "No open pull request for '$target'." >&2
   exit 1
 fi

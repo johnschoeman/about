@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Install the agent harness for Multica daemon runs.
 # Usage: agent-harness/install.sh [--print-args | --print-settings]
+# Requires: git, jq; optional AGENT_HARNESS_DIR
 #
 # Copies the git hook to ~/.config/agent-harness/ and writes mika-settings.json there:
 # the repo's deny rules, the hook registered by absolute path, the sandbox block from

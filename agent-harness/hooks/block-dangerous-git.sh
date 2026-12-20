@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook: blocks dangerous git commands before execution.
+# Requires: jq; reads TOOL_INPUT when stdin is empty
+# Notes: No `-e`: the script branches on exit codes and must always reach `block`.
 # Runs on every Bash tool call. Reads the tool call JSON on stdin
 # (.tool_input.command), or $TOOL_INPUT (.command) when stdin is empty.
 #
@@ -14,16 +16,17 @@
 set -uo pipefail
 
 input=""
-[ -t 0 ] || input=$(cat)
-if [ -n "$input" ]; then
+[[ -t 0 ]] || input=$(cat)
+if [[ -n "$input" ]]; then
   COMMAND=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 else
   COMMAND=$(printf '%s' "${TOOL_INPUT:-}" | jq -r '.command // empty')
 fi
-[ -z "$COMMAND" ] && exit 0
+[[ -z "$COMMAND" ]] && exit 0
 
 block() {
-  echo "BLOCKED: $1" >&2
+  local reason=$1
+  echo "BLOCKED: $reason" >&2
   exit 2
 }
 
@@ -48,7 +51,8 @@ AGENT_REF='^agent/[A-Za-z0-9._/-]+$'
 
 # Arguments after the git subcommand, with git's own -C/-c options skipped.
 args_after() { # <segment> <subcommand>
-  echo "$1" | sed -E "s/^.*git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*$2[[:space:]]*//"
+  local segment=$1 subcommand=$2
+  echo "$segment" | sed -E "s/^.*git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*$subcommand[[:space:]]*//"
 }
 
 check_push() {
@@ -61,7 +65,7 @@ check_push() {
       --delete | -d) delete=1 ;;
       -*) ;;
       *)
-        if [ "$first" = 1 ]; then first=0; continue; fi
+        if [[ "$first" = 1 ]]; then first=0; continue; fi
         case "$tok" in +*) block "force refspecs (+ref) are not allowed." ;; esac
         [[ "$tok" == :* ]] && delete=1
         dest="${tok##*:}"
@@ -70,7 +74,7 @@ check_push() {
         ;;
     esac
   done
-  [ "$refs" -gt 0 ] || block "name the branch to push, and it must be agent/*. Example: git push origin agent/<name>."
+  [[ "$refs" -gt 0 ]] || block "name the branch to push, and it must be agent/*. Example: git push origin agent/<name>."
 }
 
 check_branch() {
@@ -83,8 +87,8 @@ check_branch() {
       *) refs+=("$tok") ;;
     esac
   done
-  [ "$destructive" = 1 ] || return 0
-  [ "${#refs[@]}" -gt 0 ] || block "name the branch to delete, and it must be agent/*."
+  [[ "$destructive" = 1 ]] || return 0
+  [[ "${#refs[@]}" -gt 0 ]] || block "name the branch to delete, and it must be agent/*."
   for tok in "${refs[@]}"; do
     [[ "$tok" =~ $AGENT_REF ]] || block "only agent/* branches can be deleted or force-moved. Got '$tok'."
   done

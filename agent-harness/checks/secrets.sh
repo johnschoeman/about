@@ -16,8 +16,8 @@ done < <(jq -r '.directories[]' "$secrets")
 if machine_checks; then
   for f in github.env netlify.env; do
     p="$HOME/.config/agent-secrets/$f"
-    if [ ! -f "$p" ]; then skip "$f mode (file absent)"
-    elif [ "$(stat -c %a "$p")" = 600 ]; then pass "$f mode 600"; else fail "$f mode 600"; fi
+    if [[ ! -f "$p" ]]; then skip "$f mode (file absent)"
+    elif [[ "$(stat -c %a "$p")" = 600 ]]; then pass "$f mode 600"; else fail "$f mode 600"; fi
   done
 else
   skip "credential file modes (run with --machine)"

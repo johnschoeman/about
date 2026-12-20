@@ -4,9 +4,9 @@
 
 # hook <name> <expected exit> <command>: feed the hook the JSON Claude Code sends on stdin.
 hook() {
-  local code
-  jq -n --arg c "$3" '{tool_input: {command: $c}}' | bash "$root/agent-harness/hooks/block-dangerous-git.sh" > /dev/null 2>&1 && code=0 || code=$?
-  if [ "$code" = "$2" ]; then pass "hook: $1"; else fail "hook: $1 (exit $code)"; fi
+  local name=$1 want=$2 command=$3 code
+  jq -n --arg c "$command" '{tool_input: {command: $c}}' | bash "$root/agent-harness/hooks/block-dangerous-git.sh" > /dev/null 2>&1 && code=0 || code=$?
+  if [[ "$code" = "$want" ]]; then pass "hook: $name"; else fail "hook: $name (exit $code)"; fi
 }
 hook "allows push of an agent branch" 0 "git push -u origin agent/x"
 hook "allows push with refspec to agent branch" 0 "git push origin HEAD:agent/x"
