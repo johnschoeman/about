@@ -148,6 +148,10 @@ The system SHALL refuse an agent commit whose message does not follow the repo f
 - **WHEN** an agent runs the sanctioned commit command without a message option
 - **THEN** the command refuses and asks for `-m` or `-F`
 
+#### Scenario: Combined short options
+- **WHEN** an agent runs the sanctioned commit command with the message in a combined short option such as `-am`, `-qm`, `-m<message>` or `-F<file>`
+- **THEN** the message is checked the same way as with `-m` or `-F`, and a conforming message is committed
+
 ### Requirement: Harness applies to daemon runs
 The system SHALL apply the git hook and the secret deny rules to agent runs started by the Multica daemon, whatever directory the run starts in.
 
