@@ -6,6 +6,16 @@ Personal portfolio site for John Schoeman. Leptos (Rust/WASM) client-side app st
 
 <!-- Add terms with /domain-update. Format: .claude/skills/domain-update/GLOSSARY-FORMAT.md -->
 
+### Standards and policies
+
+**Standard**:
+The typical way to do a kind of work, written down so a decision costs less thought. Follow it by default. Deviate when following it is not practical. A deviation does not block a change.
+_Avoid_: rule, convention
+
+**Policy**:
+A requirement that must be followed. A change that violates a policy must not be merged.
+_Avoid_: rule, standard
+
 ### Agent harness
 
 **Harness**:

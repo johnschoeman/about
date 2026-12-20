@@ -95,7 +95,7 @@ docs/               # Agent and contributor docs
 
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
-**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash agent-harness/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. This overrides "commit only when told" for agent runs.
+**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash agent-harness/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. This overrides "commit only when told" for agent runs. Before writing code, shell scripts, docs, specs or workflows, read the matching standard in `docs/standards/`. Follow it unless that is not practical. Say so in the PR when you deviate.
 
 **After significant work:**
 1. Run `git status` to see what's actually uncommitted
@@ -193,7 +193,7 @@ Push, PR, credential and `main` rules for agents: `agent-harness/README.md`. Ver
 
 ### Standards
 
-Read the matching standard in `docs/standards/` before writing code, shell scripts, docs or specs. Index: `docs/standards/README.md`.
+Read the matching standard in `docs/standards/` before writing code, shell scripts, docs or specs. Standards are followed by default, not enforced. Policies are enforced. Terms: `docs/GLOSSARY.md`. Index: `docs/standards/README.md`.
 
 ### Domain docs
 
