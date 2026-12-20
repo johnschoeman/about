@@ -87,6 +87,8 @@ docs/               # Agent and contributor docs
 | `rust-toolchain.toml` | Nightly channel, rust-analyzer + rustfmt, wasm32 target |
 | `.cargo/config.toml` | `getrandom_backend="wasm_js"` rustflag for WASM RNG |
 | `index.html` | Trunk directives: rust build, favicon copy, tailwind-css processing |
+| `devenv.nix` | Dev shell: pinned trunk 0.22.2, tailwindcss_4, typst, nodejs, Rust nightly with wasm32 target. Scripts `resume-build`, `resume-check`, `lighthouse`. Process `serve` runs `trunk serve` |
+| `netlify.toml` | Production build env (`NETLIFY_EXPERIMENTAL_BUILD_RUST_SOURCE`) and a `/*` to `/index.html` rewrite (status 200) for client-side routing |
 
 ## Git Workflow
 
