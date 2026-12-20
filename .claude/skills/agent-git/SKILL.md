@@ -29,7 +29,7 @@ Format:
 - `Why:` line, then the motivation.
 - `This commit:` line, then bullets of what changed.
 - Wrap every line at 72 characters.
-- Trailers such as `Co-Authored-By:` go last.
+- Trailers such as `Co-Authored-By:` go last. The allowed trailers are listed in `scripts/commit-format.sh`.
 
 Example:
 
@@ -47,7 +47,7 @@ This commit:
 - Accept a list of agent emails.
 ```
 
-The wrapper refuses a message that breaks the format and prints the reason. Fix the message and run it again.
+The wrapper refuses a message that breaks the format and prints the reason. Fix the message and run it again. Check a message without committing: `bash scripts/commit-format.sh <file>`.
 
 ## Pull request body
 

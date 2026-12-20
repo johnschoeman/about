@@ -167,30 +167,41 @@ mkrepo "$tmp/id-repo" agent/id
   && [ "$(git log -1 --format=%ae%n%ce | sort -u)" = "mika@multica.invalid" ]) \
   && pass "commit op authors as agent" || fail "commit op authors as agent"
 
-echo "== Agent commit messages follow the repo format"
+echo "== Commit messages follow the repo format"
+fmt="$root/scripts/commit-format.sh"
+# fmt_ok <name> <message>: the format script accepts it. fmt_bad <name> <needle> <message>: it refuses with needle.
+fmt_ok() {
+  printf '%s\n' "$2" > "$tmp/m.txt"
+  if bash "$fmt" "$tmp/m.txt" > /dev/null 2>&1; then pass "commit format: $1"; else fail "commit format: $1"; fi
+}
+fmt_bad() {
+  local out code
+  printf '%s\n' "$3" > "$tmp/m.txt"
+  out=$(bash "$fmt" "$tmp/m.txt" 2>&1) && code=0 || code=$?
+  if [ "$code" = 1 ] && [[ "$out" == *"$2"* ]]; then pass "commit format: $1"; else fail "commit format: $1 (exit $code)"; fi
+}
+fmt_ok "accepts the repo format" "$good"
+fmt_ok "accepts a trailer after the bullets" "$good"$'\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
+fmt_bad "refuses a type prefix" "type prefix" $'chore: add a thing\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
+fmt_bad "refuses a long title" "limit is 50" $'Add a thing with a title that is far too long to read\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
+fmt_bad "refuses a title-only message" "Why:" "Add a thing"
+fmt_bad "refuses a missing This commit section" "This commit:" $'Add a thing\n\nWhy:\n\nx'
+fmt_bad "refuses a long body line" "limit is 72" "$good"$'\n- '"$(printf 'x%.0s' $(seq 1 80))"
+# The worked example in the skill must pass the format script.
+awk '/^Example:/{f=1} f&&/^```/{n++; next} f&&n==1{print} n==2{exit}' "$root/.claude/skills/agent-git/SKILL.md" > "$tmp/example.txt"
+if [ -s "$tmp/example.txt" ] && bash "$fmt" "$tmp/example.txt" > /dev/null 2>&1
+then pass "commit format: the SKILL.md example passes"; else fail "commit format: the SKILL.md example passes"; fi
+
+echo "== Agent commit refuses a bad message"
 mkrepo "$tmp/msg-repo" agent/msg
 msgc() { (cd "$tmp/msg-repo" && bash "$root/scripts/agent-git.sh" commit -q --allow-empty "$@"); }
-msg_ok() { # <name> <args...>: commit accepted
-  local name=$1; shift
-  if msgc "$@" > /dev/null 2>&1; then pass "commit message: $name"; else fail "commit message: $name"; fi
-}
-msg_bad() { # <name> <expected stderr substring> <args...>: commit refused
-  local name=$1 needle=$2 out code; shift 2
-  out=$(msgc "$@" 2>&1) && code=0 || code=$?
-  if [ "$code" = 2 ] && [[ "$out" == *"$needle"* ]]; then pass "commit message: $name"; else fail "commit message: $name (exit $code)"; fi
-}
-msg_ok "accepts the repo format" -m "$good"
-msg_ok "accepts a trailer after the bullets" -m "$good"$'
-
-Co-Authored-By: Claude <noreply@anthropic.com>'
+if msgc -m "$good" > /dev/null 2>&1; then pass "agent commit accepts the repo format"; else fail "agent commit accepts the repo format"; fi
 printf '%s\n' "$good" > "$tmp/msg.txt"
-msg_ok "accepts a message file" -F "$tmp/msg.txt"
-msg_bad "refuses a type prefix" "type prefix" -m $'chore: add a thing\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
-msg_bad "refuses a long title" "limit is 50" -m $'Add a thing with a title that is far too long to read\n\nWhy:\n\nx\n\nThis commit:\n\n- y'
-msg_bad "refuses a title-only message" "Why:" -m "Add a thing"
-msg_bad "refuses a missing This commit section" "This commit:" -m $'Add a thing\n\nWhy:\n\nx'
-msg_bad "refuses a long body line" "limit is 72" -m "$good"$'\n- '"$(printf 'x%.0s' $(seq 1 80))"
-msg_bad "refuses when no message is given" "-m or -F"
+if msgc -F "$tmp/msg.txt" > /dev/null 2>&1; then pass "agent commit accepts a message file"; else fail "agent commit accepts a message file"; fi
+out=$(msgc -m "chore: x" 2>&1) && code=0 || code=$?
+if [ "$code" = 2 ] && [[ "$out" == *"type prefix"* ]]; then pass "agent commit refuses a bad message with the script's reason"; else fail "agent commit refuses a bad message (exit $code)"; fi
+out=$(msgc 2>&1) && code=0 || code=$?
+if [ "$code" = 2 ] && [[ "$out" == *"-m or -F"* ]]; then pass "agent commit refuses when no message is given"; else fail "agent commit refuses when no message is given (exit $code)"; fi
 
 bot="283917807+multica-ai[bot]@users.noreply.github.com"
 mkrepo "$tmp/bot-repo" agent/bot
