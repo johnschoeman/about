@@ -8,4 +8,4 @@ This commit:
 
 {{changes}}
 
-{{refs}}AI-Generated-By: {{agent}}
+{{trailer}}
