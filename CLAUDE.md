@@ -1,6 +1,24 @@
 # CLAUDE.md
 
-Personal portfolio/about site for John Schoeman. Built with the Leptos web framework (Rust/WASM), client-side rendered, styled with Tailwind CSS v4, and deployed to Netlify.
+Personal site for John Schoeman. Built with the Leptos web framework (Rust/WASM), client-side rendered, styled with Tailwind CSS v4, and deployed to Netlify.
+
+## Purpose
+
+An online presence where people learn about John, professionally and, to some extent, personally.
+
+Audience:
+- Recruiters and hiring managers.
+- Other developers.
+- Artists and community members.
+- People John wants to work with and share with.
+
+Guidelines:
+- Write as John, in first person and plain prose. This is not a product page. Do not sell.
+- Keep pages simple and easy to glance.
+- Do not repeat the resume. It lives at `/resume`.
+- Cover the whole person: work history, blog, doodles, art.
+- Publish counts and percentages only. No dollar figures, customer or colleague names, internal repo names, or non-public information.
+- Keep private job-search material (resume variants, cover letters) in the private notes vault, never in this repo.
 
 ## Development Commands
 
