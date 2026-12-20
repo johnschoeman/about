@@ -193,7 +193,7 @@ Push, PR, credential and `main` rules for agents: `agent-harness/README.md`. Ver
 
 ### Standards
 
-Read the matching standard in `docs/standards/` before writing code, shell scripts, docs or specs. Standards are followed by default, not enforced. Policies are enforced. Terms: `docs/GLOSSARY.md`. Index: `docs/standards/README.md`.
+Read the matching standard in `docs/standards/` before writing code, shell scripts, docs or specs. Standards are followed by default, not enforced. Policies must be followed: `docs/policies/README.md`. Terms: `docs/GLOSSARY.md`. Index: `docs/standards/README.md`.
 
 ### Domain docs
 
