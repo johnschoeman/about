@@ -113,13 +113,6 @@ The system SHALL compile for `wasm32-unknown-unknown` with no errors.
 - When a spec and the implementation disagree, treat it as a defect. Fix whichever is wrong in the same PR.
 - When content is a plan, task or in-progress migration, put it in a Multica ticket. Do not put it in a spec.
 - When a requirement cannot be written as a testable scenario, rewrite the requirement or drop it.
-- Report a layout or naming violation as `improvement`. Report a cosmetic gap as `minor`. Never report one as `critical`.
-
-## Examples
-
-Refuse: "Add a checklist of build migration tasks to `openspec/specs/build/spec.md`". Task lists are banned in specs. Write them as a Multica ticket.
-
-Rewrite `- [ ] The job passes` under Acceptance Criteria as a `### Requirement:` block with a SHALL statement and a `#### Scenario:` using WHEN and THEN.
 
 ## Exclusions
 
