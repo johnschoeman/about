@@ -85,6 +85,26 @@ for f in github.env netlify.env; do
   elif [ "$(stat -c %a "$p")" = 600 ]; then pass "$f mode 600"; else fail "$f mode 600"; fi
 done
 
+echo "== Harness applies to daemon runs"
+AGENT_HARNESS_DIR="$tmp/harness" bash "$root/scripts/install-agent-harness.sh" > /dev/null 2>&1
+hs="$tmp/harness/mika-settings.json"
+if jq -e --arg c "bash $tmp/harness/block-dangerous-git.sh" \
+  '.hooks.PreToolUse[0].matcher == "Bash" and .hooks.PreToolUse[0].hooks[0].command == $c' "$hs" > /dev/null 2>&1
+then pass "installer registers the hook by absolute path"; else fail "installer registers the hook by absolute path"; fi
+for dir in agent-secrets netlify gh; do
+  if jq -e --arg r "Read(~/.config/$dir/**)" '.permissions.deny | index($r)' "$hs" > /dev/null 2>&1
+  then pass "installed settings deny Read ~/.config/$dir"; else fail "installed settings deny Read ~/.config/$dir"; fi
+done
+printf '%s' '{"tool_input":{"command":"git push origin main"}}' | bash "$tmp/harness/block-dangerous-git.sh" > /dev/null 2>&1; rc=$?
+[ "$rc" = 2 ] && pass "installed hook blocks a push of main" || fail "installed hook blocks a push of main"
+live="$HOME/.config/agent-harness"
+if [ ! -f "$live/mika-settings.json" ]; then
+  fail "harness installed (run scripts/install-agent-harness.sh)"
+elif cmp -s "$root/.claude/hooks/block-dangerous-git.sh" "$live/block-dangerous-git.sh" \
+  && jq -e --slurpfile r "$root/.claude/settings.json" '.permissions.deny == $r[0].permissions.deny' "$live/mika-settings.json" > /dev/null 2>&1
+then pass "installed harness matches the repo"
+else fail "installed harness matches the repo (rerun scripts/install-agent-harness.sh)"; fi
+
 echo "== Deploy checks are read-only"
 expect "netlify wrapper rejects other operations" 2 "Allowed operations" -- \
   bash "$root/scripts/netlify-readonly.sh" deleteSite
