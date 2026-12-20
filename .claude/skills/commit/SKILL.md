@@ -14,7 +14,7 @@ Stage changes and commit them, using a commit message composed the same way `com
 
 ### 1. Check for a No-Auto-Commit Policy
 
-Check the target repo's own CLAUDE.md/rules (e.g. `CLAUDE.md`, `.claude/rules/*.md`) for a stated policy that the user manages commits themselves (e.g. "never auto-commit," "user manages all commits").
+Check the target repo's own CLAUDE.md/rules (e.g. `CLAUDE.md`, `docs/policies/*.md`) for a stated policy that the user manages commits themselves (e.g. "never auto-commit," "user manages all commits").
 
 If such a policy exists, warn the user and stop rather than proceeding automatically. If the user's request already indicates they want to override it in this instance (e.g. "commit anyway"), proceed instead of stopping.
 
