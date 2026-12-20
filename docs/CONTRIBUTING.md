@@ -23,7 +23,7 @@ Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workfl
 Before opening:
 
 - Run the Verify commands.
-- Add a feature to `.claude/features.json` for new functionality. Set `passes: true` only when verified.
+- Add or update a spec under `openspec/` for new or changed behavior. Check its scenarios before opening.
 
 Review:
 
