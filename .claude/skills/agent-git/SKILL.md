@@ -9,7 +9,7 @@ Commit, push and open PRs only through `agent-harness/agent-git.sh`. Run it from
 
 ## Steps
 
-1. Create a branch named `agent/<name>`: `git switch -c agent/<name>`.
+1. Create a branch named `agent/<name>`: `git switch -c agent/<name>`. Use `git switch`, not `git checkout`: a user-level deny rule may block `git checkout`.
 2. Make the change and run the checks in `CLAUDE.md`.
 3. Commit: `bash agent-harness/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
 4. Push: `bash agent-harness/agent-git.sh push`.
