@@ -12,17 +12,17 @@ pub fn Doodles() -> impl IntoView {
         (
             "modular",
             "https://clinquant-chebakia-3013c1.netlify.app/modular_times_table/",
-            "Jul 2025",
+            "Feb 2022",
         ),
         (
             "black sheep",
             "https://clinquant-chebakia-3013c1.netlify.app/black_sheep_jump/",
-            "Jul 2025",
+            "May 2021",
         ),
         (
             "lock puzzle",
             "https://clinquant-chebakia-3013c1.netlify.app/lock_puzzle/",
-            "Jun 2025",
+            "May 2021",
         ),
         (
             "squares",
