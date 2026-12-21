@@ -3,7 +3,8 @@
 # Usage: agent-harness/install.sh [--print-args | --print-settings]
 # Requires: git, jq, devenv; optional AGENT_HARNESS_DIR, AGENT_HARNESS_CACHE, AGENT_HARNESS_TOOLCHAIN_PATH
 #
-# Copies the git hook to ~/.config/agent-harness/ and writes mika-settings.json there:
+# Copies the git hook to ~/.config/agent-harness/ and writes mika-settings.json there, with the
+# hook registered in --agent mode (it also blocks raw `git commit`):
 # the repo's deny rules, the hook registered by absolute path, the sandbox block from
 # agent-harness/config/sandbox.json and the protected secrets from agent-harness/config/protected-secrets.json.
 # Daemon runs start outside the checkout, so they do not load .claude/settings.json.
@@ -54,7 +55,7 @@ toolchain_path() {
 build_settings() {
   local path
   path=$(toolchain_path)
-  jq --arg cmd "bash $dir/block-dangerous-git.sh" --arg tp "$path" --arg cache "$cache" \
+  jq --arg cmd "bash $dir/block-dangerous-git.sh --agent" --arg tp "$path" --arg cache "$cache" \
     --slurpfile sb "$root/agent-harness/config/sandbox.json" \
     --slurpfile ps "$root/agent-harness/config/protected-secrets.json" '
     ({ permissions: { deny: .permissions.deny },
