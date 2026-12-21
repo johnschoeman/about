@@ -12,14 +12,14 @@ Commit, push and open PRs only through `agent-harness/agent-git.sh`. Run it from
 1. When the work has an issue key, claim it first: `multica issue update <KEY> --status in_progress`.
 2. Create a branch named `agent/<name>`: `git switch -c agent/<name>`. Use `git switch`, not `git checkout`: a user-level deny rule may block `git checkout`.
 3. Make the change and run the checks in `CLAUDE.md`.
-4. Commit: `bash agent-harness/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
+4. Stage files by name. Never `git add -A`. Compose the message with the `commit-message` skill, which writes it to a temp file. Commit with `bash agent-harness/agent-git.sh commit -F <file>`. The `commit` skill is for the user: it runs raw `git commit`, which the hook blocks in daemon runs.
 5. Push: `bash agent-harness/agent-git.sh push`.
 6. Open the PR: `bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>`.
 7. Set the issue to `in_review` and comment the PR link.
 
 Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
 
-Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Call the CLI as `multica`, never as `"$MULTICA_CLI_PATH"` and never chained with another command. Only the plain name reaches the daemon. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`.
+Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr ...` and `multica repo checkout <url>` as their own command. Call the CLI as `multica`, never as `"$MULTICA_CLI_PATH"` and never chained with another command. Only the plain name reaches the daemon. Do not add `cd`, `&&`, `;`, a pipe, a redirect or a subshell. The sandbox lets only a command that matches exactly read the token or reach the daemon. Write the PR body to a file first, then pass `--body-file`. Delete temp files in a separate Bash call, never before the push in one line (`rm x; bash ...agent-git.sh push` runs sandboxed and fails with `Missing ...github.env`).
 
 ## Commit message
 

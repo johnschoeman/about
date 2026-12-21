@@ -19,6 +19,9 @@ printf 'GITHUB_TOKEN=dummy\n' > "$tmp/loose.env"; chmod 644 "$tmp/loose.env"
 (cd "$tmp/agent-repo" && GITHUB_ENV_FILE="$tmp/loose.env" expect "loose credential file refused" 1 "mode 600" -- \
   bash "$root/agent-harness/agent-git.sh" push)
 
+(cd "$tmp/agent-repo" && GITHUB_ENV_FILE="$tmp/none.env" expect "missing credential file hints to rerun alone" 1 "rerun it as its own Bash call" -- 
+  bash "$root/agent-harness/agent-git.sh" push)
+
 echo "-- netlify wrapper"
 expect "netlify wrapper rejects other operations" 2 "Allowed operations" -- \
   bash "$root/agent-harness/netlify-readonly.sh" deleteSite

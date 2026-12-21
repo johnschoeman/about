@@ -7,7 +7,6 @@
 /target
 dist/
 
-commit-msg.txt
 
 # devenv
 .devenv*
