@@ -23,7 +23,8 @@
         "static.rust-lang.org",
         "registry.npmjs.org",
         "www.johnschoeman.com",
-        "api.multica.ai"
+        "api.multica.ai",
+        "release-assets.githubusercontent.com"
       ],
       "strictAllowlist": true
     }
