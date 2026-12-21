@@ -109,6 +109,7 @@ slug=$(git remote get-url origin | sed -E 's#^(git@github.com:|https://github.co
 
 if [[ ! -f "$env_file" ]]; then
   echo "Missing $env_file. See CLAUDE.md, Pull requests." >&2
+  echo "If you chained this with another command (cd, &&, ;, a pipe), rerun it as its own Bash call: the sandbox hides the token from a chained command." >&2
   exit 1
 fi
 if [[ "$(stat -c %a "$env_file")" != "600" ]]; then

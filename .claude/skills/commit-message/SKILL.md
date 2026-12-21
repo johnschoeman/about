@@ -45,7 +45,7 @@ Rewrite: when the ref does not resolve, say so and stop. Output the new message 
 - Which files are modified, added or deleted?
 - What is the nature of the change (feature, fix, refactor, docs)?
 - Why was it made? Infer from the session.
-- Which files to exclude (secrets, unrelated edits, `commit-msg.txt`)?
+- Which files to exclude (secrets, unrelated edits)?
 
 ### 3. Write the Message
 
@@ -70,7 +70,7 @@ Write the message to a temp file and run `bash agent-harness/commit-format.sh <f
 
 Show the message in a fenced code block in the session.
 
-When the request asks to write it to a file ("save it to commit-msg.txt"), also write it there. Default name: `commit-msg.txt` in the project root. This is the only case where the skill writes a file.
+When the request names a file, also write the message there. Otherwise the temp file from the check above is the only file the skill writes. An agent passes that temp file to `agent-git.sh commit -F`.
 
 ## Notes
 

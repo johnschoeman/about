@@ -95,11 +95,11 @@ docs/               # Agent and contributor docs
 
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
-**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, commit with `bash agent-harness/agent-git.sh commit`, push, and open a PR (see Pull requests). Never commit to `main`. When the work has an issue key, run `multica issue update <KEY> --status in_progress` before anything else. This overrides "commit only when told" for agent runs. Before writing code, shell scripts, docs, specs or workflows, read the matching standard in `docs/standards/`. Follow it unless that is not practical. Say so in the PR when you deviate.
+**Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, compose the message with the `commit-message` skill, commit with `bash agent-harness/agent-git.sh commit -F <file>`, push, and open a PR (see Pull requests). Never commit to `main`. When the work has an issue key, run `multica issue update <KEY> --status in_progress` before anything else. This overrides "commit only when told" for agent runs. Before writing code, shell scripts, docs, specs or workflows, read the matching standard in `docs/standards/`. Follow it unless that is not practical. Say so in the PR when you deviate.
 
 **After significant work:**
 1. Run `git status` to see what's actually uncommitted
-2. Write commit message to `commit-msg.txt`
+2. Compose the message with the `commit-message` skill
 3. Remind: "You may want to commit these changes"
 
 **Commit message format:**
