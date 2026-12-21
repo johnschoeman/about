@@ -7,7 +7,7 @@ pub fn Doodles() -> impl IntoView {
         (
             "triangle subdivision",
             "https://boring-hypatia-5625e0.netlify.app/doodles/triangle_subdivision/",
-            "Aug 2025",
+            "Sep 2023",
         ),
         (
             "modular",
@@ -27,62 +27,62 @@ pub fn Doodles() -> impl IntoView {
         (
             "squares",
             "https://clinquant-chebakia-3013c1.netlify.app/squares/",
-            "Jun 2025",
+            "Mar 2020",
         ),
         (
             "dots",
             "https://clinquant-chebakia-3013c1.netlify.app/dots/",
-            "May 2025",
+            "Mar 2020",
         ),
         (
             "recaman",
             "https://clinquant-chebakia-3013c1.netlify.app/recaman/",
-            "May 2025",
+            "Sep 2019",
         ),
         (
             "bpad",
             "https://boring-hypatia-5625e0.netlify.app/doodles/b_pad/",
-            "Apr 2025",
+            "Dec 2019",
         ),
         (
             "tic tac toe",
             "https://boring-hypatia-5625e0.netlify.app/doodles/tic_tac_toe/",
-            "Apr 2025",
+            "Nov 2019",
         ),
         (
             "solar system 2",
             "https://boring-hypatia-5625e0.netlify.app/doodles/solar_system_2/",
-            "Mar 2025",
+            "Sep 2019",
         ),
         (
             "asteroids",
             "https://boring-hypatia-5625e0.netlify.app/doodles/asteroids/",
-            "Mar 2025",
+            "Sep 2019",
         ),
         (
             "tree",
             "https://boring-hypatia-5625e0.netlify.app/doodles/tree/",
-            "Feb 2025",
+            "Sep 2019",
         ),
         (
             "solar system",
             "https://boring-hypatia-5625e0.netlify.app/doodles/solar_system/",
-            "Jan 2025",
+            "Sep 2019",
         ),
         (
             "mandlebrot",
             "https://boring-hypatia-5625e0.netlify.app/doodles/mandlebrot/",
-            "Jan 2025",
+            "Sep 2019",
         ),
         (
             "koch curve",
             "https://boring-hypatia-5625e0.netlify.app/doodles/koch_curve/",
-            "Dec 2024",
+            "Sep 2019",
         ),
         (
             "mirror primes",
             "https://boring-hypatia-5625e0.netlify.app/doodles/mirror_primes/",
-            "Dec 2024",
+            "Oct 2017",
         ),
     ];
 
