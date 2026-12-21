@@ -2,6 +2,59 @@ use leptos::prelude::*;
 
 use super::blog_posts::all_posts;
 
+struct ExternalEntry {
+    date: &'static str,
+    title: &'static str,
+    href: &'static str,
+    label: &'static str,
+}
+
+fn external_entries() -> Vec<ExternalEntry> {
+    let mut entries = vec![
+        ExternalEntry {
+            date: "2019-03-18",
+            title: "React Native Styling: Structure for Style Organization",
+            href: "https://thoughtbot.com/blog/structure-for-styling-in-react-native",
+            label: "blog post",
+        },
+        ExternalEntry {
+            date: "2019-05-25",
+            title: "Sprinkles of Functional Programming",
+            href: "https://www.youtube.com/watch?v=toSedSFnzOE",
+            label: "rails conf 2019",
+        },
+    ];
+    entries.sort_by(|a, b| b.date.cmp(a.date));
+    entries
+}
+
+#[component]
+fn BlogEntry(
+    date: &'static str,
+    title: &'static str,
+    href: String,
+    tags: Vec<&'static str>,
+) -> impl IntoView {
+    let tags = tags
+        .into_iter()
+        .map(|tag| view! { <span class="text-xs text-gray-500">{tag}</span> })
+        .collect_view();
+    view! {
+        <li class="flex flex-row items-baseline gap-4 mt-4">
+            <span class="text-sm text-gray-500">{date}</span>
+            <div class="flex flex-row items-baseline gap-2 flex-wrap">
+                <a
+                    class="text-xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                    href=href
+                >
+                    {title}
+                </a>
+                <div class="flex flex-row gap-1.5">{tags}</div>
+            </div>
+        </li>
+    }
+}
+
 #[component]
 pub fn Blog() -> impl IntoView {
     let posts = all_posts();
@@ -14,27 +67,13 @@ pub fn Blog() -> impl IntoView {
                 {posts
                     .into_iter()
                     .map(|post| {
-                        let href = format!("/blog/{}", post.slug);
-                        let tags = post.tags.iter().map(|tag| {
-                            view! {
-                                <span class="text-xs text-gray-500">{*tag}</span>
-                            }
-                        }).collect_view();
                         view! {
-                            <li class="flex flex-row items-baseline gap-4 mt-4">
-                                <span class="text-sm text-gray-500">{post.date}</span>
-                                <div class="flex flex-row items-baseline gap-2 flex-wrap">
-                                    <a
-                                        class="text-xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
-                                        href=href
-                                    >
-                                        {post.title}
-                                    </a>
-                                    <div class="flex flex-row gap-1.5">
-                                        {tags}
-                                    </div>
-                                </div>
-                            </li>
+                            <BlogEntry
+                                date=post.date
+                                title=post.title
+                                href=format!("/blog/{}", post.slug)
+                                tags=post.tags
+                            />
                         }
                     })
                     .collect_view()}
@@ -43,22 +82,34 @@ pub fn Blog() -> impl IntoView {
             <div class="mt-12">
                 <h2 class="text-4xl font-black text-gray-900">"writing and talks"</h2>
 
-                <a
-                    class="block mt-4 text-lg text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
-                    href="https://thoughtbot.com/blog/structure-for-styling-in-react-native"
-                >
-                    "React Native Styling: Structure for Style Organization"
-                </a>
-                <p class="mt-0 text-sm text-gray-700">"blog post"</p>
-
-                <a
-                    class="block mt-4 text-lg text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
-                    href="https://www.youtube.com/watch?v=toSedSFnzOE"
-                >
-                    "Sprinkles of Functional Programming"
-                </a>
-                <p class="mt-0 text-sm text-gray-700">"rails conf 2019"</p>
+                <ul class="mt-8">
+                    {external_entries()
+                        .into_iter()
+                        .map(|entry| {
+                            view! {
+                                <BlogEntry
+                                    date=entry.date
+                                    title=entry.title
+                                    href=entry.href.to_string()
+                                    tags=vec![entry.label]
+                                />
+                            }
+                        })
+                        .collect_view()}
+                </ul>
             </div>
         </div>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn external_entries_are_dated_and_newest_first() {
+        let entries = external_entries();
+        assert!(entries.iter().all(|e| e.date.len() == 10));
+        assert!(entries.windows(2).all(|w| w[0].date >= w[1].date));
     }
 }
