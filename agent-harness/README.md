@@ -52,6 +52,7 @@ The harness stands in for the approval you give in an interactive session.
 
 - Create branches freely (`git switch -c agent/<name>`).
 - Raw `git push` is allowed only when it names an `agent/*` branch. The hook blocks force, mirror and all-ref pushes, pushes naming any other branch, and pushes with no named branch. It returns the reason.
+- Raw `git commit` is blocked in daemon runs. `install.sh` registers the hook with `--agent`, and the hook names `agent-git.sh commit` in the reason. Interactive sessions run the hook without `--agent` and can commit.
 - Delete `agent/*` branches freely, locally (`git branch -D`) and on the remote (`git push origin --delete`). Deleting any other branch is blocked.
 - Raw `git push` carries no token. Use `agent-harness/agent-git.sh push` to authenticate.
 - Never merge. The owner merges with squash or rebase.
@@ -82,7 +83,7 @@ Multica daemon runs start in `~/multica_workspaces/<ws>/<task>/workdir/`, above 
 2. Apply once: `multica agent update <agent-id> --custom-args "$(bash agent-harness/install.sh --print-args)"`.
 
 - Files live in `~/.config/agent-harness/`: `block-dangerous-git.sh` and `mika-settings.json`.
-- The settings file holds the repo's deny rules and registers the hook by absolute path.
+- The settings file holds the repo's deny rules and registers the hook by absolute path, in `--agent` mode.
 - `bash agent-harness/check.sh --machine` fails when the installed copy differs from the repo.
 - Hooks and deny rules in the file merge with any other settings the run loads.
 

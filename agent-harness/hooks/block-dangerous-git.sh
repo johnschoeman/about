@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse hook: blocks dangerous git commands before execution.
+# Usage: block-dangerous-git.sh [--agent]
 # Requires: jq; reads TOOL_INPUT when stdin is empty
 # Notes: No `-e`: the script branches on exit codes and must always reach `block`.
 # Runs on every Bash tool call. Reads the tool call JSON on stdin
@@ -9,11 +10,17 @@
 # deleting agent/* branches (local and remote). Blocked: force, mirror and
 # all-ref pushes, any push or branch delete that names a ref outside agent/*,
 # pushes with no named branch, and the destructive commands below.
+# With --agent (daemon runs, set by install.sh) it also blocks `git commit`: agents commit
+# through agent-harness/agent-git.sh, which enforces the message format and the identity.
+# Interactive sessions run without --agent and can commit.
 #
 # A regex on command text is a guardrail, not a boundary. Enforcement is the
 # GitHub ruleset on main and the token scope.
 
 set -uo pipefail
+
+agent_mode=0
+[[ "${1:-}" = --agent ]] && agent_mode=1
 
 input=""
 [[ -t 0 ]] || input=$(cat)
@@ -77,6 +84,10 @@ check_push() {
   [[ "$refs" -gt 0 ]] || block "name the branch to push, and it must be agent/*. Example: git push origin agent/<name>."
 }
 
+check_commit() {
+  block "agents commit through 'bash agent-harness/agent-git.sh commit -m \"<message>\"', which enforces the message format and the agent identity."
+}
+
 check_branch() {
   local tok toks destructive=0 refs=()
   read -ra toks <<< "$(args_after "$1" branch)"
@@ -100,6 +111,8 @@ while IFS= read -r segment; do
     check_push "$segment"
   elif echo "$segment" | grep -qE 'git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*branch([[:space:]]|$)'; then
     check_branch "$segment"
+  elif [[ "$agent_mode" = 1 ]] && echo "$segment" | grep -qE '^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*git[[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+[[:space:]]+)*commit([[:space:]]|$)'; then
+    check_commit
   fi
 done < <(echo "$COMMAND" | sed -E 's/(&&|\|\||;|\|)/\n/g')
 

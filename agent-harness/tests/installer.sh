@@ -7,9 +7,9 @@ secrets="$root/agent-harness/config/protected-secrets.json"
 AGENT_HARNESS_TOOLCHAIN_PATH="/opt/tools/bin:/usr/bin" AGENT_HARNESS_CACHE="$tmp/cache" AGENT_HARNESS_DIR="$tmp/harness" bash "$root/agent-harness/install.sh" > /dev/null 2>&1
 hs="$tmp/harness/mika-settings.json"
 
-if jq -e --arg c "bash $tmp/harness/block-dangerous-git.sh" \
+if jq -e --arg c "bash $tmp/harness/block-dangerous-git.sh --agent" \
   '.hooks.PreToolUse[0].matcher == "Bash" and .hooks.PreToolUse[0].hooks[0].command == $c' "$hs" > /dev/null 2>&1
-then pass "installer registers the hook by absolute path"; else fail "installer registers the hook by absolute path"; fi
+then pass "installer registers the hook by absolute path in agent mode"; else fail "installer registers the hook by absolute path in agent mode"; fi
 while read -r d; do
   if jq -e --arg r "Read($d/**)" '.permissions.deny | index($r)' "$hs" > /dev/null 2>&1
   then pass "installed settings deny Read $d"; else fail "installed settings deny Read $d"; fi
