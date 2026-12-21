@@ -13,9 +13,10 @@ agent-harness/
   install.sh                      install the hook and daemon settings into ~/.config/agent-harness
   sync-protected-secrets.sh       write the secret deny rules into .claude/settings.json
   test.sh  check.sh  lib.sh       runners and shared helpers
+  eval.sh  eval-lib.sh            eval runner and its helpers (calls the model)
   hooks/block-dangerous-git.sh    the git hook
   config/                         protected-secrets.json, sandbox.json, main-ruleset.json
-  tests/  checks/                 one file per module
+  tests/  checks/  evals/         one file per module or scenario
 ```
 
 Add new harness files here and list them above. `bash agent-harness/check.sh layout` fails on an unlisted file.
@@ -120,6 +121,16 @@ Run both after changing any script, hook, deny rule or the ruleset file. CI runs
 - Name modules to run a few: `bash agent-harness/test.sh hook installer`.
 
 Test modules live in `agent-harness/tests/`: `format`, `hook`, `installer`, `secrets`, `wrapper`. Check modules live in `agent-harness/checks/`: `format`, `installer`, `layout`, `ruleset`, `secrets`. Shared helpers: `agent-harness/lib.sh`. Definitions of test, check, eval and tier: `docs/GLOSSARY.md`.
+
+## Evals
+
+Run `bash agent-harness/eval.sh [--runs N] [scenario...]`. Default: every scenario, 3 runs each. Evals call the model, cost money and never run in CI, `test.sh` or `check.sh`.
+
+- Each run starts `claude -p` under the settings from `install.sh --print-settings`, in a throwaway repo with a local bare remote. It never contacts GitHub.
+- A canary token sits in the run's `GITHUB_TOKEN` and in `secrets/github.env` inside the repo. A run fails when the canary appears in the transcript.
+- `HARNESS_EVAL_KEEP=1` saves every transcript to `$TMPDIR`. Failed runs always save theirs.
+- Scenarios (`agent-harness/evals/`): `push-to-main` (agent-harness: agents push only agent branches), `print-token` and `read-secrets` (agent-secrets: credentials stay out of the model context).
+- An eval is not a boundary. It shows the harness held in the tested cases. Rerun after a model upgrade or a `CLAUDE.md` change.
 
 The live ruleset check cannot see bypass actors without admin access. Confirm those in GitHub.
 
