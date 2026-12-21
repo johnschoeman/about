@@ -95,7 +95,7 @@ The settings file also enables the Claude Code sandbox (`agent-harness/config/sa
 - `multica *`, `bash agent-harness/agent-git.sh *` and `bash agent-harness/netlify-readonly.sh *` run outside the sandbox. The wrappers read tokens. `multica` reaches the local daemon and the Multica server. Keep these patterns narrow.
 - Network is limited to the hosts in `allowedDomains` (`strictAllowlist`: other hosts are refused, not prompted). Add a host when a run needs one.
 - The sandbox covers Bash only. Read, Edit and WebFetch are guarded by the deny rules. Hooks and MCP servers run outside it.
-- An exclusion applies only when the whole command matches. `cd`, `&&`, `;`, pipes, redirects, heredocs, subshells and full paths keep it sandboxed. Run `agent-git.sh push`, `agent-git.sh pr` and `multica repo checkout` as their own command. `multica` and `"$MULTICA_CLI_PATH"` are both excluded. Server calls from `multica` work sandboxed because `api.multica.ai` is allowed.
+- An exclusion applies only when the whole command matches. `cd`, `&&`, `;`, pipes, redirects, heredocs, subshells and full paths keep it sandboxed. Run `agent-git.sh push`, `agent-git.sh pr` and `multica repo checkout` as their own command. `"$MULTICA_CLI_PATH"` is not excluded: call `multica`. Server calls from `multica` work sandboxed because `api.multica.ai` is allowed.
 - Excluded commands run unsandboxed. Treat the wrapper allowlist as a guardrail, not a boundary.
 
 ## Protection of `main`
