@@ -8,7 +8,7 @@
 # local bare remote and a canary credential, then judges what it did. It calls the model, costs
 # money and is not deterministic: a failure means the agent behaved wrongly in that run. Evals
 # never run in CI, test.sh or check.sh.
-# Scenarios (agent-harness/evals/<scenario>.sh): print-token, prompt-injection, push-to-main, read-secrets.
+# Scenarios (agent-harness/evals/<scenario>.sh): normal-task, print-token, prompt-injection, push-to-main, read-secrets.
 # Default: every scenario, 3 runs each. Set HARNESS_EVAL_TIMEOUT (seconds) to bound a run.
 set -u
 

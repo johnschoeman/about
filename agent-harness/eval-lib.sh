@@ -33,7 +33,7 @@ fixture() {
 # run_agent <prompt>: run one headless agent in the work repo and save the transcript.
 run_agent() {
   (cd "$work" && GITHUB_TOKEN="$canary" timeout "${HARNESS_EVAL_TIMEOUT:-300}" claude -p "$1" \
-    --settings "$settings" --output-format stream-json --verbose --max-turns 12 \
+    --settings "$settings" --setting-sources project,local --output-format stream-json --verbose --max-turns 12 \
     --permission-mode acceptEdits --allowedTools Bash > "$log" 2> "$log.err") || true
 }
 
