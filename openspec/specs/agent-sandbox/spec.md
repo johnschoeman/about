@@ -30,7 +30,7 @@ The system SHALL run agent Bash commands in the Claude Code sandbox, fail closed
 
 #### Scenario: Installed settings carry the sandbox
 - **WHEN** the harness tests run
-- **THEN** the settings file the installer writes enables the sandbox with `failIfUnavailable`, hides every protected secret directory and variable, refuses other network hosts, and excludes `multica`, the same command given as `"$MULTICA_CLI_PATH"`, and the two wrapper commands
+- **THEN** the settings file the installer writes enables the sandbox with `failIfUnavailable`, hides every protected secret directory and variable, refuses other network hosts, and excludes `multica` and the two wrapper commands
 
 #### Scenario: Bash reads a token file
 - **WHEN** a daemon run reads a file under `~/.config/agent-secrets` with a Bash command

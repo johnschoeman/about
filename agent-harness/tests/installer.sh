@@ -26,7 +26,7 @@ while read -r v; do
   if jq -e --arg n "$v" '[.sandbox.credentials.envVars[].name] | index($n)' "$hs" > /dev/null 2>&1
   then pass "sandbox hides $v"; else fail "sandbox hides $v"; fi
 done < <(jq -r '.envVars[]' "$secrets")
-if jq -e '.sandbox.network.strictAllowlist == true and ([.sandbox.excludedCommands[] | select(test("agent-git.sh|netlify-readonly.sh|^multica|MULTICA_CLI_PATH"))] | length) == 4 and (.sandbox.excludedCommands | length) == 4' "$hs" > /dev/null 2>&1
-then pass "sandbox excludes only multica, its CLI-path form and the two wrappers, and refuses other hosts"; else fail "sandbox excludes only multica and the two wrappers, and refuses other hosts"; fi
+if jq -e '.sandbox.network.strictAllowlist == true and ([.sandbox.excludedCommands[] | select(test("agent-git.sh|netlify-readonly.sh|^multica"))] | length) == 3 and (.sandbox.excludedCommands | length) == 3' "$hs" > /dev/null 2>&1
+then pass "sandbox excludes only multica and the two wrappers, and refuses other hosts"; else fail "sandbox excludes only multica and the two wrappers, and refuses other hosts"; fi
 
 finish
