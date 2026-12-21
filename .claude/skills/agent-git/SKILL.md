@@ -9,12 +9,13 @@ Commit, push and open PRs only through `agent-harness/agent-git.sh`. Run it from
 
 ## Steps
 
-1. Create a branch named `agent/<name>`: `git switch -c agent/<name>`. Use `git switch`, not `git checkout`: a user-level deny rule may block `git checkout`.
-2. Make the change and run the checks in `CLAUDE.md`.
-3. Commit: `bash agent-harness/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
-4. Push: `bash agent-harness/agent-git.sh push`.
-5. Open the PR: `bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>`.
-6. Set the issue to `in_review` and comment the PR link.
+1. When the work has an issue key, claim it first: `multica issue update <KEY> --status in_progress`.
+2. Create a branch named `agent/<name>`: `git switch -c agent/<name>`. Use `git switch`, not `git checkout`: a user-level deny rule may block `git checkout`.
+3. Make the change and run the checks in `CLAUDE.md`.
+4. Commit: `bash agent-harness/agent-git.sh commit -m "<message>"`. Stage files by name first. Never `git add -A`.
+5. Push: `bash agent-harness/agent-git.sh push`.
+6. Open the PR: `bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>`.
+7. Set the issue to `in_review` and comment the PR link.
 
 Never run raw `git push`, `gh pr create` or `git commit`. Never commit to `main`. Never merge.
 
