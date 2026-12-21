@@ -2,18 +2,18 @@
 
 let
   trunk = pkgs.trunk.overrideAttrs (old: rec {
-    version = "0.22.2";
+    version = "0.22.3";
     patches = [ ];
     doCheck = false;
     src = pkgs.fetchFromGitHub {
       owner = "trunk-rs";
       repo = "trunk";
       rev = "v${version}";
-      hash = "sha256-gQaUAY3A8LSIMjhO+9ch8yrswxkl+NqUrjeLekDR1ec=";
+      hash = "sha256-2C44Fkbj2Dsd7kN5MzC1tQaD07b9RahW4rgsKXbz8Hw=";
     };
     cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
       inherit src;
-      hash = "sha256-VkRN5kUQODutEu8uS495lLu5o5KlIaP6ATpA1/ugI0w=";
+      hash = "sha256-4QVYf4DiMRQ34jL316axmEaM/oMdw0DgyVEWppbAzgk=";
     };
   });
 in
