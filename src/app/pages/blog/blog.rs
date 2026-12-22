@@ -40,9 +40,9 @@ fn BlogEntry(
         .map(|tag| view! { <span class="text-xs text-gray-500">{tag}</span> })
         .collect_view();
     view! {
-        <li class="flex flex-row items-baseline gap-4 mt-4">
-            <span class="text-sm text-gray-500">{date}</span>
-            <div class="flex flex-row items-baseline gap-2 flex-wrap">
+        <li class="flex flex-col mt-4 sm:flex-row sm:items-baseline sm:gap-4">
+            <span class="text-sm text-gray-500 whitespace-nowrap shrink-0">{date}</span>
+            <div class="flex flex-row items-baseline gap-2 flex-wrap min-w-0">
                 <a
                     class="text-xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
                     href=href
