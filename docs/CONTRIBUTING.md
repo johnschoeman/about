@@ -9,16 +9,13 @@
 
 Run before opening a PR:
 
-- Check: `cargo check`
-- Lint: `cargo clippy`
-- Format: `cargo fmt`
-- Build: `trunk build`
+- `bash scripts/verify.sh`: script tests, format, lint, Rust tests, type check and build.
 
 ## Commits
 
 Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workflow.
 
-Agents follow the same format and use `agent-harness/agent-git.sh commit`.
+Agents follow the same format and commit through the wrapper in the `agent-git` skill.
 Details: `.claude/skills/agent-git/SKILL.md`.
 
 ## Pull requests

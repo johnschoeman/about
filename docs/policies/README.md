@@ -19,17 +19,17 @@ Policy documents: [security.md](security.md).
 | Policy | Source | Enforced by |
 | --- | --- | --- |
 | Never commit or hardcode secrets, API keys or deploy tokens. | `docs/policies/security.md` | Review |
-| Agents never read protected secrets. | `openspec/specs/agent-secrets/spec.md` | Deny rules, sandbox |
+| Agents never read protected secrets. | `.claude/settings.json` | Deny rules, sandbox |
 | Confirm with the owner before changing `netlify.toml` or `netlify.sh`. | `docs/policies/security.md` | Review |
 
 ## Git and pull requests
 
 | Policy | Source | Enforced by |
 | --- | --- | --- |
-| Agents push only `agent/*` branches and never force. | `openspec/specs/agent-harness/spec.md` | Hook, `agent-git.sh` |
-| `main` changes only through a pull request with a passing `check` job. No force push or deletion. | `openspec/specs/agent-harness/spec.md` | GitHub ruleset |
-| Commit messages follow the repo format. | `openspec/specs/agent-harness/spec.md` | `commit-format.sh` through `agent-git.sh` |
-| Agent commits carry an agent identity. | `openspec/specs/agent-harness/spec.md` | `agent-git.sh` push guard |
+| Agents push only `agent/*` branches and never force. | `.claude/skills/agent-git/SKILL.md` | Hook, commit wrapper |
+| `main` changes only through a pull request with a passing `check` job. No force push or deletion. | `openspec/specs/agent-consumer/spec.md` | GitHub ruleset |
+| Commit messages follow the repo format. | `.claude/skills/agent-git/SKILL.md` | Commit wrapper |
+| Agent commits carry an agent identity. | `.claude/skills/agent-git/SKILL.md` | Commit wrapper push guard |
 
 ## Specs
 

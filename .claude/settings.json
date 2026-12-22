@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash $CLAUDE_PROJECT_DIR/agent-harness/hooks/block-dangerous-git.sh"
+            "command": "bash $HOME/.config/agent-harness/block-dangerous-git.sh"
           }
         ]
       }

@@ -1,6 +1,6 @@
 # Reference: Commit Message Examples
 
-Each example passes `agent-harness/commit-format.sh`.
+Each example follows the format the commit wrapper enforces.
 
 ## Feature addition
 

@@ -7,25 +7,16 @@ How to test and verify a change. The site UI has no automated test suite. Verifi
 - Write tests alongside the implementation, not after.
 - Test behavior, not implementation details. Tests survive refactoring.
 - Name each test for the scenario it covers.
-- Test harness scripts and pure functions with automated tests. See `agent-harness/README.md` and `scripts/*_test.py`.
+- Test scripts and pure functions with automated tests. See `scripts/*_test.py`.
 
 ## Verify a change
 
-Run inside `devenv shell`:
+Run `bash scripts/verify.sh`. It runs the script tests, `cargo fmt --check`, clippy, `cargo test`, the type check and `trunk build`.
 
-```bash
-devenv shell -- cargo fmt
-devenv shell -- cargo clippy --target wasm32-unknown-unknown
-devenv shell -- cargo check --target wasm32-unknown-unknown
-devenv shell -- trunk build
-```
+- Interactive: `devenv shell -- bash scripts/verify.sh`.
+- Daemon run: `bash scripts/verify.sh`. The sandbox cannot start `devenv shell`.
 
-For harness or script changes, also run:
-
-```bash
-bash agent-harness/test.sh
-bash agent-harness/check.sh
-```
+The script tests (`scripts/*_test.py`) run as the first step.
 
 ## Verify a UI change
 

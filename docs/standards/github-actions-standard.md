@@ -5,9 +5,9 @@ Conventions for workflow files in `.github/workflows/`.
 ## Jobs and Steps
 
 - Name the job for the action, such as `check`. Do not name it for the tool.
-- Keep the job name `check`. The `main` ruleset requires it (`agent-harness/config/main-ruleset.json`).
+- Keep the job name `check`. The `main` ruleset requires it (`.agent/main-ruleset.json`).
 - Give every step a `name:` that says what it verifies or does.
-- Keep each `run:` to one command. Put logic in a script under `agent-harness/` or `scripts/`.
+- Keep each `run:` to one command. Put logic in a script under `scripts/`.
 - Run the cheapest steps first.
 
 ## Pinning

@@ -1,6 +1,6 @@
 # Bash/Shell Coding Standard
 
-Conventions for Bash scripts in this repo, in `scripts/`, `agent-harness/` and `netlify.sh`.
+Conventions for Bash scripts in this repo, in `scripts/` and `netlify.sh`.
 
 ## Shebang and Strict Mode
 
@@ -64,4 +64,4 @@ Explain *why*, not *what*. Reserve comments for a non-obvious constraint, a work
 ## Exclusions
 
 - POSIX `sh`, `zsh` and `fish` syntax. Scripts pin to Bash.
-- Claude Code hook scripts. See `agent-harness/README.md`.
+- Claude Code hook scripts. They are maintained outside this repo.
