@@ -17,6 +17,7 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Commit, push, open a PR | The commit wrapper from your instructions | See the `agent-git` skill. `agent/*` branches only. Never `main`. |
 | Check a PR | `bash scripts/pr-checks.sh [pr-number]` | Check runs, CI step results, deploy-preview URL. No log text. |
 | Update issues | `multica issue ...` | Status, comments. No deletes, no reassignment. |
+| Serve the built site and fetch routes | `trunk build --release`, then in one Bash call: `python3 scripts/spa-server.py 8123 &`, `sleep 1`, `curl http://127.0.0.1:8123/<route>`, `kill $!` | Loopback bind works. Server and curl must share one call. Checks HTTP status, content type, SPA fallback, gzip. No browser, no WASM execution (T-132). Proven T-133: `/`, `/blog`, `/blog/hello-world`, `/doodles`, `/work_history`, `/resume` return 200. |
 | Read public network sources | Shell network to allowed domains | GitHub, crates.io, npm registry, rust-lang static, `www.johnschoeman.com`, the Multica API. Other domains are blocked. |
 
 ## Planned
@@ -25,7 +26,6 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 |---|---|
 | Lighthouse (mobile, desktop) | T-54 |
 | Playwright tests, headless | T-132 |
-| Run the built site locally and interact | T-133 |
 | Read CI job log text | T-134 |
 | Read-only web search | T-135 (unverified until tested) |
 
@@ -34,7 +34,7 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Capability | Why |
 |---|---|
 | Netlify CLI, `scripts/netlify-readonly.sh`, deploy logs | The token has full account access. Interactive sessions only (T-83). |
-| `trunk serve` | The sandbox cannot run it. See T-133. |
+| `trunk serve` | The sandbox cannot run it. Use `scripts/spa-server.py` instead (T-133). |
 | `git push`, `git commit`, `gh pr create` directly | Use the commit wrapper. The hook blocks them. |
 | Merge a PR, push to `main`, force push | The ruleset and the wrapper refuse. The owner merges. |
 | Read credentials | `~/.config/agent-secrets`, `~/.config/gh`, `~/.config/netlify`. |

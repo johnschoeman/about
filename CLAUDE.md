@@ -116,6 +116,7 @@ Daemon agents (Multica) follow this section. Repo rules above and below still ap
 - Ship only through the wrapper in the `agent-git` skill (`.claude/skills/agent-git/SKILL.md`). It holds the exact commands.
 - What you can do is listed in `docs/agents/capabilities.md`. The list is exhaustive: if it is not listed, do not attempt it.
 - Not available in daemon runs: `trunk serve`, Lighthouse and `/audit-production` (until T-54), the Netlify CLI and `netlify-readonly.sh` (interactive sessions only, by design).
+- Run the built site locally in one Bash call: `trunk build --release`, then start `python3 scripts/spa-server.py 8123 &`, `sleep 1`, `curl` the routes, `kill $!`. Serve and curl must share one call: each sandboxed call has its own network. Server and curl are the whole check: no browser, so no WASM execution.
 - Report a denied or failing command on the issue. Do not look for another way around it.
 
 ## Git Workflow
