@@ -1,6 +1,6 @@
 ---
 name: commit-message
-description: Compose a commit message from the current git state in this repo's format (Why and This commit sections, 50-character title, 72-column lines). Read-only - never stages or commits. Use when the user wants a commit message drafted, or as the composition step of the commit skill.
+description: Compose a commit message from the current git state in this repo's format (issue key in the title, Why and This commit sections, 50-character title, 72-column lines). Read-only - never stages or commits. Use when the user wants a commit message drafted, or as the composition step of the commit skill.
 adapt-hints: "scope phrasing, write-to-file phrasing"
 model: sonnet
 effort: low
@@ -43,6 +43,7 @@ Rewrite: when the ref does not resolve, say so and stop. Output the new message 
 ### 2. Analyze Changes
 
 - Which files are modified, added or deleted?
+- Which ticket is this for? Check the request, `git branch --show-current` and the session.
 - What is the nature of the change (feature, fix, refactor, docs)?
 - Why was it made? Infer from the session.
 - Which files to exclude (secrets, unrelated edits)?
@@ -51,7 +52,8 @@ Rewrite: when the ref does not resolve, say so and stop. Output the new message 
 
 Copy `TEMPLATE.md` and fill it in. Rules:
 
-- **Title:** imperative, capitalized, no period, no `type:` prefix, 50 characters or fewer.
+- **Ticket id:** start the title with the Multica issue key and a space, for example `T-68 Define profile schema`. Take the key from the request, the branch name or the issue being worked. Ask when none is clear. Omit it only when the user says there is no ticket.
+- **Title:** after the key, imperative, capitalized, no period, no `type:` prefix. The whole line, key included, is 50 characters or fewer.
 - **Why:** the problem being solved, not a restatement of the changes.
 - **This commit:** bullets of what changed. Only uncommitted changes.
 - **Wrap** every line at 72 characters.

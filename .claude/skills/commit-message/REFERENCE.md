@@ -5,7 +5,7 @@ Each example passes `agent-harness/commit-format.sh`.
 ## Feature addition
 
 ```
-Add webhook retries with a dead-letter queue
+T-12 Add webhook retries with a dead-letter queue
 
 Why:
 
@@ -24,7 +24,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ## Structural change with reasoning
 
 ```
-Split the user service into auth and profile
+T-31 Split the user service into auth and profile
 
 Why:
 
@@ -45,7 +45,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ## Small change
 
 ```
-Fix typo in README install steps
+T-7 Fix typo in README install steps
 
 Why:
 
@@ -60,7 +60,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
 ## Style notes
 
-- Title: imperative, 50 characters or fewer, no prefix.
+- Title: ticket key, then an imperative summary. 50 characters or fewer in all. No `type:` prefix.
 - Why: the motivation. Do not restate the changes.
 - This commit: bullets, only uncommitted work.
 - Wrap at 72 characters. Trailers are exempt.

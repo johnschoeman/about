@@ -25,7 +25,7 @@ Run `bash agent-harness/agent-git.sh push`, `bash agent-harness/agent-git.sh pr 
 
 Format:
 
-- Title: imperative, 50 characters or fewer, capitalized, no period, no `type:` prefix.
+- Title: the issue key and a space, then an imperative summary, capitalized, no period, no `type:` prefix. The whole line is 50 characters or fewer.
 - Blank line.
 - `Why:` line, then the motivation.
 - `This commit:` line, then bullets of what changed.
@@ -35,7 +35,7 @@ Format:
 Example:
 
 ```
-Fetch remote before agent authorship guard
+T-59 Fetch remote before authorship guard
 
 Why:
 
