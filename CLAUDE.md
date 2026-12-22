@@ -47,18 +47,34 @@ src/
     footer.rs                      # Social links footer
     mod.rs
     pages/
+      mod.rs
+      resume.rs                    # Resume page, rendered from resume/master.toml
       home/
         home.rs                    # Landing page
+        mod.rs
         ortho_board_doodle.rs      # Interactive cell automaton doodle on home
+      blog/
+        blog.rs                    # Blog index
+        blog_post.rs               # Single post view at /blog/:slug
+        blog_posts.rs              # Post model, front matter parser, post registry
+        mod.rs
       doodles/
         doodles.rs                 # Index of all doodles (internal + external)
         increment_doodle.rs        # Increment doodle (hosted in this app)
+        mod.rs
       work_history/
         work_history.rs            # Work history page
         work_history_header.rs
         work_summary.rs
         full_timeline.rs
         detailed_experience.rs
+        mod.rs
+content/
+  blog/
+    README.md                      # Blog authoring guide
+    hello-world.md                 # Blog post
+    claude-sessions-waybar.md      # Blog post
+    rolling-out-ai-coding-tools.md # Blog post
 index.html          # Trunk entry HTML (data-trunk directives)
 input.css           # Tailwind entry point (@import "tailwindcss")
 netlify.toml        # Netlify build config
