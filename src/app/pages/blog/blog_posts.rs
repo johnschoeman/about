@@ -99,6 +99,26 @@ mod tests {
     }
 
     #[test]
+    fn every_blog_post_file_is_registered_in_all_posts() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/content/blog");
+        let slugs: Vec<&str> = all_posts().iter().map(|p| p.slug).collect();
+
+        let unregistered: Vec<String> = std::fs::read_dir(dir)
+            .expect("content/blog should be readable")
+            .map(|entry| entry.expect("dir entry").path())
+            .filter(|path| path.extension().is_some_and(|ext| ext == "md"))
+            .filter(|path| path.file_name().is_some_and(|name| name != "README.md"))
+            .filter_map(|path| path.file_stem().map(|s| s.to_string_lossy().into_owned()))
+            .filter(|slug| !slugs.contains(&slug.as_str()))
+            .collect();
+
+        assert!(
+            unregistered.is_empty(),
+            "blog posts missing from all_posts(): {unregistered:?}"
+        );
+    }
+
+    #[test]
     fn all_posts_are_sorted_newest_first_and_findable() {
         let posts = all_posts();
         assert!(posts.windows(2).all(|w| w[0].date >= w[1].date));
