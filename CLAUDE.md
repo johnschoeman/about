@@ -95,6 +95,8 @@ docs/               # Agent and contributor docs
 
 Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
 
+Never commit on `main`. The ruleset blocks pushes to it. When `git branch --show-current` prints `main`, run `git switch -c <branch>` first, named for the ticket. Then commit.
+
 **Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, compose the message with the `commit-message` skill, commit with `bash agent-harness/agent-git.sh commit -F <file>`, push, and open a PR (see Pull requests). Never commit to `main`. When the work has an issue key, run `multica issue update <KEY> --status in_progress` before anything else. This overrides "commit only when told" for agent runs. Before writing code, shell scripts, docs, specs or workflows, read the matching standard in `docs/standards/`. Follow it unless that is not practical. Say so in the PR when you deviate.
 
 **After significant work:**
@@ -104,7 +106,7 @@ Commit only when the user tells you to. Never commit unprompted. Otherwise remin
 
 **Commit message format:**
 ```
-Concise summary (one line)
+T-NN Concise summary (one line)
 
 Why:
 
@@ -115,6 +117,8 @@ This commit:
 - [Bullet points of actual changes]
 - [Only include uncommitted changes, not already-committed work]
 ```
+
+Start the title with the Multica issue key and a space. The key counts toward the 50 characters.
 
 **Never:** Run git commands that modify history.
 
@@ -163,7 +167,7 @@ bash agent-harness/agent-git.sh pr --title "<title>" --body-file <file>
 
 - Work on an `agent/*` branch. The script refuses any other branch and never forces.
 - Commit with `agent-git.sh commit` (same args as `git commit`). It keeps the bot identity, else authors as `Mika (Multica) <mika@multica.invalid>`. Push refuses other authors.
-- The commit message must follow the format in "Git Workflow" (title up to 50 characters, `Why:`, `This commit:`, 72-column lines). The command refuses anything else (rule: `agent-harness/commit-format.sh`). Details and an example: `.claude/skills/agent-git/SKILL.md`.
+- The commit message must follow the format in "Git Workflow" (issue key then title, 50 characters in all, `Why:`, `This commit:`, 72-column lines). The command refuses anything else (rule: `agent-harness/commit-format.sh`). Details and an example: `.claude/skills/agent-git/SKILL.md`.
 - Never run `git push` directly. The hook blocks it.
 - The token lives in `~/.config/agent-secrets/github.env` (mode `600`). Key: `GITHUB_TOKEN`. Never print, read or copy it.
 - The token is a fine-grained PAT scoped to this repo (Contents and Pull requests write). Give it a 30-day expiry.
