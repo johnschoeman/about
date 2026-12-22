@@ -28,7 +28,6 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 |---|---|
 | Lighthouse (mobile, desktop) | T-54 |
 | Playwright tests, headless | T-132 |
-| Read CI job log text | T-134 |
 
 ## Denied
 
@@ -37,6 +36,7 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Netlify CLI, `scripts/netlify-readonly.sh`, deploy logs | The token has full account access. Interactive sessions only (T-83). |
 | `trunk serve` | The sandbox cannot run it. Use `scripts/spa-server.py` instead (T-133). |
 | `git push`, `git commit`, `gh pr create` directly | Use the commit wrapper. The hook blocks them. |
+| Read CI job log text | The unauthenticated GitHub API returns 403 for job logs. The wrapper has no read op. Wren cannot inspect the token scope. Needs `Actions: read` and a wrapper `ci-logs` op (T-150, from T-134). Use `scripts/pr-checks.sh` step results meanwhile. |
 | Merge a PR, push to `main`, force push | The ruleset and the wrapper refuse. The owner merges. |
 | Read credentials | `~/.config/agent-secrets`, `~/.config/gh`, `~/.config/netlify`. |
 | Any domain outside the allow list | Sandbox network allowlist. |
