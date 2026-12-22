@@ -20,7 +20,7 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Serve the built site and fetch routes | `trunk build --release`, then in one Bash call: `python3 scripts/spa-server.py 8123 &`, `sleep 1`, `curl http://127.0.0.1:8123/<route>`, `kill $!` | Loopback bind works. Server and curl must share one call. Checks HTTP status, content type, SPA fallback, gzip. No browser, no WASM execution (T-132). Proven T-133: `/`, `/blog`, `/blog/hello-world`, `/doodles`, `/work_history`, `/resume` return 200. |
 | Read public network sources | Shell network to allowed domains | GitHub, crates.io, npm registry, rust-lang static, `www.johnschoeman.com`, the Multica API. Other domains are blocked. |
 | Search the web | `WebSearch` tool (load with `ToolSearch`) | Public results only. US-only. Use `standard` mode by default. Proven in T-135. |
-| Read public web pages | `WebFetch` tool, or the `web-fetch` agent when the tool is absent | Public pages only. Authenticated or private URLs fail. Not limited by the shell allowlist. Proven in T-135. |
+| Read public web pages | `WebFetch` tool, or the `web-fetch` agent when the tool is absent | Public pages only. Authenticated or private URLs fail. The shell allowlist does not cover it. Anything in the request, including the URL and query string, leaves the machine: never put private ticket content, job-search material or credentials in one. Proven in T-135. Under review in T-152. |
 
 ## Planned
 
@@ -39,7 +39,7 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Read CI job log text | The unauthenticated GitHub API returns 403 for job logs. The wrapper has no read op. Wren cannot inspect the token scope. Needs `Actions: read` and a wrapper `ci-logs` op (T-150, from T-134). Use `scripts/pr-checks.sh` step results meanwhile. |
 | Merge a PR, push to `main`, force push | The ruleset and the wrapper refuse. The owner merges. |
 | Read credentials | `~/.config/agent-secrets`, `~/.config/gh`, `~/.config/netlify`. |
-| Any domain outside the allow list | Sandbox network allowlist. |
+| Shell network access to a domain outside the allow list | Sandbox network allowlist. Web tools are not covered by it (see the web rows above). |
 
 ## Changing this list
 
