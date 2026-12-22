@@ -7,6 +7,10 @@ const COLUMN_COUNT: usize = 13;
 
 const TICK_DURATION: u64 = 6;
 
+const DOODLE_EXPLANATION: &str = "A cellular automaton. Each cell holds a counter, and white cells are the active ones. \
+Every few seconds a cell adds one to its counter based on how many active neighbors it has, \
+which shifts its color. Click a cell to add one yourself.";
+
 const ACTIVE_MODS: [u32; 2] = [2, 5];
 const GREEN_MODS: [u32; 1] = [37];
 const BLUE_MODS: [u32; 1] = [17];
@@ -126,28 +130,33 @@ pub fn OrthoBoardDoodle() -> impl IntoView {
     // let container_style = format!("w-full grid grid-cols-{} gap-0", COLUMN_COUNT);
 
     view! {
-        <div class="w-full grid grid-cols-13 gap-0">
-            {move || {
-                grid.get()
-                    .into_rows()
-                    .into_iter()
-                    .enumerate()
-                    .flat_map(|(row_idx, row)| {
-                        row.into_iter()
-                            .enumerate()
-                            .map(move |(col_idx, cell_value)| {
-                                let color_class = determine_color(cell_value);
-                                view! {
-                                    <div
-                                        class=format!("cursor-pointer aspect-square {}", color_class)
-                                        on:click=handle_cell_click(row_idx, col_idx)
-                                    // >{text}</div>
-                                    ></div>
-                                }
-                            })
-                    })
-                    .collect_view()
-            }}
+        <div class="group">
+            <div class="w-full grid grid-cols-13 gap-0">
+                {move || {
+                    grid.get()
+                        .into_rows()
+                        .into_iter()
+                        .enumerate()
+                        .flat_map(|(row_idx, row)| {
+                            row.into_iter()
+                                .enumerate()
+                                .map(move |(col_idx, cell_value)| {
+                                    let color_class = determine_color(cell_value);
+                                    view! {
+                                        <div
+                                            class=format!("cursor-pointer aspect-square {}", color_class)
+                                            on:click=handle_cell_click(row_idx, col_idx)
+                                        // >{text}</div>
+                                        ></div>
+                                    }
+                                })
+                        })
+                        .collect_view()
+                }}
+            </div>
+            <p class="mt-2 text-sm text-gray-600 opacity-0 transition-opacity group-hover:opacity-100">
+                {DOODLE_EXPLANATION}
+            </p>
         </div>
     }
 }
