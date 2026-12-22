@@ -16,6 +16,24 @@ _Avoid_: rule, convention
 A requirement that must be followed. A change that violates a policy must not be merged.
 _Avoid_: rule, standard
 
+### Agents
+
+**Interactive agent**:
+A Claude Code session in the owner's terminal. It acts as the owner, with the owner's access, and makes progress while the owner is present. The owner controls its guardrails.
+_Avoid_: local agent, assistant
+
+**Daemon agent**:
+An autonomous agent started by the Multica daemon. It has limited scope and reaches only what its scoped tokens and generated settings allow. It works without the owner present.
+_Avoid_: background agent, bot
+
+**Guardrail**:
+A check that steers an agent away from a mistake, such as a hook, a deny rule or a sandbox setting. It can be bypassed by a determined actor. Never the only protection for something that matters.
+_Avoid_: control, safeguard
+
+**Boundary**:
+A limit enforced outside the agent that it cannot cross, such as the `main` ruleset or a token's scope. Rely on boundaries for what must never happen.
+_Avoid_: guardrail, restriction
+
 ## Decisions
 
 ### Local dev environment: devenv
