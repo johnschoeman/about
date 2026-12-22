@@ -9,6 +9,7 @@ use crate::app::pages::blog::BlogPostView;
 use crate::app::pages::doodles::Doodles;
 use crate::app::pages::doodles::increment_doodle::IncrementDoodle;
 use crate::app::pages::home::home::Home;
+use crate::app::pages::not_found::NotFound;
 use crate::app::pages::resume::ResumePage;
 use crate::app::pages::work_history::WorkHistory;
 
@@ -20,7 +21,7 @@ pub fn App() -> impl IntoView {
                 <Header />
 
                 <div class="w-full max-w-3xl px-4 sm:px-8 pb-12 mx-auto mb-auto">
-                    <Routes fallback=|| "Page not found.">
+                    <Routes fallback=NotFound>
                         <Route path=path!("/") view=Home/>
                         <Route path=path!("/about") view=|| view! { <Redirect path="/blog" /> }/>
                         <Route path=path!("/blog") view=Blog/>
