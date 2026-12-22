@@ -19,6 +19,8 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Update issues | `multica issue ...` | Status, comments. No deletes, no reassignment. |
 | Serve the built site and fetch routes | `trunk build --release`, then in one Bash call: `python3 scripts/spa-server.py 8123 &`, `sleep 1`, `curl http://127.0.0.1:8123/<route>`, `kill $!` | Loopback bind works. Server and curl must share one call. Checks HTTP status, content type, SPA fallback, gzip. No browser, no WASM execution (T-132). Proven T-133: `/`, `/blog`, `/blog/hello-world`, `/doodles`, `/work_history`, `/resume` return 200. |
 | Read public network sources | Shell network to allowed domains | GitHub, crates.io, npm registry, rust-lang static, `www.johnschoeman.com`, the Multica API. Other domains are blocked. |
+| Search the web | `WebSearch` tool (load with `ToolSearch`) | Public results only. US-only. Use `standard` mode by default. Proven in T-135. |
+| Read public web pages | `WebFetch` tool, or the `web-fetch` agent when the tool is absent | Public pages only. Authenticated or private URLs fail. Not limited by the shell allowlist. Proven in T-135. |
 
 ## Planned
 
@@ -27,7 +29,6 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Lighthouse (mobile, desktop) | T-54 |
 | Playwright tests, headless | T-132 |
 | Read CI job log text | T-134 |
-| Read-only web search | T-135 (unverified until tested) |
 
 ## Denied
 
