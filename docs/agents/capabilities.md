@@ -18,6 +18,8 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Check a PR | `bash scripts/pr-checks.sh [pr-number]` | Check runs, CI step results, deploy-preview URL. No log text. |
 | Update issues | `multica issue ...` | Status, comments. No deletes, no reassignment. |
 | Read public network sources | Shell network to allowed domains | GitHub, crates.io, npm registry, rust-lang static, `www.johnschoeman.com`, the Multica API. Other domains are blocked. |
+| Search the web | `WebSearch` tool (load with `ToolSearch`) | Public results only. US-only. Use `standard` mode by default. Proven in T-135. |
+| Read public web pages | `WebFetch` tool, or the `web-fetch` agent when the tool is absent | Public pages only. Authenticated or private URLs fail. Not limited by the shell allowlist. Proven in T-135. |
 
 ## Planned
 
@@ -27,7 +29,6 @@ The sandbox and the git hook are guardrails. The token scope and the `main` rule
 | Playwright tests, headless | T-132 |
 | Run the built site locally and interact | T-133 |
 | Read CI job log text | T-134 |
-| Read-only web search | T-135 (unverified until tested) |
 
 ## Denied
 
