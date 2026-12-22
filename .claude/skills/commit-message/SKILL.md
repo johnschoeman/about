@@ -68,13 +68,13 @@ End with the attribution trailer the session instructs, for example `Co-Authored
 
 ### 5. Check and Output
 
-Write the message to a temp file and run `bash agent-harness/commit-format.sh <file>`. Fix what it names, then run it again.
+Write the message to a temp file. An agent passes it to the commit wrapper, which refuses a message that breaks the format and names the rule. Fix what it names, then run the wrapper again.
 
 Show the message in a fenced code block in the session.
 
-When the request names a file, also write the message there. Otherwise the temp file from the check above is the only file the skill writes. An agent passes that temp file to `agent-git.sh commit -F`.
+When the request names a file, also write the message there. Otherwise the temp file from step 5 is the only file the skill writes. An agent passes that temp file to `agent-git.sh commit -F`.
 
 ## Notes
 
 - Never commit secrets, credentials or environment files.
-- The format rule lives in `agent-harness/commit-format.sh`.
+- The wrapper enforces the format. This skill and the `agent-git` skill describe it.

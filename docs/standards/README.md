@@ -5,7 +5,7 @@ Coding and writing standards for this repo. Agents and people read the same file
 ## Files
 
 - [general-code-standard.md](general-code-standard.md) — naming, types and tests, comments, legacy code, composed functions
-- [bash-shell-coding-standard.md](bash-shell-coding-standard.md) — shell scripts in `scripts/` and `agent-harness/`
+- [bash-shell-coding-standard.md](bash-shell-coding-standard.md) — shell scripts in `scripts/`
 - [github-actions-standard.md](github-actions-standard.md) — workflows in `.github/workflows/`
 - [rust-leptos-standard.md](rust-leptos-standard.md) — site code in `src/`
 - [testing-standard.md](testing-standard.md) — verifying a change

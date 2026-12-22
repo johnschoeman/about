@@ -16,44 +16,6 @@ _Avoid_: rule, convention
 A requirement that must be followed. A change that violates a policy must not be merged.
 _Avoid_: rule, standard
 
-### Agent harness
-
-**Harness**:
-The tooling and rules this repo maintains so Multica agents can do work safely and efficiently without a human at the prompt. It stands in for the approval a person gives in an interactive session. Claude Code, the Multica daemon and GitHub are configured by it, not part of it.
-_Avoid_: infrastructure, scaffolding, environment
-
-**Workflow**:
-The path of one change from a Multica ticket to a merged pull request: ticket, agent run, branch, commit, push, pull request, review, merge.
-_Avoid_: pipeline
-
-**Guardrail**:
-A harness rule or tool that limits what an agent can do, such as the hook, the sandbox, the deny rules and the ruleset on `main`.
-_Avoid_: boundary
-
-**Protected secret**:
-A credential location or variable that agents must never read or print.
-_Avoid_: sensitive file, credential file
-
-**Sanctioned reader**:
-A wrapper script allowed to use a protected secret on an agent's behalf.
-_Avoid_: trusted command, allowed script
-
-**Test**:
-Runs a module with controlled input and asserts on its behavior. A failure means the module is wrong. Always hermetic.
-_Avoid_: verification
-
-**Check**:
-Asserts that existing state agrees with what it must agree with, such as a generated file with its source or the installed harness with the repo. A failure means something drifted.
-_Avoid_: test, lint
-
-**Eval**:
-Runs an agent and judges what it did. Non-deterministic and costs model calls. A failure means the agent behaved wrongly.
-_Avoid_: test
-
-**Tier**:
-What a check needs from its environment: hermetic (nothing), machine (this computer's installed files) or live (the network). Tests are always hermetic.
-_Avoid_: level, mode
-
 ## Decisions
 
 ### Local dev environment: devenv
