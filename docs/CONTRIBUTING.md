@@ -16,7 +16,6 @@ Run before opening a PR:
 Summary line, then `Why:` and `This commit:` sections. See CLAUDE.md, Git Workflow.
 
 Agents follow the same format and commit through the wrapper in the `agent-git` skill.
-Details: `.claude/skills/agent-git/SKILL.md`.
 
 ## Pull requests
 
