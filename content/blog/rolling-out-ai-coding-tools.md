@@ -6,88 +6,65 @@ tags: ai, claude-code, engineering, tooling
 
 # What I Learned Rolling Out AI Coding Tools to an Engineering Org
 
-This year I spent my time getting AI coding tools into the hands of an engineering org. Most of what I expected to matter did not. A few things I almost skipped mattered most.
+This year I was the gen AI tools specialist at a company of a little over 200 people. About 60 of them worked on the software: engineers, developers, QA and product managers. Within a few months of standing up Claude through Anthropic enterprise, the whole software team was using it.
 
-Each section below is a claim, then what I saw.
+These are notes on what worked, what did not, and what I would do differently.
 
-## Defaults beat documentation
-
-Nobody changed behavior because I wrote a doc or posted a link in an announcement channel. People read the announcement, agreed with it, and kept working the way they already did.
-
-Three things did change behavior:
-
-- Plugins that install automatically.
-- Settings that arrive preconfigured.
-- In-person training, where people watched someone else use the tools on real work.
-
-If the right setup requires a person to take a step, most people will not take it. Move the setup into the default path.
-
-## Default to the cheaper models
-
-Most orgs run the most expensive model for everything. It feels safe. It is also wasteful.
-
-Set a cheaper model and lower reasoning effort as the default. Let people raise them when a task needs it. The most capable model costs about twice as much as the mid-tier one, and most daily work does not need it.
-
-The default does the work here, as in the previous section. People rarely change the model picker, so whatever you preset is what the org runs.
-
-## Review capacity is the limit
+## Review became the bottleneck
 
 Code generation got faster. Review did not.
 
-More code per developer means more pull requests, and the same number of people reading them. The bottleneck moved from writing to reviewing.
+Across the org, pull requests went from a few dozen a week to more than 600. The number of people reading them stayed the same. Reviews got shallower, because no one has time to read 600 pull requests closely.
 
-Spend on the parts that absorb that load:
+The fix was more AI, pointed at review. I put a review agent in CI. It reads the standards we wrote down, so its feedback matches what a human reviewer would say. We spent real time defining those standards and committed them in each git repository, with templates referenced from Confluence. In hindsight I would have put them in an agent-friendly context store instead.
 
-- Review tooling.
-- Test suites that catch regressions without a human.
-- Harnesses and devops that make a change safe to ship.
+We used the agent both ways, based on the maturity of the team. Once a team had tuned the review enough to trust it, we turned on blocking.
 
-Tools that write code faster are only useful if the rest of the pipeline can keep up.
+It found race conditions and misconfigured settings, but those were rare. Most findings were everyday drift: updates applied inconsistently, tests or docs left behind, the style guide ignored. A human reviewer gets tired of saying those things. The agent says them first, every time, so people can spend their attention on the judgment calls.
 
-## Limiting AI slop
+## Slop is a bad trade
 
-AI tools only help when the person using them values checking the output. Someone who pastes without reading creates work for everyone downstream.
+Some developers embraced AI completely and went overboard on volume. Their work was hard to review and hard to collaborate on.
 
-The norm that worked: you ship it, you own it. It does not matter who or what typed the code. The author answers for it in review.
+My rule of thumb: if you spend less human time making something than you expect other humans to spend reviewing it, you are making slop. For software that matters, that is a bad trade.
 
-A norm alone is weak. Pair it with defaults that make the right behavior the easy path: tests run by default, review feedback arrives before a human looks, standards load into the tool without anyone asking.
+Left alone, an agent is very verbose. It will write maybe ten times more than the task needs. Guide it to cut and refine until the result is easy to review.
 
-## A CI review agent that uses your own standards
+This is true of people too. A short piece usually takes longer to write than a long one, because you have to decide what matters. The old line about apologizing for a long letter because there was no time to write a short one says the same thing.
 
-I put a review agent in CI. It reads the same standards the team already wrote, so its feedback matches what a human reviewer would say.
+## Guardrails are not boundaries
 
-Design choices that mattered:
+With Claude's enterprise settings we enforced a small set of rules, such as deny rules on reading certain files. These are not a security boundary. An agent that wants to get around one usually can. They exist to keep agents on track more consistently.
 
-- **Blocking versus advisory.** Repos choose. Advisory builds trust first. Blocking comes once the findings prove accurate.
-- **Pre-supplied fix prompts.** Each finding comes with a prompt the author can hand straight to their coding tool. The fix takes one step instead of a context switch.
-- **Real catches.** It found critical bugs that would have shipped. A few of those early catches did more for adoption than any pitch.
+Know the difference, and get your boundaries sorted separately. Boundaries are enforced outside the agent: branch protection on main branches, and role-based access to systems and services for each user.
 
-## Plugins as distribution
+Neither one covers craft. Build a culture of care. Developers still need to care about quality, even when they no longer write every line.
 
-A plugin bundles skills, context, and training material. It installs with zero setup.
+## What I got wrong first: announcing
 
-This solved the distribution problem from the first section. A new hire gets the same tooling and the same standards as everyone else on day one. An improvement ships once and reaches everyone.
+I showed plugins off in team meetings and announced them in chat and email. Uptake stayed low. It took a long time before most people even noticed they existed.
 
-Publish plugins through a versioned pipeline. Versions let you roll out a change, see what breaks, and roll back.
+What changed it was the review agent. It checks each commit message for the right ticket ID and a description a reviewer can use. When a message falls short, it suggests a better one and names the commit-message skill from the plugin. People started using the skill then, because it showed up at the moment they needed it.
 
-## Guardrails that are enforced
+If the right setup requires a person to go find it, most people will not. Put it in their path.
 
-A policy document says what people should not do. A hook stops them from doing it.
+The rest of the rollout followed that:
 
-Hooks that block destructive commands run on every tool call, whether or not the person read the policy. Write the rule as code where you can. Keep documents for the judgment calls that code cannot cover.
+- **Plugins.** Each working group had its own, for its shared skills and agents, kept to what was unique to the company. Where a community plugin already did the job, we used it after auditing it like any other external dependency. Plugins useful to everyone installed automatically, and team plugins installed for that team through groups managed in Anthropic's admin settings. We versioned them and kept release notes, but released by hand.
+- **Training.** The content mattered less than the time. It got managers to block out a slot for everyone to learn the tools.
+- **A pilot.** About ten developers, one representative from each of several teams, met weekly and shared what they had learned. I wrote down the highlights and sent them to the wider engineering department.
 
-## Running a pilot
+## Watch the few who override the default
 
-I ran a pilot with a cohort of about ten developers. Tool access was never the interesting variable. Every participant had the same tools.
+We set Sonnet at low effort as the default. Most of the work ran on it, and most daily work did not need more.
 
-What separated good outcomes from poor ones was structure: a shared way of working, a place to compare notes, and a clear expectation of what good output looks like. Access without structure produced uneven results.
+A few individuals switched to Opus or Fable and used it for everything. They also never cleared or compacted their sessions, so each long session carried its whole history on a large model. That small group drove most of the usage of the larger models.
 
-Start small, give the group structure, and carry what works into the defaults for everyone else.
+The default decided what most people used. The cost sat with the few who overrode it. If you want to manage spend, look at those people first, and teach them to clear and compact.
 
 ## Takeaways
 
-- Change the default, not the documentation.
-- Preset the cheaper model.
-- Invest in review capacity before generation capacity.
-- Make owning the output the norm.
-- Enforce guardrails in code.
+- Put tools in people's path. Announcements did not move anyone.
+- Plan for review before generation outruns it.
+- Spend less review time than it took to write, or cut it.
+- Guardrails steer agents. Put boundaries outside them.
