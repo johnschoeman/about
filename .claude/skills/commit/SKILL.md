@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Stage all changes and commit them using a composed commit message. Use when the user wants to commit or says "commit".
+description: Review git state, compose a commit message in this repo's format and commit. Use when the user wants to commit, says "commit" or runs /commit in an interactive session. Daemon agents use agent-git instead.
 disable-model-invocation: true
 model: sonnet
 effort: low
@@ -8,80 +8,60 @@ effort: low
 
 # Commit
 
-Stage changes and commit them, using a commit message composed the same way `commit-message` does.
+Review git state, stage the relevant files and commit. Running this skill is the user's explicit request to commit.
+
+Daemon agents (Multica runs) do not use this skill. They commit through the commit wrapper in the `agent-git` skill.
 
 ## Process
 
-### 1. Check for a No-Auto-Commit Policy
+### 1. Gather State
 
-Check the target repo's own CLAUDE.md/rules (e.g. `CLAUDE.md`, `docs/policies/*.md`) for a stated policy that the user manages commits themselves (e.g. "never auto-commit," "user manages all commits").
-
-If such a policy exists, warn the user and stop rather than proceeding automatically. If the user's request already indicates they want to override it in this instance (e.g. "commit anyway"), proceed instead of stopping.
-
-### 2. Check for a Default-Branch Commit
-
-Determine the repo's default branch:
+Run in parallel:
 
 ```bash
-git symbolic-ref refs/remotes/origin/HEAD
+git status
+git diff --staged
+git diff
+git log --oneline -5
+git branch --show-current
 ```
 
-If that fails (no remote, detached `HEAD` tracking, etc.), fall back to treating `main` or `master` as the default branch if either exists.
+Stop and tell the user when nothing is staged or modified.
 
-If the current branch is the default branch, warn the user before committing directly to it. If the user's request already indicates they want to proceed anyway (e.g. "commit anyway", or they're doing trunk-based development), continue instead of stopping.
+### 2. Check the Branch
 
-This check does not read `.circleci/commit-compliance.yml`. The `commit-message` skill reads its `jira-id-required` field to decide whether a missing ticket key is flagged.
+Never commit on `main`. When the branch is `main`, run `git switch -c <ticket>-<slug>` first. Name it after the ticket key and a short slug.
 
-### 3. Compose the Message
+### 3. Find the Ticket
 
-Check for `.claude/skills/commit-message/SKILL.md` in the repo.
+Look in the branch name, the conversation and the user's request. The ID convention is `T-<n>` (`docs/agents/issue-tracker.md`).
 
-- Present: call `Skill(commit-message)` (the repo's copy).
-- Absent: call `Skill(evolv-software:commit-message)`.
+With no ticket, ask the user with `AskUserQuestion`. Options:
 
-The called skill gathers git state and composes the commit message.
+- **Create a ticket (Recommended):** run `multica issue search` first. Then create one in the about project. Title it from the change, put the Why text in the description and leave the assignee at its default. Use the new key.
+- **Existing ticket:** the user gives a key.
+- **No ticket:** commit without a key.
 
-If `commit-message` reports no changes to commit, inform the user and stop.
+Never create a ticket without an answer. Do not ask again in the session once the user waives it.
 
-If `commit-message` flags a missing ticket key because the repo requires one, stop before staging. Show its recommendation: run `/evolv-sdlc:jira-ticket-write` to create a ticket for the work, or supply an existing key. Continue when the user supplies a key. Compose the message again with it.
+### 4. Compose the Message
 
-### 4. Stage
+Follow `.claude/skills/commit-message/SKILL.md`. The title starts with the ticket key and stays within 50 characters. The body has `Why:` and `This commit:` sections. The message ends with the `Co-Authored-By` line from the session's attribution reminder.
 
-Exclude files matching `.env*`, `*.pem`, `credentials*`, `*.key`, or `id_rsa*`. Tell the user which files are excluded, then stage everything else:
+Write the message to a file in the scratchpad.
 
-```bash
-git add -A -- . ':!<excluded-file-1>' ':!<excluded-file-2>'
-```
+### 5. Stage and Commit
 
-If nothing is excluded, `git add -A` alone is fine. If staging leaves nothing to commit, inform the user and stop.
+- Stage files by name. Never `git add -A` or `git add .`.
+- Stage only files that belong to this work. Leave unrelated edits unstaged.
+- Never stage `.env*`, `*.pem`, `*.key`, `credentials*` or `id_rsa*`. Tell the user which files you left out.
+- Commit with `git commit -F <file>`. Never `-m`.
+- Run `git status`. Report the commit hash and any unstaged files.
 
-### 5. Commit
-
-Write the composed message to a temp file outside the repo (e.g. the scratchpad directory), commit with it, then delete the temp file:
-
-```bash
-git commit -F <tmpfile>
-rm <tmpfile>
-```
-
-Don't use `git commit -m`: the message has multiple paragraphs and section breaks that `-m` mangles.
-
-If the commit fails (pre-commit hook rejection, nothing staged, etc.), show the error and stop — don't retry automatically or bypass hooks.
-
-### 6. Confirm
-
-Show `git log --oneline -1` to confirm the result.
+On a hook failure, fix the cause and create a new commit. Do not use `--no-verify`.
 
 ## Notes
 
-- The repo's `.claude/skills/commit-message/` copy is team-owned and wins when present. Remove it to fall back to the plugin skill
-- Commit the composed message unchanged. Add no attribution line beyond the `AI-Generated-By` trailer
-
-## Out of Scope
-
-- No push or other remote state changes
-- No PR creation
-- No merge conflict resolution
-- No history rewriting (amend, rebase, reset)
-- No `--no-verify`
-- No `Co-Authored-By` line
+- Never push, amend, rebase or reset. Push and open the PR with `/pr-open`.
+- Commit only what the user asked for. Never commit unprompted.
+- A title-only message is fine for a typo or a one-line fix.
