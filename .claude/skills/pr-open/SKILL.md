@@ -44,8 +44,8 @@ Name the destination. Never rely on the branch's upstream: a branch created from
 
 1. Stop when the branch is `main` or `master`.
 2. Print `Pushing <branch> -> origin/<branch>`.
-3. Branch is `agent/*`: run `git push -u origin HEAD:refs/heads/<branch>`. No force flags.
-4. Any other branch: the hook blocks the push in this session. Print `! git push -u origin HEAD:refs/heads/<branch>` for the user to run, and wait for them to say it is pushed. Do not look for another way around the hook.
+3. Run `git push -u origin HEAD:refs/heads/<branch>`. No force flags.
+4. When a hook or permission rule blocks the push, print `! git push -u origin HEAD:refs/heads/<branch>` for the user to run, and wait for them to say it is pushed. Do not look for another way around it.
 5. Read the push output. Every pushed ref must end in `-> <branch>`. A line that ends in `-> main` means the push reached `main`: stop and tell the user at once. Do not try to undo it.
 
 ### 5. Open the PR
