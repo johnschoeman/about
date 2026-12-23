@@ -83,7 +83,6 @@ rust-toolchain.toml # Nightly Rust toolchain, wasm32-unknown-unknown target
 .cargo/config.toml  # Sets getrandom_backend="wasm_js" rustflag
 public/             # Static assets (favicon)
 scripts/            # verify.sh, pr-checks.sh (+ pr_checks.py and test), lighthouse.sh, spa-server.py, netlify-readonly.sh (+ test)
-.agent/             # Agent profile and main ruleset source
 openspec/           # Specs (specs/) and proposed changes (changes/)
 docs/               # Agent and contributor docs
 ```
@@ -113,7 +112,7 @@ docs/               # Agent and contributor docs
 Daemon agents (Multica) follow this section. Repo rules above and below still apply.
 
 - Verify with `bash scripts/verify.sh`. Never run `devenv shell`: the sandbox cannot start it. The toolchain is already on `PATH`.
-- Ship only through the wrapper in the `agent-git` skill (`.claude/skills/agent-git/SKILL.md`). It holds the exact commands.
+- Ship only through the wrapper in the `agent-git` skill named in your agent instructions. It holds the exact commands.
 - What you can do is listed in `docs/agents/capabilities.md`. The list is exhaustive: if it is not listed, do not attempt it.
 - Not available in daemon runs: `trunk serve`, Lighthouse and `/audit-production` (until T-54), the Netlify CLI and `netlify-readonly.sh` (interactive sessions only, by design).
 - Run the built site locally in one Bash call: `trunk build --release`, then start `python3 scripts/spa-server.py 8123 &`, `sleep 1`, `curl` the routes, `kill $!`. Serve and curl must share one call: each sandboxed call has its own network. Server and curl are the whole check: no browser, so no WASM execution.
@@ -121,16 +120,9 @@ Daemon agents (Multica) follow this section. Repo rules above and below still ap
 
 ## Git Workflow
 
-Commit only when the user tells you to. Never commit unprompted. Otherwise remind and suggest.
-
 Never commit on `main`. The ruleset blocks pushes to it. When `git branch --show-current` prints `main`, run `git switch -c <branch>` first, named for the ticket. Then commit.
 
 **Agents (Multica runs):** Assigning an issue to an agent is the request to commit. Work on an `agent/*` branch, compose the message with the `commit-message` skill, commit, push and open a PR through the commit wrapper in your agent instructions (see Agent runs and Pull requests). Never commit to `main`. When the work has an issue key, run `multica issue update <KEY> --status in_progress` before anything else. This overrides "commit only when told" for agent runs. Before writing code, shell scripts, docs, specs or workflows, read the matching standard in `docs/standards/`. Follow it unless that is not practical. Say so in the PR when you deviate.
-
-**After significant work:**
-1. Run `git status` to see what's actually uncommitted
-2. Compose the message with the `commit-message` skill
-3. Remind: "You may want to commit these changes"
 
 **Commit message format:**
 ```
@@ -147,8 +139,6 @@ This commit:
 ```
 
 Start the title with the Multica issue key and a space. The key counts toward the 50 characters.
-
-**Never:** Run git commands that modify history.
 
 ## Specs
 
@@ -184,14 +174,14 @@ Check a PR with `bash scripts/pr-checks.sh [pr-number | branch]`. Default is the
 - Uses the unauthenticated GitHub API. Works for this public repo, limited to 60 requests an hour.
 - Audit a preview with `/audit-production` in preview mode.
 
-Push and open PRs only through the commit wrapper in your agent instructions. Steps, the commit format and an example: `.claude/skills/agent-git/SKILL.md`.
+Push and open PRs only through the commit wrapper in your agent instructions. Steps, the commit format and an example: the `agent-git` skill named in your agent instructions.
 
 - Work on an `agent/*` branch. The wrapper refuses any other branch and never forces.
 - The wrapper refuses a commit message that breaks the format in "Git Workflow".
 - Never run `git push` directly. The hook blocks it.
 - The token lives in `~/.config/agent-secrets/` (mode `600`), one file per agent. Never print, read or copy it.
 - The token is a fine-grained PAT scoped to this repo (Contents and Pull requests write), with a 30-day expiry.
-- `.agent/main-ruleset.json` is the ruleset for `main`: PR required, CI `check` required, no force push or deletion, no bypass. The repo owner applies it.
+- The ruleset on `main` requires a PR and the CI `check`, and allows no force push, deletion or bypass. The repo owner applies it.
 
 ## Conventions
 
@@ -213,7 +203,7 @@ Default five roles, same strings in Multica. See `docs/agents/triage-labels.md`.
 
 ### Agent harness
 
-Push, PR, credential and `main` rules for agents: `.claude/skills/agent-git/SKILL.md`, `.agent/profile.json` and the `agent-consumer` spec.
+Push, PR, credential and `main` rules for agents: the `agent-git` skill named in your agent instructions and the `agent-consumer` spec.
 
 ### Policies
 

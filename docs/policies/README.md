@@ -26,10 +26,10 @@ Policy documents: [security.md](security.md).
 
 | Policy | Source | Enforced by |
 | --- | --- | --- |
-| Agents push only `agent/*` branches and never force. | `.claude/skills/agent-git/SKILL.md` | Hook, commit wrapper |
+| Agents push only `agent/*` branches and never force. | the `agent-git` skill | Hook, commit wrapper |
 | `main` changes only through a pull request with a passing `check` job. No force push or deletion. | `openspec/specs/agent-consumer/spec.md` | GitHub ruleset |
-| Commit messages follow the repo format. | `.claude/skills/agent-git/SKILL.md` | Commit wrapper |
-| Agent commits carry an agent identity. | `.claude/skills/agent-git/SKILL.md` | Commit wrapper push guard |
+| Commit messages follow the repo format. | the `agent-git` skill | Commit wrapper |
+| Agent commits carry an agent identity. | the `agent-git` skill | Commit wrapper push guard |
 
 ## Specs
 

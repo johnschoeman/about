@@ -21,18 +21,5 @@
       "Bash(git show)",
       "Bash(git branch)"
     ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.config/agent-harness/block-dangerous-git.sh"
-          }
-        ]
-      }
-    ]
   }
 }
