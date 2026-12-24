@@ -8,7 +8,7 @@ pub fn NotFound() -> impl IntoView {
             <h1 class="text-2xl font-bold">"Page not found"</h1>
             <p class="mt-4">"That address does not lead anywhere on this site."</p>
             <p class="mt-4">
-                <A href="/" attr:class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600">"Back to the home page"</A>
+                <A href="/" attr:class="text-green-600 underline hover:text-green-800 visited:text-green-700">"Back to the home page"</A>
             </p>
         </section>
     }

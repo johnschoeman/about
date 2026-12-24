@@ -85,8 +85,8 @@ pub fn FullTimeline() -> impl IntoView {
                         "React Native • TypeScript • Native APIs • Swift • Fastlane"
                     </span>
                     <div class="mt-2">
-                        <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600 mr-4" href="https://thoughtbot.com/case-studies/pathcheck">"Case Study"</a>
-                        <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600" href="https://github.com/Path-Check/gaen-mobile">"github"</a>
+                        <a class="text-green-600 underline hover:text-green-800 visited:text-green-700 mr-4" href="https://thoughtbot.com/case-studies/pathcheck">"Case Study"</a>
+                        <a class="text-green-600 underline hover:text-green-800 visited:text-green-700" href="https://github.com/Path-Check/gaen-mobile">"github"</a>
                     </div>
                     <p class="mt-2">
                         "I was a core contributor and technical project manager for PathCheck's "

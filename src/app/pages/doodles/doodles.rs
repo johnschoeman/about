@@ -106,7 +106,7 @@ pub fn Doodles() -> impl IntoView {
                                 </p>
                                 <div class="flex flex-col min-w-0 sm:flex-row sm:items-baseline sm:gap-4">
                                     <a
-                                        class="text-2xl text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                                        class="text-2xl text-green-600 underline hover:text-green-800 visited:text-green-700"
                                         href={url}
                                     >
                                         {label}

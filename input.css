@@ -42,16 +42,16 @@
 }
 
 .prose a {
-    color: var(--color-blue-600);
+    color: var(--color-green-600);
     text-decoration: underline;
 }
 
 .prose a:hover {
-    color: var(--color-blue-800);
+    color: var(--color-green-800);
 }
 
 .prose a:visited {
-    color: var(--color-indigo-600);
+    color: var(--color-green-700);
 }
 
 .prose ul {

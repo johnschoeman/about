@@ -13,12 +13,12 @@ pub fn DetailedExperience() -> impl IntoView {
 
                 <p class="mt-8 text-gray-900">
                     "I work as a Gen AI Tools Specialist at "
-                    <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                    <a class="text-green-600 underline hover:text-green-800 visited:text-green-700"
                       href="https://www.evolvtechnology.com/">"Evolv"</a>.
                 </p>
 
                 <p class="mt-2">
-                    <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600" href="https://www.evolvtechnology.com/">"Evolv"</a>
+                    <a class="text-green-600 underline hover:text-green-800 visited:text-green-700" href="https://www.evolvtechnology.com/">"Evolv"</a>
                     " is a technology company in the safety and security space developing "
                     "next generation weapon detection systems which incorporate novel "
                     "sensor technologies, machine learning, and integrated analytics."
@@ -151,7 +151,7 @@ pub fn DetailedExperience() -> impl IntoView {
                 <div>"3 years, 6 months"</div>
 
                 <p class="mt-2">
-                    <a class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600" href="https://thoughtbot.com/">"thoughtbot"</a>
+                    <a class="text-green-600 underline hover:text-green-800 visited:text-green-700" href="https://thoughtbot.com/">"thoughtbot"</a>
                     " is a 100+ person consultancy focusing on the design and development of digital products."
                 </p>
 

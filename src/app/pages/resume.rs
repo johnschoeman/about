@@ -3,7 +3,7 @@ use serde::Deserialize;
 
 const MASTER: &str = include_str!("../../../resume/master.toml");
 
-const LINK: &str = "text-blue-600 underline hover:text-blue-800 visited:text-indigo-600";
+const LINK: &str = "text-green-600 underline hover:text-green-800 visited:text-green-700";
 
 #[derive(Deserialize)]
 struct Resume {

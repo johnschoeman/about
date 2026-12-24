@@ -33,9 +33,9 @@ pub fn Home() -> impl IntoView {
                 "Open to collaborating on interesting projects and discussing opportunities with teams "
                 "who value craftsmanship and thoughtful engineering. "
                 "See my "
-                <A href="/resume" attr:class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600">"resume"</A>
+                <A href="/resume" attr:class="text-green-600 underline hover:text-green-800 visited:text-green-700">"resume"</A>
                 " or my "
-                <A href="/work_history" attr:class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600">"work history"</A>
+                <A href="/work_history" attr:class="text-green-600 underline hover:text-green-800 visited:text-green-700">"work history"</A>
                 "."
             </p>
 

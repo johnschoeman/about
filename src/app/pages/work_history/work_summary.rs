@@ -77,7 +77,7 @@ pub fn WorkSummary() -> impl IntoView {
                     <p class="mt-2">
                         "An example project I worked on is "
                         <a
-                            class="text-blue-600 underline hover:text-blue-800 visited:text-indigo-600"
+                            class="text-green-600 underline hover:text-green-800 visited:text-green-700"
                             href="https://www.rwlasvegas.com/"
                         >
                             "Resorts World, Las Vegas"

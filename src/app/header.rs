@@ -61,7 +61,7 @@ pub fn Header() -> impl IntoView {
                         <button
                             type="button"
                             on:click=handle_on_click
-                            class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                            class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-green-500"
                             aria-controls="mobile-menu"
                             aria-expanded="false"
                         >
@@ -115,7 +115,7 @@ fn NavLink(path: &'static str, label: &'static str) -> impl IntoView {
     let desktop_inactive_style = "sm:hover:bg-white";
     let inactive_style = format!("{} {}", mobile_inactive_style, desktop_inactive_style);
 
-    let mobile_active_style = "text-indigo-700 border-indigo-500 bg-indigo-50";
+    let mobile_active_style = "text-green-700 border-green-500 bg-green-50";
     let desktop_active_style = "sm:text-gray-900 sm:bg-white";
     let active_style = format!("{} {}", mobile_active_style, desktop_active_style);
 
